@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "command": "ik.path.check",
+  "status": "ok",
+  "recorded": false,
+  "value": {
+    "ok": true,
+    "targets": [
+      {
+        "index": 0,
+        "name": "Target0",
+        "hasAngles": true,
+        "reachable": true,
+        "refusal": null,
+        "code": null,
+        "storedDriftMm": 515.8159838830645,
+        "storedDriftDeg": 21.000000000000053,
+        "singularity": {
+          "minSingularValue": 1.2976817449623495e-160,
+          "manipulability": 0,
+          "wristAngleDeg": 5,
+          "near": "elbow"
+        },
+        "nearLimit": []
+      },
+      {
+        "index": 1,
+        "name": "TargetExtra",
+        "hasAngles": true,
+        "reachable": true,
+        "refusal": null,
+        "code": null,
+        "storedDriftMm": 595.6032909621043,
+        "storedDriftDeg": 27.00000000000002,
+        "singularity": {
+          "minSingularValue": 3.5423390758770985e-168,
+          "manipulability": 0,
+          "wristAngleDeg": 6,
+          "near": "elbow"
+        },
+        "nearLimit": []
+      }
+    ],
+    "issues": [],
+    "notes": [],
+    "liveSolve": "available",
+    "collision": {
+      "checked": false,
+      "approximate": true,
+      "approximateReason": "PTP ramps and LIN fallback are not reproduced; LIN refinement bounds use the solved coarse poses (approximation)",
+      "params": {
+        "sampleDeg": 2,
+        "sampleMm": 10,
+        "maxSamples": 200
+      },
+      "samples": 0,
+      "samplesCoarse": 0,
+      "samplesRefined": 0,
+      "hits": [],
+      "segments": [],
+      "minGapMm": null,
+      "minGapKind": "no-obstacles",
+      "minGapMovingMm": null,
+      "ms": 0,
+      "reason": "No collision manager available"
+    },
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "exceptions": [
+    {
+      "package": "dompurify",
+      "advisory": "GHSA-hrxw-jjj6-2g2j",
+      "reason": "transitive via monaco-editor vendored copy, SAFE_FOR_TEMPLATES never enabled",
+      "expires": "2027-03-06",
+      "approvedBy": "thomas",
+      "recheck": "Fixed in dompurify >= 3.5.0. On 2026-12-06 no monaco-editor release ships it: 0.55.1 (ours) vendors 3.2.7, 0.56.0 -> 3.4.8, 0.57.0 -> 3.4.15, 0.58.0 (latest) -> 3.4.17, 0.59.0-dev-20261206 (next) -> 3.4.17. On expiry: npm view monaco-editor dist-tags + npm view monaco-editor@<latest> dependencies.dompurify; if >= 3.5.0, update monaco-editor and verify the VENDORED copy esm/vs/base/browser/dompurify/dompurify.js header (an npm override would only change the dependency, not the vendored code the bundle ships), then run the PLC editor tests (ST editor, #741 shortcut guards, Escape) and remove this entry. If still < 3.5.0: re-check that our Monaco use still never enables SAFE_FOR_TEMPLATES and renew for at most 90 days with Thomas's approval."
+    }
+  ]
+}

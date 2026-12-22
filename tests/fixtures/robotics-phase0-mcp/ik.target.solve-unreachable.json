@@ -1,0 +1,62 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "index": 0,
+      "targetPath": "#rig-9"
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "ok": false,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "path": "Target0",
+      "reachable": false,
+      "applied": false,
+      "refusal": "The pose is outside this robot's workspace: the solver returned no reachable configuration. Move the waypoint closer to the robot, or check its joint limits with web_query(\"ik.robot.chain\", {path}).",
+      "solveFrame": "chain",
+      "solver": "cobot",
+      "solutionCount": 0,
+      "axisPos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hint": "The robot was not moved and AxisPos was left as it is. Move the waypoint with ik.target.set, or read web_query(\"ik.robot.chain\", {path}) for the joint limits.",
+      "problems": []
+    }
+  },
+  "public": {
+    "ok": false,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "reachable": false,
+    "applied": false,
+    "refusal": "The pose is outside this robot's workspace: the solver returned no reachable configuration. Move the waypoint closer to the robot, or check its joint limits with web_query(\"ik.robot.chain\", {path}).",
+    "solveFrame": "chain",
+    "solver": "cobot",
+    "solutionCount": 0,
+    "axisPos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "hint": "The robot was not moved and AxisPos was left as it is. Move the waypoint with ik.target.set, or read web_query(\"ik.robot.chain\", {path}) for the joint limits.",
+    "problems": []
+  }
+}

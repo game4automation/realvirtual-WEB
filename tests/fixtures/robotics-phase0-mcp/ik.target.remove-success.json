@@ -1,0 +1,46 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "targetPath": "#rig-9",
+      "keepNode": true,
+      "force": false
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "ok": true,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "path": "Target0",
+      "ikPath": "Path0",
+      "robot": "Robot0",
+      "removedIndex": 0,
+      "nodeDeleted": false,
+      "targetCount": 1,
+      "note": "Only the path reference was removed; the scene point is retained.",
+      "persistence": "scene",
+      "persistenceNote": "Booked into the scene op log as one undo step — editor.undo takes it back, and the draft autosave keeps it."
+    }
+  },
+  "public": {
+    "ok": true,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "ikPath": "Path0",
+    "robot": "Robot0",
+    "removedIndex": 0,
+    "nodeDeleted": false,
+    "targetCount": 1,
+    "note": "Only the path reference was removed; the scene point is retained.",
+    "persistence": "scene",
+    "persistenceNote": "Booked into the scene op log as one undo step — editor.undo takes it back, and the draft autosave keeps it."
+  }
+}

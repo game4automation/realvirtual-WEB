@@ -1,0 +1,2195 @@
+{
+ "tool": "scripts/rv-reference-baseline.mjs",
+ "plan": 769,
+ "entries": "nontrivial",
+ "perCustomer": {
+  "public": {
+   "glbs": 41,
+   "refs": 208,
+   "guessOnly": 0,
+   "disagree": 0,
+   "unresolvedAfter": 2,
+   "todayUnresolved": 2,
+   "byPath": 2,
+   "byNodeId": 0,
+   "trsByNodeId": 0,
+   "seedCollisions": 0
+  }
+ },
+ "glbs": {
+  "public:public/demo-realvirtual/AGVDemo.glb": {
+   "bytes": 15085712,
+   "jsonSha1": "4edaa0a12dd3906c",
+   "nodes": 95,
+   "reachable": 95,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 96,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/AGVFactory.glb": {
+   "bytes": 15143012,
+   "jsonSha1": "fb39fd0064544bd2",
+   "nodes": 769,
+   "reachable": 293,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 294,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/DemoPlanner.glb": {
+   "bytes": 8228,
+   "jsonSha1": "c77bfcc0ad9e0106",
+   "nodes": 15,
+   "reachable": 15,
+   "seed": {
+    "existingIds": 16,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 1
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/DemoRealvirtualWeb.glb": {
+   "bytes": 8924164,
+   "jsonSha1": "c7c48732d30b283a",
+   "nodes": 343,
+   "reachable": 343,
+   "seed": {
+    "existingIds": 344,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 8,
+    "sameNameSiblings": 4,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 2
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 41,
+    "explicitName": 6,
+    "nameFollowsNode": 35
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/fmu-demo.glb": {
+   "bytes": 221176,
+   "jsonSha1": "d7300f7de82f7547",
+   "nodes": 4,
+   "reachable": 4,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 5,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 2,
+    "byKind": {
+     "ref": 2
+    },
+    "byStage": {
+     "unresolved": 2
+    },
+    "byVia": {
+     "unresolved": 2
+    },
+    "unresolved": {
+     "missing": 2,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 2,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "ae97b6181661e23b2283",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": [
+    {
+     "referrer": "Ball",
+     "component": "Drive_FollowPosition",
+     "field": "Position",
+     "kind": "ref",
+     "path": "Ball/Signals/h",
+     "stage": "unresolved",
+     "todayTarget": null,
+     "via": "unresolved",
+     "reason": "missing"
+    },
+    {
+     "referrer": "Sequence/RestartBall",
+     "component": "LogicStep_SetSignalBool",
+     "field": "Signal",
+     "kind": "ref",
+     "path": "Ball/Signals/Restart",
+     "stage": "unresolved",
+     "todayTarget": null,
+     "via": "unresolved",
+     "reason": "missing"
+    }
+   ]
+  },
+  "public:public/demo-realvirtual/library/AGV.glb": {
+   "bytes": 5076520,
+   "jsonSha1": "f9296fba5797c859",
+   "nodes": 2,
+   "reachable": 2,
+   "seed": {
+    "existingIds": 3,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/library/Custom/Course.glb": {
+   "bytes": 1160,
+   "jsonSha1": "3a12be2f436ff997",
+   "nodes": 4,
+   "reachable": 4,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 5,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/MuJoCoWalker.glb": {
+   "bytes": 1124568,
+   "jsonSha1": "247b2f473c4296b6",
+   "nodes": 59,
+   "reachable": 59,
+   "seed": {
+    "existingIds": 60,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/PalletYard.glb": {
+   "bytes": 36212,
+   "jsonSha1": "dd2679814018aa78",
+   "nodes": 113,
+   "reachable": 113,
+   "seed": {
+    "existingIds": 30,
+    "seeded": 84,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 2,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/demo-realvirtual/Test-DES-Turntable-Loop.glb": {
+   "bytes": 3084,
+   "jsonSha1": "dc78c6b5e6e1dbd4",
+   "nodes": 8,
+   "reachable": 8,
+   "seed": {
+    "existingIds": 7,
+    "seeded": 2,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 1,
+    "sameNameSiblings": 3,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 1
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/embed/vignettes/conveyor-sensor.glb": {
+   "bytes": 1852532,
+   "jsonSha1": "8c2028f95b3cbb27",
+   "nodes": 79,
+   "reachable": 79,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 80,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 8,
+    "byKind": {
+     "ref": 6,
+     "path": 1,
+     "name": 1
+    },
+    "byStage": {
+     "exact": 7,
+     "name": 1
+    },
+    "byVia": {
+     "authored": 7,
+     "name-as-path:authored": 1
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "b83df8e6560f586a6246",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 4,
+    "explicitName": 0,
+    "nameFollowsNode": 4
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/environments/factory-hall/hall.glb": {
+   "bytes": 1106432,
+   "jsonSha1": "5d853612352a62ca",
+   "nodes": 8,
+   "reachable": 8,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 9,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/Food/realvirtual-Chocolate-Dark.glb": {
+   "bytes": 262456,
+   "jsonSha1": "2ba79bbe03749f9b",
+   "nodes": 3,
+   "reachable": 3,
+   "seed": {
+    "existingIds": 4,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/Food/realvirtual-Chocolate-Milk.glb": {
+   "bytes": 237100,
+   "jsonSha1": "4e91281b6c64af35",
+   "nodes": 3,
+   "reachable": 3,
+   "seed": {
+    "existingIds": 4,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/MobileRobots/AGVStacker.glb": {
+   "bytes": 469476,
+   "jsonSha1": "751ea3b0bcbe24e6",
+   "nodes": 68,
+   "reachable": 68,
+   "seed": {
+    "existingIds": 69,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 1,
+    "byKind": {
+     "ref": 1
+    },
+    "byStage": {
+     "exact": 1
+    },
+    "byVia": {
+     "authored": 1
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "983bb759b1bfe33e500e",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/CartonBox.glb": {
+   "bytes": 244524,
+   "jsonSha1": "c40b1b2475cb0011",
+   "nodes": 2,
+   "reachable": 2,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 3,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 1,
+    "byKind": {
+     "name": 1
+    },
+    "byStage": {
+     "name": 1
+    },
+    "byVia": {
+     "authored-name-in-owner": 1
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "4deb845b184159275f1a",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/ChainConveyor-1m.glb": {
+   "bytes": 2345036,
+   "jsonSha1": "1ec38569e975638d",
+   "nodes": 12,
+   "reachable": 12,
+   "seed": {
+    "existingIds": 13,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/ChainConveyor-2m.glb": {
+   "bytes": 4976280,
+   "jsonSha1": "b5531ee41afe0673",
+   "nodes": 12,
+   "reachable": 12,
+   "seed": {
+    "existingIds": 13,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/ChainConveyor-3m.glb": {
+   "bytes": 7200040,
+   "jsonSha1": "a60b922250357904",
+   "nodes": 12,
+   "reachable": 12,
+   "seed": {
+    "existingIds": 13,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/ChainTransferLeft.glb": {
+   "bytes": 2458944,
+   "jsonSha1": "84c36081251be007",
+   "nodes": 13,
+   "reachable": 13,
+   "seed": {
+    "existingIds": 14,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 1,
+    "sameNameSiblings": 1,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/ChainTransferRight.glb": {
+   "bytes": 2460588,
+   "jsonSha1": "e76cf8c81cad6e18",
+   "nodes": 13,
+   "reachable": 13,
+   "seed": {
+    "existingIds": 14,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 1,
+    "sameNameSiblings": 1,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/Europallet.glb": {
+   "bytes": 1760176,
+   "jsonSha1": "c6139ba50ce3c29d",
+   "nodes": 2,
+   "reachable": 2,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 3,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 1,
+    "byKind": {
+     "name": 1
+    },
+    "byStage": {
+     "name": 1
+    },
+    "byVia": {
+     "authored-name-in-owner": 1
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "c6ba4463dd07c1a10e0a",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/EuropalletLoaded.glb": {
+   "bytes": 2007816,
+   "jsonSha1": "2fd1d6bcfa7beba0",
+   "nodes": 11,
+   "reachable": 11,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 12,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 1,
+    "byKind": {
+     "name": 1
+    },
+    "byStage": {
+     "name": 1
+    },
+    "byVia": {
+     "authored-name-in-owner": 1
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "9d44b0e4c0d9025f9b0b",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/LoadingGantry.glb": {
+   "bytes": 607980,
+   "jsonSha1": "3bf6c24063125cbd",
+   "nodes": 294,
+   "reachable": 294,
+   "seed": {
+    "existingIds": 295,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletScanner.glb": {
+   "bytes": 1529356,
+   "jsonSha1": "dec3cb1213f363c4",
+   "nodes": 51,
+   "reachable": 51,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 52,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 19,
+    "byKind": {
+     "ref": 19
+    },
+    "byStage": {
+     "alias": 19
+    },
+    "byVia": {
+     "authored-content-root": 19
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "bf03672fecdcd40aaedb",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletSink.glb": {
+   "bytes": 4232,
+   "jsonSha1": "2fd883d7ddb6abbb",
+   "nodes": 1,
+   "reachable": 1,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 2,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletYardChargerStation.glb": {
+   "bytes": 3144,
+   "jsonSha1": "6922bd7743d7a948",
+   "nodes": 3,
+   "reachable": 3,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 4,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletYardEndEast.glb": {
+   "bytes": 26532,
+   "jsonSha1": "c5afbf417c2ee78b",
+   "nodes": 7,
+   "reachable": 7,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 8,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletYardEndWest.glb": {
+   "bytes": 26528,
+   "jsonSha1": "250fe0e69824f3ee",
+   "nodes": 7,
+   "reachable": 7,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 8,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletYardModule.glb": {
+   "bytes": 1968,
+   "jsonSha1": "36b2787285646f25",
+   "nodes": 5,
+   "reachable": 5,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 6,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletYardSlotMarking.glb": {
+   "bytes": 3164,
+   "jsonSha1": "5cc12b3e4e4f13ba",
+   "nodes": 6,
+   "reachable": 6,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 7,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/PalletYardWaitMarking.glb": {
+   "bytes": 1736,
+   "jsonSha1": "99466f334c2b526c",
+   "nodes": 2,
+   "reachable": 2,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 3,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/RollConveyor-1m.glb": {
+   "bytes": 1703824,
+   "jsonSha1": "662f0ef6f197e989",
+   "nodes": 10,
+   "reachable": 10,
+   "seed": {
+    "existingIds": 11,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/RollConveyor-2m.glb": {
+   "bytes": 2529016,
+   "jsonSha1": "8bdc6cf85747dd50",
+   "nodes": 14,
+   "reachable": 14,
+   "seed": {
+    "existingIds": 15,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 1,
+    "sameNameSiblings": 1,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/RollConveyor-3m-edit.glb": {
+   "bytes": 3353880,
+   "jsonSha1": "9d5390749ec0a341",
+   "nodes": 16,
+   "reachable": 16,
+   "seed": {
+    "existingIds": 17,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 1,
+    "sameNameSiblings": 2,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/RollConveyor-3m.glb": {
+   "bytes": 3353904,
+   "jsonSha1": "d68359a44fae464d",
+   "nodes": 16,
+   "reachable": 16,
+   "seed": {
+    "existingIds": 17,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 1,
+    "sameNameSiblings": 2,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/SphereMirror.glb": {
+   "bytes": 35996,
+   "jsonSha1": "dc447cacd62e6d6f",
+   "nodes": 1,
+   "reachable": 1,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 2,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/SphereRed.glb": {
+   "bytes": 279460,
+   "jsonSha1": "6e4b8f6362dec0a6",
+   "nodes": 1,
+   "reachable": 1,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 2,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/PalletHandling/Turntable.glb": {
+   "bytes": 1279348,
+   "jsonSha1": "d918f1c59b805109",
+   "nodes": 16,
+   "reachable": 16,
+   "seed": {
+    "existingIds": 17,
+    "seeded": 0,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 0,
+    "byKind": {},
+    "byStage": {},
+    "byVia": {},
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "da39a3ee5e6b4b0d3255",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/library/Robots/FanucCRX-10iA-L.glb": {
+   "bytes": 796920,
+   "jsonSha1": "ca617e68f8441302",
+   "nodes": 25,
+   "reachable": 25,
+   "seed": {
+    "existingIds": 7,
+    "seeded": 19,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 7,
+    "byKind": {
+     "ref": 7
+    },
+    "byStage": {
+     "exact": 7
+    },
+    "byVia": {
+     "authored": 7
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "6c67c543ccd5b1039262",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  },
+  "public:public/perf/Robots/FanucCRX-10iA-L-erratic.glb": {
+   "bytes": 792788,
+   "jsonSha1": "aa659240a06fee7c",
+   "nodes": 18,
+   "reachable": 18,
+   "seed": {
+    "existingIds": 0,
+    "seeded": 19,
+    "collisions": 0,
+    "duplicateExistingIds": 0,
+    "canonicalPathsUnique": true,
+    "ambiguousRawPaths": 0,
+    "sameNameSiblings": 0,
+    "names": {
+     "slash": 0,
+     "bracket": 0,
+     "backslash": 0,
+     "hashLead": 0,
+     "empty": 0
+    },
+    "seedMs": 0
+   },
+   "refs": {
+    "total": 2,
+    "byKind": {
+     "ref": 2
+    },
+    "byStage": {
+     "exact": 2
+    },
+    "byVia": {
+     "authored": 2
+    },
+    "unresolved": {
+     "missing": 0,
+     "ambiguous": 0
+    },
+    "guessOnly": 0,
+    "disagree": 0,
+    "todayUnresolved": 0,
+    "healedByMigration": 0,
+    "lostByMigration": 0
+   },
+   "refsDigest": "2f94d5af8e6b28d944bd",
+   "guessOnlyByComponent": {},
+   "signals": {
+    "total": 0,
+    "explicitName": 0,
+    "nameFollowsNode": 0
+   },
+   "overrides": {
+    "byNodeId": 0,
+    "byPath": 0,
+    "trsByNodeId": 0
+   },
+   "entries": []
+  }
+ },
+ "jsonOverrides": {},
+ "errors": {}
+}

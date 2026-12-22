@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://realvirtual.io/schema/odt/v1/components/ComponentFault.json",
+  "$ref": "../rv-odt.json#/$defs/ComponentFault"
+}

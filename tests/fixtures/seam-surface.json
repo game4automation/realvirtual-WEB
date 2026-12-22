@@ -1,0 +1,1972 @@
+{
+ "$note": [
+  "Versioned seam surface and seam inventory (plan-2673, plan-2598 2.4a). Generated parts: surface, typescript, anyEntries.",
+  "Hand-kept parts (people and plans): version, versions[], seams[], knownGaps[], legacySeams[], notSeams[]. Rewrite with `node scripts/seam-surface.mjs --write`; never edit surface by hand.",
+  "A surface change needs a higher version and an appended versions[] entry. versions[] and seams[] only grow, knownGaps[] and legacySeams[] only shrink (against the merge base).",
+  "Checked by tests/seam-surface.node.test.ts; each seam has a contract test built on tests/helpers/seam-harness.ts."
+ ],
+ "typescript": "5.9.3",
+ "version": 32,
+ "versions": [
+  {
+   "version": 1,
+   "plan": "plan-2673",
+   "reason": "initial seam surface: PluginContext with facades and augmentation, UIPluginRegistry, FeatureLoader.define, CommandRegistry.register",
+   "date": "2026-12-06",
+   "approvedBy": "plan-2673 (orchestrator D1)"
+  },
+  {
+   "version": 2,
+   "plan": "plan-2673",
+   "reason": "review fixes: track named aliases in normalized unions and call, construct and index signatures within expansion depth 2",
+   "date": "2026-12-06",
+   "approvedBy": "plan-2673 fix brief (accepted findings 4 and 5)"
+  },
+  {
+   "version": 3,
+   "plan": "plan-2673",
+   "reason": "checker symbol ids normalized ([unique name] instead of __@name@<id>, the id shifted after an unrelated landing); registerPlcEnsureProgramImpl (plan-2671 P2) classified as a single provider port",
+   "date": "2026-12-06",
+   "approvedBy": "plan-2673 landing (orchestrator D14 scope)"
+  },
+  {
+   "version": 4,
+   "plan": "plan-2665",
+   "reason": "new seam inspector-component-groups (P3: anchor card + member facets; owner release per rule 11)",
+   "date": "2026-12-06",
+   "approvedBy": "orchestrator (option A, 06.12.)"
+  },
+  {
+   "version": 5,
+   "plan": "LOP #746 follow-up (main red cad-import-lazy)",
+   "reason": "FeatureDefinition.importOnly opts import-only features into define-time kill-switch suppression while other feature bodies remain on demand",
+   "date": "2026-12-06",
+   "approvedBy": "orchestrator 06.12.2026: FeatureDefinition.importOnly (opt-in Kill-Switch für reine Import-Features usd/fbx/dxf)"
+  },
+  {
+   "version": 6,
+   "plan": "plan-2674",
+   "reason": "seam features states its order rule (declaration order, generated boot indices); gap features/order-unstated closed",
+   "date": "2026-12-06",
+   "approvedBy": "plan-2674 (orchestrator D3, D10)"
+  },
+  {
+   "version": 7,
+   "plan": "plan-2692",
+   "reason": "seam features: features declared in synchronous plugin init are withdrawn on dispose; late imports cannot reactivate them; features/no-release narrowed to user deactivation",
+   "date": "2026-12-08",
+   "approvedBy": "plan-2692 (orchestrator D6, D7 for Thomas 08.12.)"
+  },
+  {
+   "version": 8,
+   "plan": "plan-2695",
+   "reason": "FeatureDefinition.plugin declares plugin identity and user-toggle policy (including core protection) without loading a body; feature statuses carry that policy for on-demand intent controls",
+   "date": "2026-12-08",
+   "approvedBy": "plan-2695 (orchestrator D8 for Thomas 08.12.)"
+  },
+  {
+   "version": 9,
+   "plan": "plan-2695",
+   "reason": "FeatureBody.activate may decline with false (sync or async): keep the feature declared, discard staged export providers and retry activation on the next trigger; void activation remains unchanged",
+   "date": "2026-12-08",
+   "approvedBy": "plan-2695 (orchestrator D9 addendum for Thomas 08.12.)"
+  },
+  {
+   "version": 10,
+   "plan": "plan-2700",
+   "reason": "new seam dev-menu-sections: registerDevMenuSection(section: DevMenuSection, owner: string | DevMenuSectionOwner) -> disposer, a generic section entry of the dev toolbar popover (dev server only)",
+   "date": "2026-12-08",
+   "approvedBy": "thomas (plan-2700 D2, 2026-12-08)"
+  },
+  {
+   "version": 11,
+   "plan": "plan-2700",
+   "reason": "dev-menu-sections post-impl review W1/W2: DevMenuSectionEvents gains optional readonly isDisposed (viewer shutdown releases without a removed event), DevMenuSectionEntry gains source, unregisterDevMenuSections(owner, source?) releases per event source; bugfix to an already approved seam, additive and optional fields, unregisterDevMenuSections is the release side of the same registry (no new registration point, no new import target)",
+   "date": "2026-12-08",
+   "approvedBy": "orchestrator (plan-2700 post-impl review W1/W2, 08.12.)"
+  },
+  {
+   "version": 12,
+   "plan": "plan-2572",
+   "reason": "ViewerEvents gains editor-test-changed {active} (Phase 3 F6: guide stepper in the editor test run); PluginContext.emit/on/once widen by one event key, additive",
+   "date": "2026-12-08",
+   "approvedBy": "orchestrator (plan-2572 landing, 08.12.)"
+  },
+  {
+   "version": 13,
+   "plan": "plan-2695 P4",
+   "reason": "seam features: user deactivation temporarily withdraws owned definitions and restores their declaration and status order; final release drops parked definitions; activation-scoped installs expire on withdrawal and respect user intent; features/no-release closed (renummeriert wegen 2700 v10/v11 und 2572 v12, Orchestrator 08.12.)",
+   "date": "2026-12-08",
+   "approvedBy": "plan-2695 P4 task (Thomas 08.12.)"
+  },
+  {
+   "version": 14,
+   "plan": "plan-2695 P4 fix round 3",
+   "reason": "seam features releases definitions only; body-installed plugins remain the installing plugin's responsibility; live definitions take precedence over parked and obsolete activations in the plugin install gate (renummeriert wegen 2700 v10/v11 und 2572 v12, Orchestrator 08.12.)",
+   "date": "2026-12-08",
+   "approvedBy": "plan-2695 P4 fix round 3 task (Thomas 08.12.)"
+  },
+  {
+   "version": 15,
+   "plan": "plan-2001 C",
+   "reason": "PluginContext gains registerHoverMenu(id, entries) -> Promise<{dispose, changed}> plus the HoverMenuContext/HoverMenuEntry types: the existing legacy seam hover-menu (registerHoverMenu, takenUpBy plan-2598 2.1) becomes reachable from the plugin context for the Movable hover entries; no new registration point, release through the returned dispose",
+   "date": "2026-12-09",
+   "approvedBy": "orchestrator (plan-2001 C landing)"
+  },
+  {
+   "version": 16,
+   "plan": "plan-2714",
+   "reason": "inspector-sections: optional runtimeCopy opt-in so read-only Load readout and live MU DATA stay visible on runtime copies",
+   "date": "2026-12-10",
+   "approvedBy": "orchestrator for Thomas, 2026-12-10, release blocker load-stack/2714 P2"
+  },
+  {
+   "version": 17,
+   "plan": "plan-2726 P1",
+   "reason": "Per-viewer model-scoped point-kind registry and adapter authoring surface",
+   "date": "2026-12-10",
+   "approvedBy": "orchestrator P1 scope approval 2026-12-10"
+  },
+  {
+   "version": 18,
+   "plan": "plan-2726 P1 fixes",
+   "reason": "Point-kind candidate accepts the shared revision path snapshot; registry factory is installed by the lazy robot feature",
+   "date": "2026-12-10",
+   "approvedBy": "orchestrator P1 fix task 2026-12-10"
+  },
+  {
+   "version": 19,
+   "plan": "plan-2726 P2",
+   "reason": "MotionTarget adapter reach/subscription and declarative rail toggle; single-provider motion.target.set bridge",
+   "date": "2026-12-10",
+   "approvedBy": "orchestrator P2 guard-register scope approval"
+  },
+  {
+   "version": 20,
+   "plan": "plan-2709",
+   "approvedBy": "thomas",
+   "reason": "UISlot hint with core host for non-modal document hints (D8)",
+   "date": "2026-12-11"
+  },
+  {
+   "version": 21,
+   "plan": "plan-2737 P2",
+   "approvedBy": "plan-2737 reviewed P2 scope (D7, D9)",
+   "reason": "inspector-sections: optional readOnlySafe alongside runtimeCopy; the host passes readOnly and renders only opted-in sections in a restricted inspector",
+   "date": "2026-12-12"
+  },
+  {
+   "version": 22,
+   "plan": "plan-2706",
+   "reason": "Vorlauf zu plan-2598 2.14, R2-3 Teil Besitzer/Freigabe der Commands (plan-2706 D9): PluginContext gains commands: PluginCommandsFacade (register(desc) with the plugin as owner); CommandRegistry.register takes opts { owner? } and gains releaseOwner(owner, { park? }); user deactivation parks the owner's commands (place kept), removePlugin and the plugin dispose release them for good; the list() order becomes a rule (D1/D8); closes knownGaps commands/order-unstated and commands/no-owner-release (renumbered 16 -> 22 at landing because of 2714/2726/2709/2737 v16-v21)",
+   "date": "2026-12-09",
+   "approvedBy": "thomas (plan-2706 D2, 2026-12-09)"
+  },
+  {
+   "version": 23,
+   "plan": "plan-2708",
+   "reason": "PluginContext.capabilities exposes typed services with one plugin owner per key. FeatureDefinition.provides declares keys for on-demand activation through capability:<key>.",
+   "date": "2026-12-12",
+   "approvedBy": "thomas (plan-2708 D1-D4, 2026-12-09)"
+  },
+  {
+   "version": 24,
+   "plan": "plan-2741 P1",
+   "approvedBy": "plan-2741 orchestrator decisions D1 and D10",
+   "reason": "hierarchy-sections adds per-viewer registration of lazy sections below the hierarchy tree with owner release",
+   "date": "2026-12-12"
+  },
+  {
+   "version": 25,
+   "plan": "plan-2739",
+   "approvedBy": "thomas (plan-2739 D1, plugins 11, 2026-12-12)",
+   "reason": "FeatureDefinition.gate lets the loader withhold unreleased declarations and their startup status",
+   "date": "2026-12-12"
+  },
+  {
+   "version": 26,
+   "plan": "plan-2741 P2",
+   "approvedBy": "plan-2741 orchestrator decision D4",
+   "reason": "Inspector sections remove readOnlySafe. Locked inspectors render only core sections. Hierarchy section bodies receive HierarchyRowActions context with panelRef, onHover, onDoubleClick and onContextMenu.",
+   "date": "2026-12-13"
+  },
+  {
+   "version": 27,
+   "plan": "plan-2738 P2a",
+   "reason": "Expose read-only viewer keyboard scope and primary ownership through the existing PluginContext for component input features.",
+   "date": "2026-12-12",
+   "approvedBy": "thomas (plan-2738, plugins rule 1, 2026-12-12)"
+  },
+  {
+   "version": 28,
+   "plan": "plan-2792",
+   "reason": "Expose owner-scoped render quality overrides, mirror reporting and read-only render state through PluginContext.renderQuality.",
+   "date": "2026-12-16",
+   "approvedBy": "thomas"
+  },
+  {
+   "version": 29,
+   "plan": "plan-2793 P3",
+   "reason": "Node claims for hover and selection tooltips",
+   "date": "2026-12-16",
+   "approvedBy": "thomas"
+  },
+  {
+   "version": 30,
+   "plan": "plan-2852 P1",
+   "reason": "Document-scoped restrictive app profiles on project modules and command refusals",
+   "date": "2026-12-19",
+   "approvedBy": "plan-2852 D5 (orchestrator)"
+  },
+  {
+   "version": 31,
+   "plan": "plan-2852 P1 UI",
+   "reason": "App profile fields startWindow, refusalHint and readOnlyInspector; start window replaces Welcome/About, refusal note for user triggers, read-only Inspector",
+   "date": "2026-12-19",
+   "approvedBy": "plan-2852 D18/D19 (Thomas via orchestrator)"
+  },
+  {
+   "version": 32,
+   "plan": "plan-2852 P1b A",
+   "reason": "App profile field sessionOnly: the page keeps nothing in the browser (mirror of the manifest field app.sessionOnly, decided before the first restore)",
+   "date": "2026-12-20",
+   "approvedBy": "plan-2852 D27/D29 (Thomas via orchestrator)"
+  }
+ ],
+ "anyEntries": [],
+ "seams": [
+  {
+   "id": "app-profile",
+   "family": "Restrictive configuration layers owned by project entries",
+   "entry": "applyAppProfile(owner, profile, identity) returns a generation-specific release function.",
+   "latestRegistration": "Any time after project code consent, including after scene readiness.",
+   "callPoints": "Visibility, command admission and dispatch (with the refusal note for user triggers), component edits, mode admission, the Welcome/About request, the Inspector read-only state and the session-only storage policy (sessionOnly, union of owners, also decided early by the manifest field app.sessionOnly).",
+   "order": "Commutative intersection of permissions. All contributing owners must allow the action.",
+   "orderRule": null,
+   "lateRegistration": "Effective synchronously. Subscribers see a new snapshot on installation and release.",
+   "release": "The project owner releases on document change, clear, failed load, registration rollback and disposal. Authoring suppression and same-document reloads keep the policy.",
+   "contractTest": "tests/seam-contract-app-profile.node.test.ts",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/rv-app-profile.ts",
+     "symbol": "export function applyAppProfile"
+    }
+   ]
+  },
+  {
+   "id": "render-quality-overrides",
+   "family": "Temporary, installation-wide render quality reductions and read-only viewer render state",
+   "entry": "context.renderQuality.set replaces the caller's contribution and suspension options. release drops it. reportMirror describes an active environment mirror.",
+   "latestRegistration": "Any time while enabled. Reapply in onActivate after user re-enable.",
+   "callPoints": "Reconcile once on installation. Then apply at the end of settings batches, on contribution changes and at capture, XR and strategy transitions before rendering. Read the interval at dispatch. Notify listeners after the triggering operation completes its state changes. In onEffectiveChange and state.onChange, defer setRenderStrategy (install or remove), capture start or stop (including video) and capture frames with queueMicrotask. Synchronous calls throw before mutation.",
+   "order": "Commutative. Off wins for reflection and AO. The longest interval wins regardless of registration order.",
+   "orderRule": null,
+   "lateRegistration": "Writes, subscriptions and mirror reports queue in order until the first dynamic import installs the module. Frames and captures use user values until then. Overrides take effect at installation and later writes apply synchronously. Removal or disable cancels pending calls.",
+   "release": "User disable removes the contribution, mirror report and subscriptions. Removal and dispose also close this installation permanently. Model clear preserves installation-wide contributions. Model-specific users release their own contribution.",
+   "contractTest": "tests/seam-contract-render-quality-overrides.node.test.ts",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/rv-plugin-context.ts",
+     "symbol": "readonly renderQuality: PluginRenderQualityFacade"
+    }
+   ]
+  },
+  {
+   "id": "tooltip-node-claims",
+   "family": "features presenting their own information for individual scene nodes",
+   "entry": "tooltipRegistry.registerNodeClaim(owner, predicate) returns a disposer",
+   "latestRegistration": "any time while the owner is active",
+   "callPoints": "GenericTooltipController checks object hover, focused drives and selection pins",
+   "order": "union of predicates, with no priority",
+   "orderRule": null,
+   "lateRegistration": "registry revision reconciles existing cards immediately",
+   "release": "each owner calls its idempotent disposer on disable, model clear and disposal",
+   "contractTest": "tests/seam-contract-tooltip-node-claims.node.test.ts",
+   "hits": [
+    "method:src/core/hmi/tooltip/tooltip-registry.ts#TooltipContentRegistry.registerNodeClaim"
+   ]
+  },
+  {
+   "id": "capabilities",
+   "family": "typed services shared by plugins in one viewer, including the core key scenario.active",
+   "entry": "context.capabilities.provide(key, service) returns a disposer. A feature declares provides in register.ts.",
+   "latestRegistration": "Provide in synchronous init and again in onActivate or onModeActivate after user re-enable. Feature activation must provide by completion and must never await require.",
+   "callPoints": "get reads synchronously. require ensures the live declaring feature with capability:<key> and resolves to CapabilityResult, with a 30 s default timeout. onChange reports provider arrival and departure for that key.",
+   "order": "n/a because each key has a single provider. A second provider is refused and reported in Problems.",
+   "orderRule": null,
+   "lateRegistration": "Immediately visible to get and pending requests. If another plugin provides the service, def.plugin.id must name it. Otherwise requests assume the feature id. Redefinition replaces the declaration and permits fresh activation. Parking and importOnly suppression withdraw it, so a stale import cannot activate it.",
+   "release": "The providing plugin owns the service. Switching off the provider (def.plugin.id or the feature id) withdraws it until re-registration and ends pending requests as released, even when it also declares the feature. Requester release also ends its requests. Removal and dispose close the context permanently. Mode switches and model clear keep installation-wide services (D6). The service reports model value changes.",
+   "contractTest": "tests/seam-contract-capabilities.node.test.ts",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/rv-plugin-context.ts",
+     "symbol": "readonly capabilities: PluginCapabilitiesFacade"
+    }
+   ]
+  },
+  {
+   "id": "features",
+   "family": "on-demand features declared by a register.ts stub and activated by a trigger",
+   "entry": "viewer.features.define(def: FeatureDefinition)",
+   "latestRegistration": "before the first trigger of its kind fires (startup triggers before boot ends, component: before the model prescan); importOnly is read only by define at the register call",
+   "callPoints": "FeatureLoader.ensureForTrigger / ensureForComponentTypes / ensureForMode, scene:ready after whenSceneReady(); a switch changed from on to off after define leaves the definition on demand; the import body rechecks at activation and supplies no provider (import-lazy-rest: rechecks a kill-switch changed after declaration); activate returning false (also async) declines without failure, leaves the feature declared, discards staged export providers and allows activation on the next trigger",
+   "order": "declaration order: one trigger activates its features in the order of the first define of each id; a re-define (off/on) keeps that place, except after an importOnly suppression, which removed the definition: its next define declares it anew at the end; a call with several component types visits them type by type in the order given; the boot declarations come from the generated indices (core-features.index.ts, private index, plan-2674), so their order is explicit",
+   "orderRule": "plan-2674 D3: declaration order (first define of an id; a re-define keeps its place unless an importOnly suppression removed the definition)",
+   "lateRegistration": "misses a trigger that already fired; the next trigger of its kind activates it (a component built before activation reports feature-late-component); after an importOnly definition was suppressed, switching from off to on leaves it not on demand until another define or restart; an import settling after temporary or final withdrawal cannot start activation; a withdrawn import or activation writes no status or Problems row when it settles; the real viewer blocks late installs unless a live declaration exists for that plugin id; re-enable plus a new trigger starts a fresh activation; owner capture covers synchronous init only, not continuations after await, and synchronous host callbacks reached during init inherit that init owner (callbacks are not masked)",
+   "release": "synchronous plugin init captures plugin.id as definition owner (nested installs save/restore it); user deactivation withdraws that owner's definitions, mode guards, import-format and export declarations and status rows, remembering definitions for re-enable before slots and lifecycle delivery, in their original entry and status order; callPlugin(dispose), including removePlugin and viewer shutdown, finally withdraws current and parked definitions even if the hook is missing or throws; ownerless definitions remain; another owner's same-id replacement survives restore; plugin events carry only ids and clean registries for that id, including parent-owned features; release covers definitions only: body-installed plugins remain the installing plugin's responsibility, with no tracking or give-back by the loader; every body install checks viewer disposal and user intent for the plugin id; a live declaration for that plugin id takes precedence over parked definitions and obsolete activations, regardless of owner, but its own user-disabled owner blocks installation; without a live declaration, parked definitions and withdrawn activations still in flight block that plugin id, including ownerless bodies; define with importOnly and all declared formats switched off uses the same withdrawal path (a startup row recorded before the first define stays); without importOnly it stays on demand",
+   "contractTest": "tests/seam-contract-features.node.test.ts",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/rv-feature-loader.ts",
+     "symbol": "define(def: FeatureDefinition): void"
+    }
+   ]
+  },
+  {
+   "id": "ui-slots",
+   "family": "UI slot entries of plugins (the UISlot layout positions)",
+   "entry": "plugin.slots (registered by use()), uiRegistry.register({id, slots, modes}), ctx.registerUISlots(slots)",
+   "latestRegistration": "any time (reactive through subscribe/getSnapshot)",
+   "callPoints": "the host of each slot reads getSlotComponents(slot) on every registry snapshot",
+   "order": "order (lower first, default 100), ties keep registration order, a plugin switched off and on returns to its own place (contract-ui-surfaces 3)",
+   "orderRule": "contract-ui-surfaces 3",
+   "lateRegistration": "reaches subscribers with the next snapshot",
+   "release": "owner id: the host unregisters plugin.slots on deactivation and removePlugin (dispose); slots from ctx.registerUISlots only through their disposer (gap ui-slots/context-release-on-disable)",
+   "contractTest": "tests/seam-contract-ui-slots.node.test.ts",
+   "hits": [
+    "method:src/core/rv-ui-registry.ts#UIPluginRegistry.register"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/rv-plugin-context.ts",
+     "symbol": "registerUISlots(slots: UISlotEntry[]): () => void"
+    }
+   ]
+  },
+  {
+   "id": "commands",
+   "family": "command descriptors (model and simulation changes, read queries)",
+   "entry": "commandRegistry.register(desc: CommandDescriptor, opts?: { owner? }) -> generation-guarded disposer; plugins: context.commands.register(desc) with the plugin id as owner (plan-2706)",
+   "latestRegistration": "before the first dispatch of its id",
+   "callPoints": "dispatch by id; list() for discovery (MCP, palette)",
+   "order": "registration order: the first registration of an id sets its place in list(), a re-registration keeps it and wins the content; an owner release on user deactivation parks the place and the next registration of the id takes it back; the disposer and the final owner release (removePlugin, dispose) delete the place, so a later registration goes to the end; consumers that need another order (palette) sort themselves",
+   "orderRule": "plan-2706 D1/D8: first registration of an id (a re-registration keeps its place; a place parked on user deactivation is taken back by the next registration; disposer and final owner release delete it)",
+   "lateRegistration": "visible immediately; the last registration of an id wins; through context.commands only while the plugin is installed and on: a switched-off context refuses until re-enable (register again in onActivate and, for plugins with modes, in onModeActivate), a finally released one (removePlugin, viewer end) refuses for good (plan-2706 B.1 #1)",
+   "release": "by owner through context.commands: user deactivation ('user-disabled', or onDeactivate) parks the plugin's commands, removePlugin ('removed') and the plugin dispose at viewer end release them for good and drop the parked places (D10); a mode switch and a model change keep them (installation-wide, D5: a plugin that builds a command for one model releases it itself through the disposer on model clear, plugins 4); ownerless registrations only through their disposer; a re-registration by another owner takes the entry over and the old owner's release leaves it (D7)",
+   "contractTest": "tests/seam-contract-commands.node.test.ts",
+   "hits": [
+    "method:src/core/hmi/rv-command-registry.ts#CommandRegistry.register"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/hmi/reference-store-address-commands.ts",
+     "symbol": "ensureReferenceStoreAddressCommandsRegistered"
+    }
+   ]
+  },
+  {
+   "id": "inspector-component-groups",
+   "family": "type-neutral inspector component groups: an anchor card with registered member facets (plan-2665 P3; orchestrator option A, 06.12.)",
+   "entry": "registerInspectorComponentGroup(spec: InspectorComponentGroup) / registerInspectorComponentGroupMember(spec: InspectorComponentGroupMember) -> disposer",
+   "latestRegistration": "any time, before or after the first inspector render",
+   "callPoints": "PropertyInspector's authored editable and pathless runtime read-only component lists both render through InspectorComponentList",
+   "order": "contract-ui-surfaces 3: declared order (lower first, default 100), ties by first registration order, an owner switched off and on returns to its own place when its activation hook re-registers; the anchor stays first within its card, independent ordinary cards keep their component-list positions",
+   "orderRule": "contract-ui-surfaces 3: declared order, ties by registration order, own place after off/on (plan-2665 P3: anchor first within its card)",
+   "lateRegistration": "live: registry revision and subscribeInspectorComponentGroups notify useSyncExternalStore to re-render an open InspectorComponentList; a member without its registered anchor present stays an ordinary card; owner activation hooks re-register synchronously after off/on; deferred-import is n/a because these registration APIs import nothing and have no deferred completion",
+   "release": "owner is the plugin/feature id: the host calls unregisterInspectorComponentGroups(owner) beside UI-slot cleanup on deactivation and removePlugin (contract-plugins 11, contract-ui-surfaces 6); explicit generation-guarded disposers remain idempotent; member release restores its ordinary card, anchor release restores all its ordinary cards, and other owners survive; release-on-model-clear is n/a because these are installation-scoped presentation rules, like declared slots (contract-ui-surfaces 6: deactivation and dispose), not resources built for a model; core Robot point uses its own registration id as owner, robot-point",
+   "contractTest": "tests/seam-contract-inspector-component-groups.node.test.ts",
+   "hits": [
+    "fn:src/core/hmi/rv-inspector-component-group-registry.ts#registerInspectorComponentGroup",
+    "fn:src/core/hmi/rv-inspector-component-group-registry.ts#registerInspectorComponentGroupMember"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/hmi/InspectorComponentList.tsx",
+     "symbol": "export function InspectorComponentList"
+    }
+   ]
+  },
+  {
+   "id": "dev-menu-sections",
+   "family": "sections of the dev toolbar popover (dev server only): thin entries {id, title, order, load} whose body loads when the popover renders them (plan-2700 P1, Thomas D2 08.12.)",
+   "entry": "registerDevMenuSection(section: DevMenuSection, owner: string | DevMenuSectionOwner) -> idempotent disposer; unregisterDevMenuSections(owner, source?)",
+   "latestRegistration": "any time, before or after the dev toolbar popover first renders",
+   "callPoints": "DevMenuSectionsHost (lazy-loaded by DevToolbarPopover) reads devMenuSections() on every registry revision (useSyncExternalStore); a body loads through loadDevMenuSectionBody when the host renders the section",
+   "order": "contract-ui-surfaces 3: order (lower first, default 100), ties keep the first registration of an id, an id registered again (owner switched off and on, re-registered by its activation hook) returns to its own place",
+   "orderRule": "contract-ui-surfaces 3: declared order, ties by first registration of the id, own place after off/on",
+   "lateRegistration": "live: the registry revision advances and subscribers (the open popover) are notified; the entry is in devMenuSections() immediately",
+   "release": "the returned disposer (idempotent, only its own entry) and unregisterDevMenuSections(owner); an owner given with its plugin events ({id, events: context.events}) is released, scoped to that event source, when plugins-changed reports user-disabled or removed for that id and when the source reports isDisposed (RVViewer.dispose() disposes plugins without a removed event; post-impl review W1/W2) (contract-ui-surfaces 6); replacing an entry drops its orphaned subscription; release-on-model-clear is n/a because a dev section is installation-scoped presentation, like a declared slot; a load() settling after release resolves null and renders nothing",
+   "contractTest": "tests/seam-contract-dev-menu-sections.node.test.ts",
+   "hits": [
+    "fn:src/core/hmi/dev-menu-sections.ts#registerDevMenuSection",
+    "surface:registerDevMenuSection"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/hmi/DevMenuSectionsHost.tsx",
+     "symbol": "export function DevMenuSectionsHost"
+    }
+   ]
+  },
+  {
+   "id": "hierarchy-sections",
+   "family": "sections below the hierarchy tree, per viewer, with thin entries {id, title, order, load} (plan-2741 P1)",
+   "entry": "registerHierarchySection(viewer, section, owner) -> idempotent disposer and unregisterHierarchySections(viewer, owner)",
+   "latestRegistration": "any time, before or after the first hierarchy render",
+   "callPoints": "HierarchyBrowser lazy-loads HierarchySectionsHost and its registry. The host reads hierarchySections(viewer) on each revision via useSyncExternalStore and loads each body on render with {viewer, sectionId}. HierarchyRowActions context supplies {panelRef, onHover, onDoubleClick, onContextMenu} from the hierarchy panel and is null outside that host.",
+   "order": "Ascending order, default 100. Ties follow first registration of each id in this viewer. Re-registration restores its place.",
+   "orderRule": "contract-ui-surfaces 3: declared order, ties by first registration of the id, own place after off/on",
+   "lateRegistration": "Live. The revision advances and subscribers see the new section immediately.",
+   "release": "The disposer releases only its own registration. unregisterHierarchySections releases by owner in this viewer. Owner events release on confirmed plugins-changed user-disabled or removed. Model clear keeps installation-scoped entries. Viewer disposal clears them on access. A body import settling after release or replacement is discarded.",
+   "contractTest": "tests/seam-contract-hierarchy-sections.node.test.ts",
+   "hits": [
+    "fn:src/core/hmi/hierarchy-sections.ts#registerHierarchySection",
+    "surface:registerHierarchySection"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/hmi/HierarchySectionsHost.tsx",
+     "symbol": "export function HierarchySectionsHost"
+    }
+   ]
+  },
+  {
+   "id": "robotTools.pointKinds",
+   "family": "point authoring kinds",
+   "entry": "robotTools.pointKinds(viewer).register(adapter, owner), installed by robot-quick-program",
+   "latestRegistration": "after robot-quick-program activation; owners ensure the robot feature before registration, then re-register onModelLoaded/onActivate",
+   "callPoints": "owns -> shared cached IKPath snapshot -> candidate -> editRefusal/motionOwner -> solve -> commitGesture",
+   "order": "registration order; IK wins; first valid adapter wins, conflicts reported",
+   "orderRule": "registration order",
+   "lateRegistration": "next selection reevaluation observes the raised version",
+   "release": "owner deactivation/removal and model clear release registrations; disposed viewer purged on access; unregister cancels gestures before notifying readers",
+   "contractTest": "tests/robot-point-kinds.node.test.ts",
+   "hits": [
+    "method:src/core/engine/rv-robot-point-kinds.ts#PointEditKindRegistry.register"
+   ]
+  }
+ ],
+ "knownGaps": [
+  {
+   "seam": "ui-slots",
+   "case": "context-release-on-disable",
+   "today": "slots registered through ctx.registerUISlots (key <id>:ui) stay on deactivation, model clear and removePlugin; the host unregisters only <id>, clearStatus() clears node statuses only",
+   "closedBy": "plan-2598 2.1"
+  }
+ ],
+ "legacySeams": [
+  {
+   "id": "hover-menu",
+   "entry": "hoverMenuRegistry.register / registerHoverMenu(viewer, providerId, entries)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/hmi/register-hover-menu.tsx#registerHoverMenu",
+    "method:src/core/hmi/hover-menu-registry.ts#HoverMenuRegistry.register",
+    "surface:hoverMenuFor",
+    "surface:registerHoverMenu"
+   ]
+  },
+  {
+   "id": "context-menu",
+   "entry": "viewer.contextMenu.register({pluginId, items})",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "method:src/core/hmi/context-menu-store.ts#ContextMenuStore.register",
+    "surface:viewer.contextMenu"
+   ]
+  },
+  {
+   "id": "component-actions",
+   "entry": "componentActionRegistry.register(type, actions)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "method:src/core/hmi/rv-component-action-registry.ts#ComponentActionRegistry.register",
+    "surface:componentActionRegistry"
+   ]
+  },
+  {
+   "id": "field-renderers",
+   "entry": "fieldRendererRegistry.register(entry) and its per-type defaults, group presentation, visibility; section content; inspector field writers",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/hmi/rv-inspector-field-writer-registry.ts#registerInspectorFieldWriter",
+    "method:src/core/hmi/rv-field-renderer-registry.ts#FieldRendererRegistry.register",
+    "method:src/core/hmi/rv-field-renderer-registry.ts#FieldRendererRegistry.registerDefaults",
+    "method:src/core/hmi/rv-field-renderer-registry.ts#FieldRendererRegistry.registerGroupPresentation",
+    "method:src/core/hmi/rv-field-renderer-registry.ts#FieldRendererRegistry.registerVisibility",
+    "method:src/core/hmi/rv-section-content-registry.ts#sectionContentRegistry.register",
+    "surface:fieldRendererRegistry"
+   ]
+  },
+  {
+   "id": "field-row-actions",
+   "entry": "registerFieldRowAction(action)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/hmi/rv-field-row-actions.ts#registerFieldRowAction",
+    "surface:registerFieldRowAction"
+   ]
+  },
+  {
+   "id": "inspector-sections",
+   "entry": "registerInspectorSection(owner, component, options?: { runtimeCopy? }) / registerLazyInspectorSection(owner, load, options?: { runtimeCopy? }). Locked inspectors render only core sections.",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/hmi/rv-inspector-section-store.ts#registerInspectorSection",
+    "fn:src/core/hmi/rv-inspector-section-store.ts#registerLazyInspectorSection",
+    "surface:registerInspectorSection"
+   ]
+  },
+  {
+   "id": "search-actions",
+   "entry": "registerSearchAction(action)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/hmi/search-action-registry.ts#registerSearchAction",
+    "surface:registerSearchAction"
+   ]
+  },
+  {
+   "id": "tooltips",
+   "entry": "tooltipRegistry.register / registerController / resolvers",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "method:src/core/hmi/tooltip/tooltip-registry.ts#TooltipContentRegistry.register",
+    "method:src/core/hmi/tooltip/tooltip-registry.ts#TooltipContentRegistry.registerController",
+    "method:src/core/hmi/tooltip/tooltip-registry.ts#TooltipContentRegistry.registerDataResolver",
+    "method:src/core/hmi/tooltip/tooltip-registry.ts#TooltipContentRegistry.registerSearchDisplayResolver",
+    "method:src/core/hmi/tooltip/tooltip-registry.ts#TooltipContentRegistry.registerSearchResolver",
+    "surface:tooltipRegistry"
+   ]
+  },
+  {
+   "id": "anchored-popover",
+   "entry": "popoverContentRegistry.register(id, component, options)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "method:src/core/hmi/popover-store.ts#PopoverContentRegistry.register",
+    "surface:popoverContentRegistry"
+   ]
+  },
+  {
+   "id": "statistics-sections",
+   "entry": "viewer.stats.register(spec)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "method:src/core/stats/rv-stats-registry.ts#ScopedStatsRegistry.register",
+    "method:src/core/stats/rv-stats-registry.ts#StatsRegistry.register",
+    "surface:viewer.stats"
+   ]
+  },
+  {
+   "id": "des-badge-rows",
+   "entry": "registerDesKpiRowProvider / registerDesState / registerKpiSourceProvider",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/plugins/des/des-kpi-track.ts#registerKpiSourceProvider",
+    "fn:src/plugins/des/hmi/des-stat-colors.ts#registerDesState",
+    "fn:src/plugins/des/hmi/des-stats-gizmos.ts#registerDesKpiRowProvider",
+    "surface:registerDesKpiRowProvider",
+    "surface:registerDesState"
+   ]
+  },
+  {
+   "id": "windows",
+   "entry": "registerWindow / registerStoreWindow / registerFlagWindow / registerDockedWindow / registerPanelOpener / registerPanelHostReadiness / registerRecordingPanel",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/engine/rv-recording-hmi.ts#registerRecordingPanel",
+    "fn:src/core/hmi/panel-registry.ts#registerPanelHostReadiness",
+    "fn:src/core/hmi/panel-registry.ts#registerPanelOpener",
+    "fn:src/core/hmi/register-window.ts#registerDockedWindow",
+    "fn:src/core/hmi/register-window.ts#registerFlagWindow",
+    "fn:src/core/hmi/register-window.ts#registerStoreWindow",
+    "fn:src/core/hmi/register-window.ts#registerWindow"
+   ]
+  },
+  {
+   "id": "help-topics",
+   "entry": "registerHelpTopic(sourceId, topic)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/hmi/help-topic-registry.ts#registerHelpTopic"
+   ]
+  },
+  {
+   "id": "ui-elements",
+   "entry": "registerUIElement(id, rule)",
+   "takenUpBy": "plan-2598 2.1",
+   "hits": [
+    "fn:src/core/hmi/ui-context-store.ts#registerUIElement"
+   ]
+  },
+  {
+   "id": "scene-gizmos",
+   "entry": "viewer.gizmoManager; registerOverlayProducer(category)",
+   "takenUpBy": "plan-2598 2.7",
+   "hits": [
+    "fn:src/core/overlay-visibility-store.ts#registerOverlayProducer",
+    "surface:viewer.gizmoManager"
+   ]
+  },
+  {
+   "id": "plugin-overlay",
+   "entry": "context.overlay (PluginContext, plan-2282)",
+   "takenUpBy": "plan-2598 2.7",
+   "hits": [
+    "surface:context.overlay"
+   ]
+  },
+  {
+   "id": "components",
+   "entry": "registerComponent(factory) and the per-type registrations of rv-component-registry (schema, capabilities, authoring defaults, pre-bake hooks, geometry recipe, ui meta, effective data, tooltip components)",
+   "takenUpBy": "plan-2598 2.3",
+   "hits": [
+    "fn:src/core/engine/rv-component-registry.ts#registerAuthoringDefaults",
+    "fn:src/core/engine/rv-component-registry.ts#registerCapabilities",
+    "fn:src/core/engine/rv-component-registry.ts#registerComponent",
+    "fn:src/core/engine/rv-component-registry.ts#registerComponentSchema",
+    "fn:src/core/engine/rv-component-registry.ts#registerGeometryRecipe",
+    "fn:src/core/engine/rv-component-registry.ts#registerInstanceFieldResolver",
+    "fn:src/core/engine/rv-component-registry.ts#registerParamApply",
+    "fn:src/core/engine/rv-component-registry.ts#registerPreBakeHook",
+    "fn:src/core/engine/rv-component-types.ts#registerFieldTypeTrigger",
+    "fn:src/core/engine/rv-field-meta.ts#registerEffectiveData",
+    "fn:src/core/engine/rv-tooltip-component.ts#registerTooltipComponent",
+    "fn:src/core/engine/rv-ui-meta.ts#registerUiMeta"
+   ]
+  },
+  {
+   "id": "component-field-rules",
+   "entry": "field candidate checks, rule dependencies, field write commands/refusals, transform-commit participants, swap rebinders",
+   "takenUpBy": "plan-2598 2.3",
+   "hits": [
+    "fn:src/core/engine/rv-component-registry.ts#registerFieldCandidateCheck",
+    "fn:src/core/engine/rv-component-registry.ts#registerFieldRuleDependencies",
+    "fn:src/core/engine/rv-component-registry.ts#registerFieldWriteCommand",
+    "fn:src/core/engine/rv-component-registry.ts#registerFieldWriteRefusal",
+    "fn:src/core/engine/rv-field-candidate-checks.ts#registerFieldCandidateCheck",
+    "fn:src/core/engine/rv-swap-rebinder-registry.ts#registerSwapRebinder",
+    "fn:src/core/engine/rv-transform-commit-participants.ts#registerTransformCommitParticipant"
+   ]
+  },
+  {
+   "id": "component-params",
+   "entry": "parametric fields/resolvers/rebuild/validators, planning param resolvers, placement program resolvers and reference vetoes",
+   "takenUpBy": "plan-2598 2.3",
+   "hits": [
+    "fn:src/core/hmi/placement-transform-op.ts#registerPlacementProgramResolver",
+    "fn:src/core/params/rv-param-field.ts#registerParamFieldResolver",
+    "fn:src/core/params/rv-param-field.ts#registerParamFields",
+    "fn:src/core/params/rv-param-field.ts#registerParamRebuild",
+    "fn:src/core/params/rv-param-field.ts#registerParamValidator",
+    "fn:src/core/params/rv-param-placement-check.ts#registerPlacementReferenceVeto",
+    "fn:src/core/planning/rv-planning-component-params.ts#registerComponentParamResolver",
+    "fn:src/core/planning/rv-planning-component-params.ts#registerComponentRebuild"
+   ]
+  },
+  {
+   "id": "logic-steps",
+   "entry": "registerLogicStepBuilder(type, builder) / registerLogicStepDesOptions",
+   "takenUpBy": "plan-2598 2.3",
+   "hits": [
+    "fn:src/core/engine/rv-logic-step-registry.ts#registerLogicStepBuilder",
+    "fn:src/plugins/des/rv-des-logic-check.ts#registerLogicStepDesOptions"
+   ]
+  },
+  {
+   "id": "material-flow",
+   "entry": "registerMaterialFlow(def) / registerDesHooks / registerHookPayloadCodec / DES named actions",
+   "takenUpBy": "plan-2598 2.3",
+   "hits": [
+    "fn:src/core/material-flow/registry.ts#registerMaterialFlow",
+    "fn:src/plugins/des/des-hook-adapter.ts#registerDesHooks",
+    "fn:src/plugins/des/rv-des-hook-payload-codec.ts#registerHookPayloadCodec",
+    "fn:src/plugins/des/rv-des-named-actions.ts#registerAction"
+   ]
+  },
+  {
+   "id": "behaviors",
+   "entry": "BehaviorManager.register(id, behavior) / PluginContext.registerBehavior",
+   "takenUpBy": "plan-2598 2.3",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/behaviors.ts",
+     "symbol": "register(id: string, behavior: Behavior"
+    }
+   ]
+  },
+  {
+   "id": "tick-stages",
+   "entry": "simLoop.onTick(stage, callback, order)",
+   "takenUpBy": "plan-2598 2.3",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/facades/sim-loop-facade.ts",
+     "symbol": "onTick(stage: TickStage"
+    }
+   ]
+  },
+  {
+   "id": "export-providers",
+   "entry": "exportProviderRegistry.register / PluginContext.registerExportProvider",
+   "takenUpBy": "plan-2598 2.14",
+   "hits": [
+    "method:src/core/export/rv-export-provider.ts#ExportProviderRegistry.register"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/rv-plugin-context.ts",
+     "symbol": "registerExportProvider(provider: DocumentExportProvider)"
+    }
+   ]
+  },
+  {
+   "id": "import-providers",
+   "entry": "ImportProviderRegistry.register / registerCadProvider / registerGeometryRecipeWriter",
+   "takenUpBy": "plan-2598 2.14",
+   "hits": [
+    "fn:src/core/editor/rv-cad-provider.ts#registerCadProvider",
+    "fn:src/core/editor/rv-geometry-recipe.ts#registerGeometryRecipeWriter",
+    "method:src/core/import/rv-import-provider.ts#ImportProviderRegistry.register"
+   ]
+  },
+  {
+   "id": "run-hooks",
+   "entry": "features.addRunHook / RunPreparationRegistry.register / PluginContext.registerRunPreparation",
+   "takenUpBy": "plan-2598 2.14",
+   "hits": [
+    "method:src/core/rv-run-preparation-registry.ts#RunPreparationRegistry.register"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/rv-feature-loader.ts",
+     "symbol": "addRunHook(id: string, hook: RunPreparation"
+    }
+   ]
+  },
+  {
+   "id": "context-capabilities",
+   "entry": "PluginContext.collisionCandidates.setProvider / behaviorModifiers",
+   "takenUpBy": "plan-2598 2.14",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/rv-plugin-context.ts",
+     "symbol": "setProvider(provider: CollisionCandidateProvider | null)"
+    },
+    {
+     "file": "src/core/rv-plugin-context.ts",
+     "symbol": "readonly behaviorModifiers: BehaviorModifierCapability"
+    }
+   ]
+  },
+  {
+   "id": "prototype-capabilities",
+   "entry": "Object.defineProperty on PluginContextImpl.prototype (stage record, MU data, multiuser leader)",
+   "takenUpBy": "plan-2598 2.14",
+   "hits": [],
+   "anchors": [
+    {
+     "file": "src/core/facades/stage-record-facades.ts",
+     "symbol": "installStageRecordCapabilities(proto: object = PluginContextImpl.prototype)"
+    },
+    {
+     "file": "src/core/facades/mu-data-facade.ts",
+     "symbol": "Object.defineProperty(PluginContextImpl.prototype, 'muData'"
+    },
+    {
+     "file": "src/core/multiuser/rv-mu-plugin-context.ts",
+     "symbol": "Object.defineProperty(PluginContextImpl.prototype, 'multiuserLeaderHost'"
+    }
+   ]
+  },
+  {
+   "id": "mcp-tools",
+   "entry": "@McpTool decorator / MCP help topics",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/plugins/mcp-bridge/rv-mcp-help-tool.ts#registerHelpTopic"
+   ],
+   "anchors": [
+    {
+     "file": "src/core/engine/rv-mcp-tools.ts",
+     "symbol": "export function McpTool(description: string"
+    }
+   ]
+  },
+  {
+   "id": "robot-program",
+   "entry": "registerRobotVendor / registerRobotProgramSource / registerOwnProgramProvider / registerRobotToolChangePort / registerIKPointBindingProvider",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/core/engine/rv-ik-point-binding.ts#registerIKPointBindingProvider",
+    "fn:src/core/engine/rv-robot-own-program.ts#registerOwnProgramProvider",
+    "fn:src/core/engine/rv-robot-tool-change-port.ts#registerRobotToolChangePort",
+    "fn:src/core/robot-program/rv-robot-program-source.ts#registerRobotProgramSource",
+    "fn:src/core/robot-program/rv-robot-vendors.ts#registerRobotVendor"
+   ]
+  },
+  {
+   "id": "library-sources",
+   "entry": "registerLibrarySourceProvider(provider)",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/core/library/library-source-registry.ts#registerLibrarySourceProvider"
+   ]
+  },
+  {
+   "id": "connection-types",
+   "entry": "registerBuiltinConnectionType(def)",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/core/engine/rv-connection-registry.ts#registerBuiltinConnectionType"
+   ]
+  },
+  {
+   "id": "recording-targets",
+   "entry": "registerRecordingTarget(id, resolve)",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/core/engine/rv-recording-targets.ts#registerRecordingTarget"
+   ]
+  },
+  {
+   "id": "embed-extensions",
+   "entry": "registerEmbedExtension / registerEmbedComponentFeature",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/embed/rv-embed-extensions.ts#registerEmbedComponentFeature",
+    "fn:src/embed/rv-embed-extensions.ts#registerEmbedExtension"
+   ]
+  },
+  {
+   "id": "axis-ownership",
+   "entry": "registerAxisOwnershipParticipant / registerAxisClaimYield",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/core/engine/rv-axis-ownership.ts#registerAxisClaimYield",
+    "fn:src/core/engine/rv-axis-ownership.ts#registerAxisOwnershipParticipant"
+   ]
+  },
+  {
+   "id": "wait-sources",
+   "entry": "WaitRegistry.addSource / registerBehaviorWaitSource",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/core/diagnostics/rv-behavior-wait-sources.ts#registerBehaviorWaitSource",
+    "method:src/core/diagnostics/rv-wait-registry.ts#WaitRegistry.addSource"
+   ]
+  },
+  {
+   "id": "des-snapshot-participants",
+   "entry": "SnapshotRegistry.register(participant)",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "method:src/plugins/des/rv-snapshot-registry.ts#SnapshotRegistry.register"
+   ]
+  },
+  {
+   "id": "model-options",
+   "entry": "registerModelOptionModules(modules)",
+   "takenUpBy": "plan-2598 catalogue (remaining seams, plan to be named)",
+   "hits": [
+    "fn:src/plugins/models/model-option-plugin.ts#registerModelOptionModules"
+   ]
+  }
+ ],
+ "notSeams": [
+  {
+   "reason": "model and document data index: filled by the loader or engine from model content (nodes, signals, groups, sensors, snaps, connections, tweens, materials, placements, owners), not an extension point that plugins dock onto",
+   "hits": [
+    "fn:private:src/plc/rv-motion-target-registry.ts#registerMotionTargetLogs",
+    "fn:private:src/plugins/diagnose/diagnosis-store.ts#registerDiagnosisAbort",
+    "fn:private:src/tracking/tracking-zone-audit.ts#registerTrackingZone",
+    "fn:src/core/engine/rv-external-axis-registry.ts#registerExternalAxisLink",
+    "fn:src/core/engine/rv-kinematic-logical-parents.ts#registerAuthoringKinematicRoot",
+    "fn:src/core/engine/rv-layers.ts#registerFileLayerNames",
+    "fn:src/core/engine/rv-material-base.ts#registerMaterialBase",
+    "fn:src/core/engine/rv-node-aliases.ts#registerNodeAliasesInRegistry",
+    "fn:src/core/engine/rv-placement-integrate.ts#registerMaterializedPlacement",
+    "fn:src/core/engine/rv-pre-bake.ts#registerMaterialIndex",
+    "fn:src/core/engine/rv-pre-bake.ts#registerReparentedPaths",
+    "fn:src/core/engine/rv-runtime-clone-replicas.ts#registerRuntimeTemplate",
+    "fn:src/core/engine/rv-scene-loader.ts#registerNodeAliases",
+    "fn:src/core/engine/rv-script-trust.ts#registerLocalInputUrl",
+    "fn:src/core/engine/rv-signal-construction.ts#registerSignal",
+    "fn:src/core/engine/rv-slot-authority.ts#registerInstanceLiveControl",
+    "fn:src/core/engine/rv-slot-authority.ts#registerSlotChannel",
+    "fn:src/core/engine/rv-slot-authority.ts#registerSlotWriteRole",
+    "fn:src/core/engine/rv-source.ts#registerEngineSourceForNode",
+    "fn:src/core/library/project-library-entries.ts#registerEntryHashes",
+    "fn:src/plugins/des/des-experiment-seam.ts#registerExperimentRunner",
+    "fn:src/plugins/des/des-run-startup.ts#registerRunComponent",
+    "fn:src/plugins/des/rv-des-owner-registration.ts#registerOwner",
+    "fn:src/plugins/layout-planner/scene-mutations.ts#registerPlaced",
+    "fn:src/plugins/layout-planner/scene-mutations.ts#registerPlacedAtSnap",
+    "method:private:src/plugins/layout-cloud/unity-cloud-store.ts#UnityCloudStore.addConnection",
+    "method:src/core/engine/rv-connection-registry.ts#RVConnectionRegistry.addConnection",
+    "method:src/core/engine/rv-connection-registry.ts#RVConnectionRegistry.registerEndpoint",
+    "method:src/core/engine/rv-group-registry.ts#GroupRegistry.register",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.addGltfNodeSource",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.register",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerAlias",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerDocument",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerNode",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerNodeId",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerNodeIdInParentDocument",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerNodeIdsForSubtree",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerOccurrence",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerPrefixAlias",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerScopeNames",
+    "method:src/core/engine/rv-node-registry.ts#NodeRegistry.registerSubtreeIds",
+    "method:src/core/engine/rv-path-dock.ts#PathDockRegistry.register",
+    "method:src/core/engine/rv-sensor-data-store.ts#SensorDataStore.register",
+    "method:src/core/engine/rv-signal-reapply-registry.ts#SignalReapplyRegistry.register",
+    "method:src/core/engine/rv-signal-store.ts#SignalStore.addOwnerPath",
+    "method:src/core/engine/rv-signal-store.ts#SignalStore.register",
+    "method:src/core/engine/rv-signal-store.ts#SignalStore.registerPathAlias",
+    "method:src/core/engine/rv-signal-store.ts#SignalStore.registerSignalProvider",
+    "method:src/core/engine/rv-snap-point-registry.ts#SnapPointRegistry.register",
+    "method:src/core/library/library-store.ts#LibraryStore.addCatalog",
+    "method:src/core/library/library-store.ts#LibraryStore.addCatalogDirect",
+    "method:src/core/material-flow/tween-registry.ts#TweenRegistry.addDrive",
+    "method:src/core/material-flow/tween-registry.ts#TweenRegistry.addPath",
+    "method:src/core/material-flow/tween-registry.ts#TweenRegistry.addPosition",
+    "method:src/core/project/project-store.ts#ProjectStore.addCreatedDocument",
+    "method:src/plugins/layout-planner/rv-layout-store.ts#LayoutStore.addCatalog",
+    "method:src/plugins/layout-planner/rv-layout-store.ts#LayoutStore.addCatalogDirect",
+    "method:src/plugins/layout-planner/rv-layout-store.ts#LayoutStore.addComponent"
+   ]
+  },
+  {
+   "reason": "single provider port or host injection: one holder, the last call wins (or a disposer restores the previous); a capability slot for exactly one implementation, not a family of extensions",
+   "hits": [
+    "fn:private:src/geometry/rv-blueprint-executor.ts#registerBlueprintExecutorImplementation",
+    "fn:private:src/plugins/asset-editor/shared/selection-asset-resolver.ts#registerSelectionAssetResolver",
+    "fn:private:src/plugins/des-experiments/backend/ui.tsx#registerExperimentWindowOpener",
+    "fn:src/core/editor/rv-asset-material.ts#registerMaterialPresetResolver",
+    "fn:src/core/engine/rv-bake-chunk.ts#registerPartitionExtras",
+    "fn:src/core/engine/rv-blueprint-materials.ts#registerBlueprintMaterialResolver",
+    "fn:src/core/engine/rv-cinematic-hook.ts#registerCinematicRenderer",
+    "fn:src/core/engine/rv-parametric-blueprint.ts#registerBlueprintExecutor",
+    "fn:src/core/engine/rv-parametric-native.ts#registerNativeRuleRunner",
+    "fn:src/core/engine/rv-raytraced-hook.ts#registerRaytracedBackend",
+    "fn:src/core/engine/rv-signal-rename.ts#registerSignalRenamePlcAdapter",
+    "fn:src/core/engine/rv-web-link-host.ts#registerWebLinkHost",
+    "fn:src/core/hmi/ai-setup-controller.ts#registerTerminalClient",
+    "fn:src/core/hmi/c4-command-impl.ts#registerC4Impls",
+    "fn:src/core/hmi/des-experiment-window.ts#registerDesExperimentWindowProvider",
+    "fn:src/core/hmi/ik-path-generate-st-command.ts#registerIkPathGenerateStImpl",
+    "fn:src/core/hmi/ik-target-bind-st-command.ts#registerIKTargetBindStImpl",
+    "fn:src/core/hmi/ik-target-plc-name-presentation.ts#registerPlcNamePresentation",
+    "fn:src/core/hmi/json-editor/rv-json-field-context.ts#registerJsonFieldContext",
+    "fn:src/core/hmi/live-forces-view-command.ts#registerLiveForcesViewImpl",
+    "fn:src/core/hmi/mechanism-command-descriptors.ts#registerMechanismRowExpander",
+    "fn:src/core/hmi/mechanism-sizing-command.ts#registerMechanismSizingImpl",
+    "fn:src/core/hmi/motion-connect-follower-command-impl.ts#registerMotionConnectFollowerImpl",
+    "fn:src/core/hmi/motion-path-check-command-impl.ts#registerMotionPathCheckImpl",
+    "fn:src/core/hmi/motion-target-command-impl.ts#registerMotionCheckTargetsImpl",
+    "fn:src/core/hmi/motion-target-command-impl.ts#registerMotionTargetImpl",
+    "fn:src/core/hmi/motion-target-command-impl.ts#registerMotionTargetSetImpl",
+    "fn:src/core/hmi/plc-ensure-program-command-impl.ts#registerPlcEnsureProgramImpl",
+    "fn:src/core/hmi/plc-program-export-command-impl.ts#registerPlcProgramExportImpl",
+    "fn:src/core/hmi/plc-test-command-impl.ts#registerPlcTestImpl",
+    "fn:src/core/hmi/projects/document-open-in-editor-asker.ts#registerOpenInEditorDirtyAsker",
+    "fn:src/core/hmi/rv-robot-tool-socket-rule.ts#registerToolChangeWriteRules",
+    "fn:src/core/hmi/rv-robot-tool-socket-rule.ts#registerToolSocketWriteRules",
+    "fn:src/core/hmi/session-file.ts#registerSessionDocumentHost",
+    "fn:src/core/maintenance-runtime-registry.ts#registerMaintenanceRuntime",
+    "fn:src/core/plc-control.ts#registerPlcControl",
+    "fn:src/core/plc-control.ts#registerPlcNavigation",
+    "fn:src/core/plc-control.ts#registerPlcPersistence",
+    "fn:src/core/plc-control.ts#registerPlcRuntime",
+    "fn:src/core/project/rv-code-consent.ts#registerCodeConsentHost",
+    "fn:src/core/project/rv-native-document-state.ts#registerNativeDocumentState",
+    "fn:src/core/project/rv-native-opening-lifecycle.ts#registerNativeOpeningCloser",
+    "fn:src/core/project/rv-native-opening-lifecycle.ts#registerNativeRequestDiscarder",
+    "fn:src/core/project/rv-project-code-consent.ts#registerProjectCodeConsentHost",
+    "fn:src/core/testing/test-fault-command-impl.ts#registerTestFaultExtension",
+    "fn:src/plugins/diagnose/search-diagnose-registry.ts#registerSearchDiagnoseProvider",
+    "method:src/core/engine/rv-collision-kernel-port.ts#CollisionKernelRegistry.register",
+    "method:src/core/engine/rv-ik-solver.ts#IKSolverRegistry.register",
+    "method:src/core/engine/rv-machining-registry.ts#MachiningRegistry.register",
+    "method:src/core/engine/rv-mesh-merge-port.ts#meshMergeRegistry.register",
+    "method:src/core/engine/rv-physics-registry.ts#PhysicsRegistry.register",
+    "method:src/core/engine/rv-physics2d-registry.ts#Physics2DRegistry.register",
+    "method:src/core/engine/rv-smooth-motion-port.ts#SmoothMotionRegistry.register"
+   ]
+  },
+  {
+   "reason": "internal infrastructure with one caller in core (keyboard scope, canvas pointer tools, workers, language registration, protected ids, licence sign-up, filter subscribers); no plugin docks onto it",
+   "hits": [
+    "fn:private:src/plugins/plc/st-monarch.ts#registerStLanguage",
+    "fn:src/core/engine/rv-canvas-pointer-tools.ts#registerCanvasPointerTool",
+    "fn:src/core/engine/rv-selection-manager.ts#registerKeyboardScope",
+    "fn:src/core/hmi/license-store.ts#registerCommunityLicense",
+    "fn:src/core/hmi/monaco/rv-monaco-workers.ts#registerMonacoWorker",
+    "fn:src/core/hmi/rv-command-registry.ts#registerCommercialPrefix",
+    "fn:src/core/hmi/search-settings-store.ts#registerFilterSubscriber",
+    "fn:src/core/plugin-overrides/rv-plugin-override-store.ts#registerProtectedPluginIds",
+    "fn:src/core/rv-session-policy.ts#registerSessionBlockedKey",
+    "fn:src/core/hmi/mode-owned-panels.ts#registerModeOwner"
+   ]
+  },
+  {
+   "reason": "registrar: wires its own entries into an existing seam (component types, inspectors, field renderers, windows, commands, plugins of a model or feature); a user of a seam, not a registration point",
+   "hits": [
+    "fn:private:src/bag-forming/bag-forming-inspector.tsx#registerBagFormingInspector",
+    "fn:private:src/collision-derive/collision-derive-commands.ts#registerCollisionDerivedCommand",
+    "fn:private:src/display-wall/rv-display-wall.ts#registerDisplayWallComponent",
+    "fn:private:src/display-wall/rv-wall-flystick.ts#registerWallFlystickComponent",
+    "fn:private:src/display-wall/rv-wall-viewport.ts#registerWallViewportComponent",
+    "fn:private:src/display-wall/wall-inspector.tsx#registerWallInspector",
+    "fn:private:src/embed-pro/rv-embed-plc-extension.ts#registerEmbedPlcComponents",
+    "fn:private:src/features/bag-forming.register.ts#registerBagFormingCapabilities",
+    "fn:private:src/features/mechanism-live-forces.register.ts#registerDriveSizingCapabilities",
+    "fn:private:src/features/pack-pattern.register.ts#registerPackPatternCapabilities",
+    "fn:private:src/features/robot-program-export.body.ts#registerRobotProgramVendors",
+    "fn:private:src/features/robot-program-export.body.ts#registerUrScriptVendor",
+    "fn:private:src/features/tracking.register.ts#registerTrackingCapabilities",
+    "fn:private:src/features/training-faults.register.ts#registerTrainingFaultCapabilities",
+    "fn:private:src/features/training.register.ts#registerTrainingCapabilities",
+    "fn:private:src/geometry/rv-blueprint-materials.ts#registerBlueprintMaterials",
+    "fn:private:src/geometry/rv-primitive-cad-provider.ts#registerPrimitiveCadProvider",
+    "fn:private:src/geometry/rv-primitive-recipe-writer.ts#registerPrimitiveRecipeWriter",
+    "fn:private:src/geometry/rv-sign-recipe-writer.ts#registerSignRecipeWriter",
+    "fn:private:src/ik-solver/rv-ik-solver-provider.ts#registerIKSolver",
+    "fn:private:src/internal-plugins.ts#registerInternalPlugins",
+    "fn:private:src/machining/rv-csg-provider.ts#registerMachiningProvider",
+    "fn:private:src/physics/rv-rapier-provider.ts#registerPhysicsProvider",
+    "fn:private:src/physics2d/box2d-provider.ts#registerBox2DPhysics2D",
+    "fn:private:src/plc/rv-motion-frame.ts#registerMotionFrameComponent",
+    "fn:private:src/plc/rv-motion-group.ts#registerMotionComponents",
+    "fn:private:src/plc/rv-motion-target.ts#registerMotionTargetComponent",
+    "fn:private:src/plc/rv-motion-target.ts#registerMotionTargetGridRule",
+    "fn:private:src/plc/rv-path-blend-provider.ts#registerPathBlend",
+    "fn:private:src/plc/rv-plc-library.ts#registerPlcLibraryComponent",
+    "fn:private:src/plc/rv-plc-program.ts#registerPlcProgramComponent",
+    "fn:private:src/plc/rv-plc-snapshot.ts#registerPlcSnapshots",
+    "fn:private:src/plc/rv-plc-test.ts#registerPlcTestComponent",
+    "fn:private:src/plugins/asset-editor/editor-window-openers.ts#registerEditorWindows",
+    "fn:private:src/plugins/des-experiments/backend/index.ts#registerExperimentCommandsAndHelp",
+    "fn:private:src/plugins/import-providers/aml-attributes-schema.ts#registerAmlAttributesSchema",
+    "fn:private:src/plugins/import-providers/register-import-providers.ts#registerImportProviders",
+    "fn:private:src/plugins/layout-cloud/cloud-library-provider.ts#registerCloudLibraryProvider",
+    "fn:private:src/plugins/layout-cloud/layout-cloud-extension.ts#registerLayoutCloudExtension",
+    "fn:private:src/plugins/plc/robot-point-plc-toolbar.tsx#registerPlcPointToolbar",
+    "fn:private:src/plugins/plc/rv-motion-frame-field-renderer.tsx#registerMotionFrameInspector",
+    "fn:private:src/plugins/plc/rv-motion-target-field-renderer.tsx#registerMotionTargetInspector",
+    "fn:private:src/plugins/plc/rv-motion-variable-field-renderer.tsx#registerMotionVariableFieldRenderers",
+    "fn:private:src/private-plugins.ts#registerPrivatePlugins",
+    "fn:private:src/smooth-motion/rv-smooth-motion-provider.ts#registerSmoothMotionProvider",
+    "fn:private:src/tracking/tracking-inspector.tsx#registerTrackingInspector",
+    "fn:private:src/virtual-camera/rv-web-camera.ts#registerWebCameraComponent",
+    "fn:private:src/virtual-camera/rv-web-display.ts#registerWebDisplayComponent",
+    "fn:src/core/behaviors.ts#registerAllBehaviors",
+    "fn:src/core/editor/rv-material-image.ts#registerEmbeddedImageReader",
+    "fn:src/core/engine/rv-pre-bake-hooks.ts#registerBuiltInPreBakeHooks",
+    "fn:src/core/engine/rv-primitive.ts#registerPrimitiveComponent",
+    "fn:src/core/engine/rv-robot-swap-rebinder.ts#registerRobotSwapRebinder",
+    "fn:src/core/engine/rv-sign.ts#registerSignComponent",
+    "fn:src/core/hmi/connect-window-openers.ts#registerConnectSubWindows",
+    "fn:src/core/hmi/core-window-openers.ts#registerCoreWindows",
+    "fn:src/core/hmi/ik-path-sample-action.ts#registerIkPathSampleAction",
+    "fn:src/core/hmi/rv-connection-mode-field-renderer.tsx#registerConnectionModeFieldRenderers",
+    "fn:src/core/hmi/rv-external-axis-inspector-registration.tsx#registerExternalAxisInspector",
+    "fn:src/core/hmi/rv-ikpath-role-rule.ts#registerIkPathRoleWriteRule",
+    "fn:src/core/hmi/rv-library-selector-field-renderer.tsx#registerLibrarySelectorFieldRenderers",
+    "fn:src/core/hmi/rv-mu-data-field-renderers.tsx#registerMUDataFieldRenderers",
+    "fn:src/core/hmi/rv-primitive-field-renderer.tsx#registerPrimitiveFieldRenderers",
+    "fn:src/core/hmi/rv-robot-field-editors.tsx#registerWorkObjectHomeEditors",
+    "fn:src/core/hmi/rv-robot-tool-socket-inspector-registration.tsx#registerRobotToolSocketInspector",
+    "fn:src/core/hmi/rv-sign-field-renderer.tsx#registerSignFieldRenderers",
+    "fn:src/core/hmi/rv-tool-seat-inspector-registration.tsx#registerToolSeatInspector",
+    "fn:src/core/hmi/rv-workobject-home-rule.ts#registerWorkObjectHomeWriteRule",
+    "fn:src/core/hmi/scene/SaveDialogs.tsx#registerSaveDialogsPlugin",
+    "fn:src/core/hmi/script/script-editor-window.ts#registerScriptEditorWindow",
+    "fn:src/core/planning/rv-planning-kpis.ts#registerPerformanceStats",
+    "fn:src/core/rv-feature-loader.ts#registerFeatureRetryCommand",
+    "fn:src/core/share/share-plugin.tsx#registerSharePlugin",
+    "fn:src/features/des.register.ts#registerDesFeature",
+    "fn:src/features/interfaces.register.ts#registerInterfaceFeatures",
+    "fn:src/plugins/demo/DriveChartOverlay.tsx#registerDriveChartWindow",
+    "fn:src/plugins/demo/SensorChartOverlay.tsx#registerSensorChartWindow",
+    "fn:src/plugins/des/fleet/des-leg-payload-codec.ts#registerLegPayloadCodec",
+    "fn:src/plugins/layout-planner/library-window.ts#registerAlignWindow",
+    "fn:src/plugins/layout-planner/library-window.ts#registerLibraryWindow",
+    "fn:src/plugins/models/AGVDemo/index.ts#registerModelPlugins",
+    "fn:src/plugins/models/AGVFactory/index.ts#registerModelPlugins",
+    "fn:src/plugins/models/DemoProcessIndustry/index.ts#registerModelPlugins",
+    "fn:src/plugins/models/DemoRealvirtualWeb/index.ts#registerModelPlugins",
+    "fn:src/plugins/models/PalletYard/yard-inspector.ts#registerYardInspector",
+    "fn:src/plugins/models/PalletYard/yard-schema.ts#registerPalletYardSchema",
+    "fn:src/plugins/path-network/TransferStationDockAction.tsx#registerTransferStationDockUi",
+    "fn:src/plugins/planning-parameters/planning-kpis-hub.ts#registerPlanningKpiSections",
+    "fn:src/plugins/signal-bind/component-bulk-actions.ts#registerSignalBulkActions",
+    "fn:src/plugins/sim-controller/des-clock-window.ts#registerDesClockWindow",
+    "fn:src/plugins/sim-controller/sim-commands.ts#registerRuntimeInspectorActions"
+   ]
+  }
+ ],
+ "surface": {
+  "members": {
+   "AppProfile": [
+    "readonly commands?: { readonly allow: readonly string[]; readonly args?: Readonly<Record<string, ArgRule>>; readonly reason: string; } | undefined",
+    "readonly domainWrites?: readonly string[] | undefined",
+    "readonly editableComponentTypes?: readonly string[] | undefined",
+    "readonly hiddenUi?: readonly string[] | undefined",
+    "readonly lockMode?: ModeId | undefined",
+    "readonly readOnlyInspector?: boolean | undefined",
+    "readonly refusalHint?: AppRefusalHint | undefined",
+    "readonly sessionOnly?: boolean | undefined",
+    "readonly startWindow?: { readonly panelId: string; } | undefined"
+   ],
+   "applyAppProfile": [
+    "call: (owner: string, profile: AppProfile, identity: AppIdentity) => () => void"
+   ],
+   "ModelPluginModule": [
+    "method registerModelPlugins: (viewer: RVViewer) => void",
+    "method unregisterModelPlugins: (viewer: RVViewer) => void",
+    "property appProfile?: AppProfile | undefined",
+    "property defaultEnvironmentPreset?: \"Bright\" | \"Dark\" | \"White\" | \"Concrete\" | \"Outdoor\" | undefined",
+    "property models?: string[] | undefined",
+    "property runInAuthoringModes?: readonly ModeId[] | undefined"
+   ],
+   "TooltipContentRegistry": [
+    "method registerNodeClaim: (owner: string, predicate: (node: Object3D) => boolean) => () => void"
+   ],
+   "PointEditKindRegistry": [
+    "getter version: number",
+    "method adapters: () => readonly PointEditKindAdapter[]",
+    "method candidate: (node: Object3D, ikOwned?: boolean, pathSnapshot?: () => readonly { instance: RVIKPath; }[]) => PointEditCandidate | null",
+    "method has: (adapter: PointEditKindAdapter) => boolean",
+    "method reach: (node: Object3D, index: number) => \"reachable\" | \"unreachable\" | \"unknown\" | undefined",
+    "method register: (adapter: PointEditKindAdapter, owner: string) => () => void",
+    "method watchGesture: (adapter: PointEditKindAdapter, cancel: () => void) => () => void",
+    "property subscribe: (fn: () => void) => (() => void)"
+   ],
+   "PluginContext": [
+    "method apiBridge: (interfaceId: string) => ApiBridgeFacade",
+    "method bindPayloadType?: ((node: Object3D, type: string) => boolean) | undefined",
+    "method clearModel: () => void",
+    "method documentByteOrigin: (root: Object3D) => ByteOrigin",
+    "method documentIdentity: () => { projectId: string; documentId: string; } | null",
+    "method documentRoot: () => Object3D | null",
+    "method ensureFeature: (id: string) => Promise<void>",
+    "method executeLayoutCommand: (id: string, args: unknown, signal?: AbortSignal) => Promise<import(\"./hmi/rv-command-registry\").ExecuteResult>",
+    "method hasCommand: (id: string) => boolean",
+    "method installFollowerMode: (create: (host: import(\"./engine/rv-follower-mode\").FollowerModeHost) => import(\"./engine/rv-follower-flag\").FollowerMode) => void",
+    "method isModelLoadInProgress: (result: LoadResult) => boolean",
+    "method loadModel: (url: string, opts?: { signalMap?: string; }) => Promise<void>",
+    "method operatorForce: (name: string, value: boolean | number) => Promise<void>",
+    "method panelOpenerFeatures: () => string[]",
+    "method registerBehavior?: ((id: string, behavior: Behavior, removal?: GeneratedSignalRemoval) => () => void) | undefined",
+    "method registerExportProvider: (provider: DocumentExportProvider) => () => void",
+    "method registerHoverMenu: (id: string, entries: readonly import(\"./hmi/hover-menu-registry\").HoverMenuEntry[]) => Promise<{ dispose(): void; changed(): void; }>",
+    "method registerRunPreparation: (id: string, hook: RunPreparation) => () => void",
+    "method registerScriptLiveController: (controller: ScriptLiveController) => () => void",
+    "method registerUISlots: (slots: UISlotEntry[]) => () => void",
+    "method releasePayloadType?: ((node: Object3D, type: string) => boolean) | undefined",
+    "method requestLiveAttach: (kind: keyof LiveAttachState) => Promise<boolean>",
+    "method resolveReference: (ref: string | { address?: string; }, referrer?: Object3D) => Object3D | undefined",
+    "method setDocumentView: (request: ViewBootRequest) => () => void",
+    "method setLiveAttachState: (kind: keyof LiveAttachState, active: boolean) => void",
+    "method setUntrustedScriptsRunning: (running: boolean) => void",
+    "method setViewLockPolicy: (policy: ViewLockPolicy) => () => void",
+    "method whenDocumentOpened: () => Promise<{ openId: number; }>",
+    "method whenSceneReady: () => Promise<void>",
+    "property emit: { <K extends \"ik-paths-rebuilt\" | \"document-opened\" | \"model-loaded\" | \"placements-materialized\" | \"placements-state-changed\" | \"model-logic-activated\" | \"signature-state-changed\" | \"model-provenance-changed\" | \"document-saved\" | \"model-cleared\" | \"des-scene-binding-invalidated\" | \"raycast-ready\" | \"node-visibility-changed\" | \"models-changed\" | \"scene-loaded\" | \"drive-chart-toggle\" | \"drive-filter\" | \"drives-changed\" | \"component-construction-failed\" | \"node-filter\" | \"sensor-chart-toggle\" | \"groups-overlay-toggle\" | \"exclusive-hover-mode\" | \"connection-state-changed\" | \"renderer-context-lost\" | \"renderer-context-restored\" | \"render-mode-changed\" | \"wireframe-changed\" | \"component-event\" | \"interface-connected\" | \"interface-disconnected\" | \"interface-error\" | \"interface-data\" | \"interface-signals-synced\" | \"signal-binding-applied\" | \"object-hover\" | \"object-unhover\" | \"object-click\" | \"camera-animation-done\" | \"object-clicked\" | \"selection-changed\" | \"object-focus\" | \"object-blur\" | \"panel-opened\" | \"panel-closed\" | \"diagnose-request\" | \"safety-door:show-all\" | \"xr-session-start\" | \"xr-session-end\" | \"xr-hit-test\" | \"xr-controller-select\" | \"fpv-enter\" | \"fpv-exit\" | \"camera-mode-changed\" | \"multiuser-changed\" | \"mcp-bridge-changed\" | \"mcp-bridge-log\" | \"context-menu-request\" | \"layout-transform-update\" | \"layout-content-added\" | \"layout-content-removed\" | \"scenario-activation-changed\" | \"socket-swap-completed\" | \"layout-drag-start\" | \"layout-drag-tick\" | \"layout-drag-end\" | \"mode-changing\" | \"mode-changed\" | \"plugins-changed\" | \"component-reloaded\" | \"component-error\" | \"editor-structure-changed\" | \"editor-edit-refused\" | \"component-field-changed\" | \"component-config-reapplied\" | \"layout-lock-changed\" | \"groups-changed\" | \"asset-editor-pre-export\" | \"runtime-attach-changed\" | \"editor-test-changed\" | \"simulation-pause-changed\" | \"simulation-reset\" | \"simulation-start\" | \"simulation-resetstat\" | \"simulation-reset-complete\" | \"simulation-tick-start\" | \"simulation-run-started\" | \"simulation-mode-changed\" | \"simulation-run-ending\">(event: K, data: ViewerEvents[K]): void; (event: string, data?: unknown): void; }",
+    "readonly activeScenario: Object3D<Object3DEventMap> | null",
+    "readonly activeSimulationRunId: string | null",
+    "readonly behaviorModifiers: BehaviorModifierCapability",
+    "readonly camera: CameraFacade",
+    "readonly capabilities: PluginCapabilitiesFacade",
+    "readonly collisionCandidates: CollisionCandidatesCapability",
+    "readonly commands: PluginCommandsFacade",
+    "readonly connectionState: \"Connected\" | \"Disconnected\"",
+    "readonly controls: ControlsFacade",
+    "readonly documentOpenId: number",
+    "readonly documentUrl?: string | null | undefined",
+    "readonly events: EventEmitter<ViewerEvents>",
+    "readonly followerMode: FollowerMode",
+    "readonly handMove: HandMoveHost",
+    "readonly ikPaths: readonly RVIKPath[]",
+    "readonly keyboardScope: HTMLElement | null",
+    "readonly keyboardScopeIsPrimary: boolean",
+    "readonly lastLoadResult: LoadResult | null",
+    "readonly liveAttachState: Readonly<LiveAttachState>",
+    "readonly loadGeneration?: number | undefined",
+    "readonly modelProvenance: Readonly<ModelProvenance>",
+    "readonly modes: ModeFacade",
+    "readonly muData: MUDataFacade | null",
+    "readonly multiuserFollowerHost: FollowerApplierHost",
+    "readonly multiuserLeaderHost: LeaderPublisherHost",
+    "readonly nodes: Pick<NodeRegistry, \"getNode\" | \"getPathForNode\" | \"forEachNode\" | \"getAddressForNode\" | \"resolveRef\"> | null",
+    "readonly overlay: OverlayFacade",
+    "readonly renderQuality: PluginRenderQualityFacade",
+    "readonly scene: SceneFacade",
+    "readonly signalBindings: SignalBindingReader | null",
+    "readonly signals: PluginSignalFacade | null",
+    "readonly simCapture?: SimCaptureFacade | undefined",
+    "readonly simEvents: SimEventFacade | null",
+    "readonly simLoop: SimLoopFacade",
+    "readonly simTime?: SimTimeFacade | undefined",
+    "readonly simulationMode: \"des\" | \"continuous\"",
+    "readonly simulationTime: number",
+    "readonly stage?: StageInputFacade | null | undefined",
+    "readonly startLayoutEditorExplicit: boolean",
+    "readonly status: NodeStatusFacade",
+    "readonly transport: TransportFacade | null",
+    "readonly untrustedScriptsRunning: boolean",
+    "readonly viewBoot: ViewBootRequest"
+   ],
+   "UIPluginRegistry": [
+    "method getSettingsTabs: () => UISlotEntry[]",
+    "method getSlotComponents: (slot: UISlot) => UISlotEntry[]",
+    "method register: (plugin: { id?: string; slots?: UISlotEntry[]; modes?: string[]; }) => void",
+    "method unregister: (pluginId: string) => void",
+    "property getSnapshot: () => number",
+    "property subscribe: (listener: () => void) => (() => void)"
+   ],
+   "FeatureLoader": [
+    "method define: (def: FeatureDefinition) => void"
+   ],
+   "CommandRegistry": [
+    "method register: <A, R>(desc: CommandDescriptor<A, R>, opts?: { readonly owner?: string; }) => () => void"
+   ],
+   "registerInspectorComponentGroup": [
+    "call: (spec: InspectorComponentGroup) => () => void"
+   ],
+   "registerInspectorComponentGroupMember": [
+    "call: (spec: InspectorComponentGroupMember) => () => void"
+   ],
+   "registerDevMenuSection": [
+    "call: (section: DevMenuSection, owner: string | DevMenuSectionOwner) => () => void"
+   ],
+   "registerHierarchySection": [
+    "call: (viewer: RVViewer, section: HierarchySection, owner: string | HierarchySectionOwner) => () => void"
+   ]
+  },
+  "types": {
+   "ApiBridgeFacade": [
+    "method fetch: (path: string, init?: RequestInit) => Promise<Response>",
+    "method json: <T>(path: string, init?: RequestInit) => Promise<T>"
+   ],
+   "AppIdentity": [
+    "readonly documentId: string",
+    "readonly projectId: string"
+   ],
+   "AppProfile": [
+    "readonly commands?: { readonly allow: readonly string[]; readonly args?: Readonly<Record<string, ArgRule>>; readonly reason: string; } | undefined",
+    "readonly domainWrites?: readonly string[] | undefined",
+    "readonly editableComponentTypes?: readonly string[] | undefined",
+    "readonly hiddenUi?: readonly string[] | undefined",
+    "readonly lockMode?: ModeId | undefined",
+    "readonly readOnlyInspector?: boolean | undefined",
+    "readonly refusalHint?: AppRefusalHint | undefined",
+    "readonly sessionOnly?: boolean | undefined",
+    "readonly startWindow?: { readonly panelId: string; } | undefined"
+   ],
+   "AppRefusalHint": [
+    "readonly actions?: Readonly<Record<string, string>> | undefined",
+    "readonly linkLabel: string",
+    "readonly text: string",
+    "readonly url: string"
+   ],
+   "ApplyCommitResult": [
+    "= { ok: true; revision: string; replace: ReplaceResult; } | { ok: false; code: \"stale-preview\" | \"needs-confirmation\" | \"extras-wipe\" | \"ambiguous\"; } | { ok: false; code: \"replace-failed\"; replace: ReplaceResult; }"
+   ],
+   "ApplyPreview": [
+    "property ambiguous: string[]",
+    "property blocked: \"extras-wipe\" | \"ambiguous\" | null",
+    "property documentNodesWithExtras?: number | undefined",
+    "property extrasLost: string[]",
+    "property fileName?: string | undefined",
+    "property matched: number",
+    "property previewToken: string",
+    "property schemaVersion?: number | undefined",
+    "property targetRevision: string",
+    "property unmatchedPrims: string[]",
+    "property warnings: string[]"
+   ],
+   "ArgRule": [
+    "readonly panelId?: readonly string[] | undefined",
+    "readonly socketHas?: string | undefined"
+   ],
+   "ArrivalListener": [
+    "= (owner: string, cb: (event: MuArrival) => void) => () => void",
+    "call: (owner: string, cb: (event: MuArrival) => void) => () => void"
+   ],
+   "Behavior": [
+    "method bind: (rv: RVBindContext) => void",
+    "property models: string[]",
+    "property type?: string | undefined"
+   ],
+   "BehaviorModifierCapability": [
+    "method apply: (component: object, effective: EffectiveBehaviorModifier | null) => boolean",
+    "method clearAll: () => void",
+    "method prepare: (component: object) => boolean",
+    "method release: (component: object) => void"
+   ],
+   "CameraFacade": [
+    "method animateCameraTo: (pos: Vector3, target: Vector3, durationMs?: number) => Promise<void>",
+    "method clearFocus: () => void",
+    "method fitToNodes: (nodes: Object3D[], offsetFactor?: number) => void",
+    "method focusByPath: (path: string, offsetFactor?: number) => void",
+    "method getCameraState: (out?: { position: Vector3; target: Vector3; }) => { position: Vector3; target: Vector3; quaternion: Quaternion; }"
+   ],
+   "Capabilities": [
+    "property scenario.active: ScenarioActiveService"
+   ],
+   "CapabilityKey": [
+    "= \"scenario.active\""
+   ],
+   "CapabilityResult": [
+    "= { ok: true; value: T; } | { ok: false; kind: \"unprovided\" | \"unavailable\" | \"not-provided\" | \"failed\" | \"released\" | \"timeout\"; reason: string; }"
+   ],
+   "CollisionCandidateProvider": [
+    "method derive: (input: CandidateInput) => { groups: CandidateGroup[]; pairs: CandidatePair[]; }",
+    "method excludeMesh: (mesh: Object3D) => boolean",
+    "property startContact: StartContactPolicy",
+    "readonly id: string"
+   ],
+   "CollisionCandidatesCapability": [
+    "method getDerivedPairs: () => readonly DerivedPair[]",
+    "method invalidate: () => void",
+    "method resetForSimulation: () => void",
+    "method setProvider: (provider: CollisionCandidateProvider | null) => boolean"
+   ],
+   "CommandArgType": [
+    "= \"string\" | \"number\" | \"boolean\" | \"object\" | \"string[]\" | \"number[]\" | \"object[]\""
+   ],
+   "CommandDescriptor": [
+    "readonly argsSchema: Readonly<Record<string, CommandArgType>>",
+    "readonly available: boolean",
+    "readonly availableNow?: (() => boolean) | undefined",
+    "readonly buttonKey?: ((args: A) => string) | undefined",
+    "readonly cancellable?: boolean | undefined",
+    "readonly destructive?: boolean | undefined",
+    "readonly eagerImpl?: CommandImpl<A, R> | undefined",
+    "readonly gatewayCapability?: string | undefined",
+    "readonly icon?: string | undefined",
+    "readonly id: string",
+    "readonly impl: () => Promise<CommandImpl<A, R> | null>",
+    "readonly label: string | ((args: A) => string)",
+    "readonly macro?: boolean | undefined",
+    "readonly mcp?: CommandMcpMirror | undefined",
+    "readonly mutationRefusal?: { readonly reason: string; readonly details?: Readonly<Record<string, unknown>>; readonly kind?: \"invalid-args\" | \"refused\" | \"unavailable\"; } | undefined",
+    "readonly readOnly: boolean",
+    "readonly scope: CommandScope",
+    "readonly sensitiveArgs?: readonly string[] | undefined",
+    "readonly sensitiveResult?: boolean | undefined",
+    "readonly shortcut?: string | undefined",
+    "readonly timeoutMs?: number | undefined",
+    "readonly toolClass?: McpToolClassName | undefined",
+    "readonly unavailableReason: string",
+    "readonly undoLabel?: string | ((args: A) => string) | undefined"
+   ],
+   "CommandEnabled": [
+    "= true | { readonly reason: string; readonly details?: Readonly<Record<string, unknown>>; readonly kind?: \"invalid-args\" | \"refused\" | \"unavailable\"; }"
+   ],
+   "CommandImpl": [
+    "method enabled: (ctx: CommandContext, args: A) => CommandEnabled",
+    "method forContext?: ((ctx: CommandContext) => Promise<CommandImpl<A, R> | null>) | undefined",
+    "method recordedArgs?: ((stored: Record<string, unknown>, value: R) => Record<string, unknown>) | undefined",
+    "method refusalResult?: ((ctx: CommandContext, args: A, reason: string) => ExecuteResult<R> | undefined) | undefined",
+    "method resolveArgs?: ((ctx: CommandContext, args: A) => A) | undefined",
+    "method run: (ctx: CommandContext, args: A) => R | Promise<R>",
+    "method visible?: ((ctx: CommandContext) => boolean) | undefined"
+   ],
+   "CommandMcpMirror": [
+    "readonly params: readonly { readonly name: string; readonly type: string; readonly required: boolean; }[]",
+    "readonly tool: string"
+   ],
+   "CommandScope": [
+    "= \"none\" | \"editor\" | \"authoring\""
+   ],
+   "ControlsFacade": [
+    "method setConfig: (cfg: Partial<{ rotateSpeed: number; panSpeed: number; zoomSpeed: number; dampingFactor: number; enabled: boolean; wheelZoomToCursor: boolean; navigateAroundCursorPoint: boolean; }>) => void",
+    "method setDampingFactor: (value: number) => void",
+    "method setEnabled: (enabled: boolean) => void",
+    "method setPanSpeed: (value: number) => void",
+    "method setRotateSpeed: (value: number) => void",
+    "method setTarget: (target: Vector3) => void",
+    "method setZoomSpeed: (value: number) => void"
+   ],
+   "CycleParticipant": [
+    "method alive: () => boolean",
+    "method reset?: (() => void) | undefined",
+    "method step: (dt: number) => void"
+   ],
+   "DerivedPair": [
+    "readonly a: string",
+    "readonly b: string",
+    "readonly pairKey: string",
+    "readonly reason: PairReason"
+   ],
+   "DevMenuSection": [
+    "readonly id: string",
+    "readonly load: () => Promise<ComponentType>",
+    "readonly order?: number | undefined",
+    "readonly title: string"
+   ],
+   "DevMenuSectionEvents": [
+    "method on: (event: \"plugins-changed\", listener: (event: { kind: string; id: string; pending?: true; }) => void) => () => void",
+    "readonly isDisposed?: boolean | undefined"
+   ],
+   "DevMenuSectionOwner": [
+    "readonly events?: DevMenuSectionEvents | undefined",
+    "readonly id: string"
+   ],
+   "DocumentExportContext": [
+    "method documentGlb: () => Promise<Uint8Array>",
+    "method documentJson?: (() => Promise<Record<string, unknown>>) | undefined",
+    "method documentRevision: () => string | null",
+    "method hasUsdPrimPaths: () => boolean",
+    "method replaceDocument?: ((bytes: Uint8Array, expectedRevision: string, target?: { projectId: string; documentId: string; }) => Promise<ReplaceResult>) | undefined",
+    "property documentId: string",
+    "property documentName: string",
+    "property projectId: string"
+   ],
+   "DocumentExportMode": [
+    "property description?: string | undefined",
+    "property disabledReason?: string | undefined",
+    "property fileName: string",
+    "property id: string",
+    "property label: string",
+    "property mime: string"
+   ],
+   "DocumentExportPreflight": [
+    "property referencesWithoutGeometry: number"
+   ],
+   "DocumentExportProvider": [
+    "method modes: (ctx: DocumentExportContext) => DocumentExportMode[]",
+    "method preflight?: ((ctx: DocumentExportContext, modeId: string) => Promise<DocumentExportPreflight>) | undefined",
+    "method run: (ctx: DocumentExportContext, modeId: string) => Promise<DocumentExportResult>",
+    "property apply?: { label: string; preview(ctx: DocumentExportContext, file: { name: string; bytes: Uint8Array; }): Promise<ApplyPreview>; commit(ctx: DocumentExportContext, previewToken: string, confirm: { acceptExtrasLoss?: boolean; confirmExtrasLost?: boolean; }): Promise<ApplyCommitResult>; } | undefined",
+    "property id: string",
+    "property label: string",
+    "property order?: number | undefined",
+    "property present?: (() => Promise<ComponentType<ExportDialogProps>>) | undefined"
+   ],
+   "DocumentExportResult": [
+    "property bytes: Uint8Array<ArrayBufferLike>",
+    "property fileName: string",
+    "property mime: string",
+    "property stats: Record<string, number>"
+   ],
+   "EffectiveBehaviorModifier": [
+    "readonly coilGateIn: boolean",
+    "readonly coilGateOut: boolean",
+    "readonly freezeValve: boolean",
+    "readonly slotGate: Readonly<Record<BehaviorSlot, boolean>>",
+    "readonly slotOffsetMm: Readonly<Record<BehaviorSlot, number | null>>",
+    "readonly speedFactorIn: number",
+    "readonly speedFactorOut: number"
+   ],
+   "ErrorSeverity": [
+    "= \"error\" | \"warning\""
+   ],
+   "EventParticipant": [
+    "method dueTime: (now: number) => number | null",
+    "method holdsRun?: (() => boolean) | undefined",
+    "method onSettleOverflow?: ((message: string) => void) | undefined",
+    "method readSet: () => Iterable<string>",
+    "method settle: (t: number, image: ReadonlyMap<string, SignalValue>) => boolean"
+   ],
+   "ExportDialogProps": [
+    "property exp: ActiveDocumentFileExport",
+    "property onClose: () => void",
+    "property view: ActiveDocumentView"
+   ],
+   "FeatureBody": [
+    "method activate: (viewer: RVViewer, context?: import(\"./rv-plugin-context\").PluginContext) => void | false | Promise<void | false>"
+   ],
+   "FeatureDefinition": [
+    "property activation: FeatureTrigger[]",
+    "property authorableComponents?: readonly string[] | undefined",
+    "property description?: string | undefined",
+    "property exports?: readonly { id: string; label: string; order: number; }[] | undefined",
+    "property failureCode?: string | undefined",
+    "property gate?: string | undefined",
+    "property id: string",
+    "property importFormats?: readonly ImportFormatDeclaration[] | undefined",
+    "property importOnly?: true | undefined",
+    "property label: string",
+    "property load: () => Promise<FeatureBody>",
+    "property optional?: boolean | undefined",
+    "property origin: PluginOrigin | \"community\"",
+    "property plugin?: { readonly id: string; readonly userToggle: boolean; readonly core?: boolean; } | undefined",
+    "property provides?: readonly \"scenario.active\"[] | undefined"
+   ],
+   "FeatureStatus": [
+    "readonly activation: readonly FeatureTrigger[]",
+    "readonly bytes?: number | null | undefined",
+    "readonly error?: string | undefined",
+    "readonly id: string",
+    "readonly label: string",
+    "readonly ms?: number | undefined",
+    "readonly origin?: string | undefined",
+    "readonly plugin?: { readonly id: string; readonly userToggle: boolean; readonly core?: boolean; } | undefined",
+    "readonly startedAt?: number | undefined",
+    "readonly state: FeatureState",
+    "readonly trigger?: FeatureTrigger | undefined"
+   ],
+   "FeatureTrigger": [
+    "= `mode:${string}` | `component:${string}` | `command:${string}` | `capability:${string}` | \"scene:ready\" | \"startup\" | \"intent\" | \"idle\""
+   ],
+   "FollowerMode": [
+    "= { readonly active: boolean; registerRestoreHook: (fn: () => void) => () => void; enter: () => void; reassert: () => void; clearModel: () => void; dispose: () => void; }",
+    "getter active: boolean",
+    "method clearModel: () => void",
+    "method dispose: () => void",
+    "method enter: () => void",
+    "method reassert: () => void",
+    "method registerRestoreHook: (fn: () => void) => () => void"
+   ],
+   "FollowerModeHost": [
+    "readonly drives: readonly RVDrive[]",
+    "readonly signalStore: SignalStore | null",
+    "readonly transportManager: RVTransportManager | null"
+   ],
+   "GeneratedSignalRemoval": [
+    "readonly [unique generatedSignalRemovalBrand]: true"
+   ],
+   "GizmoHandle": [
+    "method dispose: () => void",
+    "method setVisible: (v: boolean) => void",
+    "method update: (opts: Partial<GizmoOptions>) => void",
+    "readonly id: string",
+    "readonly root: Object3D<Object3DEventMap>"
+   ],
+   "GridReachRun": [
+    "method cancel: () => void",
+    "method step: (budgetMs: number) => void",
+    "readonly revision: number"
+   ],
+   "HierarchySection": [
+    "readonly id: string",
+    "readonly load: () => Promise<ComponentType<HierarchySectionProps>>",
+    "readonly order?: number | undefined",
+    "readonly title: string"
+   ],
+   "HierarchySectionEvents": [
+    "method on: (event: \"plugins-changed\", listener: (event: { kind: string; id: string; pending?: true; }) => void) => () => void",
+    "readonly isDisposed?: boolean | undefined"
+   ],
+   "HierarchySectionOwner": [
+    "readonly events?: HierarchySectionEvents | undefined",
+    "readonly id: string"
+   ],
+   "HierarchySectionProps": [
+    "readonly sectionId: string",
+    "readonly viewer: RVViewer"
+   ],
+   "HoverMenuContext": [
+    "property contentNode?: Object3D<Object3DEventMap> | undefined",
+    "property hitPoint: [number, number, number] | null",
+    "property mesh: Object3D<Object3DEventMap>",
+    "property node: Object3D<Object3DEventMap>",
+    "property nodePath: string",
+    "property nodeType: string",
+    "property pointer: { x: number; y: number; }",
+    "readonly viewer: RVViewer"
+   ],
+   "HoverMenuEntry": [
+    "readonly appliesTo: (ctx: HoverMenuContext) => boolean",
+    "readonly command: { readonly id: string; readonly args: (ctx: HoverMenuContext) => unknown; }",
+    "readonly disabledReason?: ((ctx: HoverMenuContext) => string | undefined) | undefined",
+    "readonly group?: string | undefined",
+    "readonly icon: ComponentType<{ sx?: object; }>",
+    "readonly id: string",
+    "readonly keepOpen?: boolean | undefined",
+    "readonly label: string | ((ctx: HoverMenuContext) => string)",
+    "readonly order?: number | undefined",
+    "readonly popoverId?: string | undefined",
+    "readonly presentation?: \"text\" | \"stepper-previous\" | \"stepper-value\" | \"stepper-next\" | undefined",
+    "readonly primary?: boolean | undefined",
+    "readonly shortLabel?: string | ((ctx: HoverMenuContext) => string) | undefined",
+    "readonly shortcut?: string | undefined",
+    "readonly showDisabled?: ((ctx: HoverMenuContext) => boolean) | undefined",
+    "readonly state?: ((ctx: HoverMenuContext) => \"ok\" | \"warn\" | \"error\" | \"active\" | \"unknown\") | undefined",
+    "readonly textOptions?: readonly string[] | undefined",
+    "readonly toggle?: boolean | undefined",
+    "readonly tooltip?: string | undefined",
+    "readonly valueLabel?: ((ctx: HoverMenuContext) => string | undefined) | undefined",
+    "readonly visibilityRule?: UIVisibilityRule | undefined"
+   ],
+   "ImportFormatDeclaration": [
+    "property companions?: readonly string[] | undefined",
+    "property extensions: readonly string[]",
+    "property foreign?: readonly { label: string; signatures: readonly ImportSignature[]; refusal: string; }[] | undefined",
+    "property gate?: string | undefined",
+    "property hint?: string | undefined",
+    "property id: string",
+    "property killSwitch?: { key: string; off: readonly string[]; } | undefined",
+    "property label: string",
+    "property signatures?: readonly ImportSignature[] | undefined",
+    "property sniff?: \"body\" | undefined",
+    "property stage?: ImportStage | undefined"
+   ],
+   "InspectorComponentGroup": [
+    "property anchor: string",
+    "property id: string",
+    "property label: string",
+    "property order?: number | undefined",
+    "property owner: string"
+   ],
+   "InspectorComponentGroupMember": [
+    "property componentType: string",
+    "property enabled?: (() => boolean) | undefined",
+    "property groupId: string",
+    "property label: string",
+    "property order?: number | undefined",
+    "property owner: string"
+   ],
+   "MUDataDocumentChangeListener": [
+    "= (change: MUDataDocumentChange) => void",
+    "call: (change: MUDataDocumentChange) => void"
+   ],
+   "MUDataFacade": [
+    "method declareField: (name: string, type: MUDataType, defaultValue: MUDataValue | null | undefined) => boolean",
+    "method delete: (muId: number, path: string, generation?: number) => boolean",
+    "method find: (path: string, equals?: MUDataValue | null, generation?: number) => MUDataFindResult",
+    "method get: (muId: number, path: string, generation?: number) => MUDataJson | undefined",
+    "method has: (muId: number, path: string, generation?: number) => boolean",
+    "method onChange: (callback: MUDataDocumentChangeListener) => () => void",
+    "method releaseDeclarations: () => void",
+    "method set: (muId: number, path: string, value: MUDataJson, generation?: number) => void",
+    "readonly active: boolean"
+   ],
+   "MUDataFindResult": [
+    "property matches: { muId: number; id?: number; generation?: number; value: MUDataJson; }[]",
+    "property total: number",
+    "property truncated: boolean"
+   ],
+   "MUDataJson": [
+    "= string | number | boolean | MUDataJson[] | { [key: string]: MUDataJson; } | null"
+   ],
+   "MUDataType": [
+    "= \"Text\" | \"Int\" | \"Float\" | \"Bool\""
+   ],
+   "MUDataValue": [
+    "= string | number | boolean"
+   ],
+   "McpToolClassName": [
+    "= \"read\" | \"edit\" | \"sim\" | \"signal\" | \"save\" | \"destructive\" | \"file\""
+   ],
+   "ModeFacade": [
+    "method set: (id: ModeId) => void",
+    "readonly active: ModeId | null"
+   ],
+   "ModeId": [
+    "= \"hmi\" | \"des\" | \"planner\" | (string & {})"
+   ],
+   "MuExportEntry": [
+    "property muId: number",
+    "property node: Object3D<Object3DEventMap> | null",
+    "property preplaced: boolean",
+    "property template: Object3D<Object3DEventMap> | null"
+   ],
+   "NodeStatusFacade": [
+    "method clear: (key: string) => void",
+    "method set: (key: string, node: Object3D, status: { severity: ErrorSeverity; text: string; }) => void"
+   ],
+   "OverlayCategory": [
+    "= \"motionTargets\" | \"tooltips\" | \"gizmos\" | \"robot-paths\" | \"colliders\" | \"status\" | \"signals\" | \"highlights\" | \"selection-outline\" | \"markers\" | \"connections\" | \"ribbon-preview\" | \"labels\" | \"mu-data-labels\" | \"safety-fields\" | \"trace-blocked\" | \"trace-utilization\""
+   ],
+   "OverlayEmphasisOptions": [
+    "property color?: number | undefined"
+   ],
+   "OverlayFacade": [
+    "method camera: () => Camera",
+    "method emphasize: (targets: readonly (string | Object3D)[] | null, channel?: string, opts?: OverlayEmphasisOptions) => void",
+    "method markDirty: () => void",
+    "method pickHull: (mesh: Object3D, owner: Object3D) => () => void",
+    "method pickNode: (event: { clientX: number; clientY: number; }) => string | null",
+    "method producer: (category: OverlayCategory, present: boolean) => void",
+    "method release: () => void",
+    "method text: (anchor: Object3D, text: string) => GizmoHandle",
+    "property subscribe: (cb: () => void) => () => void",
+    "property visible: (cat: OverlayCategory) => boolean",
+    "readonly domElement: HTMLElement | null",
+    "readonly hoveredMUId: number | null",
+    "readonly hoveredNode: Object3D<Object3DEventMap> | null",
+    "readonly pickBlocked: boolean",
+    "readonly scene: Object3D<Object3DEventMap>",
+    "readonly selectedNodes: readonly Object3D<Object3DEventMap>[]"
+   ],
+   "PluginCapabilitiesFacade": [
+    "method get: <K extends CapabilityKey>(key: K) => Capabilities[K] | undefined",
+    "method onChange: (key: CapabilityKey, cb: () => void) => () => void",
+    "method provide: <K extends CapabilityKey>(key: K, service: Capabilities[K]) => () => void",
+    "method require: <K extends CapabilityKey>(key: K, options?: { timeoutMs?: number; }) => Promise<CapabilityResult<Capabilities[K]>>"
+   ],
+   "PluginCommandsFacade": [
+    "method register: <A, R>(desc: CommandDescriptor<A, R>) => () => void"
+   ],
+   "PluginOrigin": [
+    "= \"unknown\" | \"core\" | \"commercial\" | \"internal\" | \"project\" | \"extension\""
+   ],
+   "PluginRenderQualityFacade": [
+    "method effectiveWithoutMe: () => { reflection: boolean; ao: boolean; frameIntervalS: number; }",
+    "method onEffectiveChange: (cb: () => void) => () => void",
+    "method readSamples: (sinceSeq: number) => RenderSamplesResult",
+    "method release: () => void",
+    "method renderBound: () => boolean | null",
+    "method reportMirror: (present: boolean) => void",
+    "method set: (contribution: { reflection?: false; ao?: false; frameIntervalS?: number; }, opts?: { suspendDuring?: (\"capture\" | \"xr\" | \"strategy\")[]; }) => void",
+    "method supports: (lever: \"reflection\" | \"ao\" | \"frameIntervalS\") => boolean",
+    "readonly state: { current(): RenderQualityState; onChange(cb: () => void): () => void; }"
+   ],
+   "PluginSignalFacade": [
+    "= Pick<SignalStore, \"get\" | \"getRaw\" | \"getType\" | \"exactNameForPath\" | \"subscribe\" | \"getAll\" | \"subscribeRaw\" | \"subscribeForce\" | \"onScenarioFaultsChanged\" | \"onCatalogChanged\" | \"createWriter\"> & Pick<SignalWriter, \"set\" | \"setMany\"> & { readonly scenarioFaults?: { set(name: string, entry: SignalOverlay): void; clear(name: string): void; getRaw(name: string): boolean | number | undefined; isFaulted(name: string): boolean; getAll(): ReadonlyMap<string, SignalOverlay>; }; }"
+   ],
+   "PointConfigurationChoice": [
+    "property angles: number[]",
+    "property command: { id: string; args: Record<string, unknown>; }",
+    "property label: string",
+    "property railMm?: number | undefined",
+    "property selected: boolean",
+    "property value: string"
+   ],
+   "PointEditCandidate": [
+    "property adapter: PointEditKindAdapter",
+    "property drives: RVDrive[]",
+    "property group: Object3D<Object3DEventMap>",
+    "property kind: \"adapter\"",
+    "property node: Object3D<Object3DEventMap>",
+    "property params: OpwParams | null",
+    "property robot: RVRobotIK"
+   ],
+   "PointEditField": [
+    "= { kind: \"readonly\"; id: string; label: string; value: string; } | { kind: \"number\"; id: string; label: string; value: number; unit: string; min?: number; max?: number; command: PointFieldCommand; } | { kind: \"toggle\"; id: string; label: string; value: boolean; command: PointFieldCommand; } | { kind: \"select\"; id: string; label: string; value: string; options: string[]; command: PointFieldCommand; }"
+   ],
+   "PointEditKindAdapter": [
+    "method candidate: (node: Object3D) => PointEditCandidate | null",
+    "method commitGesture: (c: PointEditCandidate, world: Matrix4, previous: { position: [number, number, number]; quaternion: [number, number, number, number]; }, current: () => boolean) => Promise<boolean>",
+    "method configurations: (c: PointEditCandidate) => PointConfigurationChoice[]",
+    "method editRefusal: (c: PointEditCandidate) => string | null",
+    "method fields: (c: PointEditCandidate) => PointEditField[]",
+    "method gridCheck?: ((c: PointEditCandidate, world: Matrix4) => GridReachRun) | undefined",
+    "method label: (node: Object3D) => string",
+    "method motionOwner: (c: PointEditCandidate) => \"free\" | \"group\" | \"other\"",
+    "method owns: (node: Object3D) => boolean",
+    "method poseCommand: (c: PointEditCandidate) => { id: string; args: Record<string, unknown>; }",
+    "method preview?: ((c: PointEditCandidate, result: PointSolve) => void) | undefined",
+    "method reach?: ((node: Object3D, index: number) => \"reachable\" | \"unreachable\" | \"unknown\") | undefined",
+    "method solve: (c: PointEditCandidate, world: Matrix4, seed: readonly number[] | null) => PointSolve",
+    "method subscribe?: ((node: Object3D, changed: () => void) => () => void) | undefined",
+    "readonly kind: string",
+    "readonly ordinal: false"
+   ],
+   "PointSolve": [
+    "property angles: number[] | null",
+    "property pending?: boolean | undefined",
+    "property railMm?: number | undefined",
+    "property reachable: boolean",
+    "property reason?: string | undefined"
+   ],
+   "RVBindContext": [
+    "method aas: (target: NodeRef, aasxFile: string, opts?: AasLinkOpts) => RVBindContext",
+    "method behavior: (target: NodeRef, type: string, props: Record<string, unknown>, opts?: { overwrite?: boolean; }) => RVBindContext",
+    "method contextMenu: (target: NodeRef, items: ContextMenuItem[], opts?: { includeChildren?: boolean; }) => RVBindContext",
+    "method drive: { (target: NodeRef, direction: DirectionEnum, opts?: DriveOpts): RVBindContext; (target: NodeRef, opts: DriveOpts): RVBindContext; }",
+    "method find: (name: string) => Object3D | null",
+    "method on: (event: string, cb: (...args: unknown[]) => void) => void",
+    "method onDispose: (cb: () => void) => void",
+    "method onFixedUpdate: (cb: (dt: number) => void) => void",
+    "method onPause: (cb: (reason: string) => void) => void",
+    "method onReset: (cb: () => void) => void",
+    "method onResetStat: (cb: () => void) => void",
+    "method onResume: (cb: () => void) => void",
+    "method onStart: (cb: () => void) => void",
+    "method path: (...segments: string[]) => Object3D | null",
+    "method sensor: (target: NodeRef, opts?: SensorOpts) => RVBindContext",
+    "method signal: (name: string, opts: SignalOpts) => RVBindContext",
+    "method snap: (target: NodeRef, direction: SnapDir, typeId: string) => RVBindContext",
+    "method transport: { (target: NodeRef, direction: AxisCode | [number, number, number], opts?: TransportOpts): RVBindContext; (target: NodeRef, opts: TransportOpts): RVBindContext; }",
+    "readonly drives: { get(target: NodeRef): BindContextDrive | null; }",
+    "readonly root: Object3D<Object3DEventMap>",
+    "readonly signals: { get<T = unknown>(name: string): T; set(name: string, value: SignalValue): void; on(name: string, cb: (value: SignalValue) => void): void; }",
+    "readonly viewer: BindContextHost"
+   ],
+   "RenderQualityState": [
+    "property capture: boolean",
+    "property mirror: \"none\" | \"ground\" | \"environment\"",
+    "property running: boolean",
+    "property strategy: boolean",
+    "property xr: boolean"
+   ],
+   "RenderSamplesResult": [
+    "= { available: false; } | { available: true; samples: { seq: number; tMs: number; cpuMs: number; gpuMs: number | null; }[]; lastSeq: number; lastSampleMs: number | null; overrun: boolean; }"
+   ],
+   "RetireListener": [
+    "= (owner: string, cb: (event: MuIdentity) => void) => () => void",
+    "call: (owner: string, cb: (event: MuIdentity) => void) => () => void"
+   ],
+   "RngStream": [
+    "method getState: () => RngStreamState",
+    "method next: () => number",
+    "method setState: (s: RngStreamState) => void"
+   ],
+   "RunPreparation": [
+    "method preload?: (() => Promise<void>) | undefined",
+    "method prepare: (run: SimRunPreparation) => void"
+   ],
+   "SceneFacade": [
+    "method clearHighlight: () => void",
+    "method eachNode: (fn: (node: Object3D, path: string) => void) => void",
+    "method getComponents: (node: Object3D) => readonly object[]",
+    "method highlightByPath: (path: string, tracked?: boolean) => void",
+    "method projectPoint: (worldPoint: Vector3, out?: Vector2) => Vector2 | null",
+    "method projectToScreen: (node: Object3D, out?: Vector2) => Vector2 | null"
+   ],
+   "ScriptLiveController": [
+    "method allowLive: () => void",
+    "method stop: () => void"
+   ],
+   "SettingsSearchEntry": [
+    "property anchor?: string | undefined",
+    "property keywords?: readonly string[] | undefined",
+    "property label: string"
+   ],
+   "SignalOverlay": [
+    "method nextTransition: (simTime: number) => number",
+    "method rebaseTime?: ((fromTime: number, toTime: number) => void) | undefined",
+    "method transform: (raw: boolean | number, simTime: number) => boolean | number",
+    "property writer?: { readonly writerId: string; readonly writerKind: SignalWriterKind; } | undefined",
+    "readonly configurationKey?: string | undefined",
+    "readonly state?: object | undefined"
+   ],
+   "SignalWriter": [
+    "method set: (name: string, value: SignalValue, now?: number) => void",
+    "method setByPath: (path: string, value: SignalValue, now?: number) => void",
+    "method setMany: (updates: Record<string, SignalValue>, now?: number) => void",
+    "readonly slotContext?: string | undefined",
+    "readonly writerId: string",
+    "readonly writerKind: SignalWriterKind"
+   ],
+   "SimCaptureFacade": [
+    "method begin: () => { readonly session: SimCaptureSession; } | { readonly refusal: string; }",
+    "method preflight: () => string | null"
+   ],
+   "SimCaptureSession": [
+    "method end: () => void",
+    "method step: (ticks: number) => void",
+    "readonly abortReason: string | null"
+   ],
+   "SimEventFacade": [
+    "method appliedBatch?: ((id: string) => boolean) | undefined",
+    "method arrivalComponentKeyFor?: ((node: import(\"three\").Object3D) => string | null) | undefined",
+    "method componentKeyFor?: ((node: import(\"three\").Object3D) => string | null) | undefined",
+    "method holdProgress?: ((until: Promise<unknown>) => void) | undefined",
+    "method isEventDriven: () => boolean",
+    "method queuedBatches?: ((id: string) => number) | undefined",
+    "method refreshEventParticipant?: ((id: string, p: EventParticipant) => void) | undefined",
+    "method registerCycleParticipant: (id: string, order: number, p: CycleParticipant) => () => void",
+    "method registerEventParticipant: (id: string, order: number, p: EventParticipant) => () => void",
+    "method registerRandomStream?: ((owner: string, purpose: string) => { stream: import(\"./rv-rng-distribution\").RngStream; release(): void; }) | undefined",
+    "method registerResetHook: (id: string, fn: () => void | Promise<void>) => () => void",
+    "method registerSnapshotGate?: ((id: string, gate: SnapshotGate) => () => void) | undefined",
+    "method registerSnapshotProvider: (id: string, provider: SnapshotProvider) => () => void",
+    "method reorderEventParticipant?: ((id: string, order: number) => void) | undefined",
+    "method wake: (id: string) => void",
+    "property onMuArrived?: ArrivalListener | undefined",
+    "property onMuDeparted?: ArrivalListener | undefined",
+    "property onMuRetired?: RetireListener | undefined",
+    "property onMuSpawned?: SpawnListener | undefined",
+    "readonly cycleTime: number",
+    "readonly incompleteRunOwners?: readonly string[] | undefined",
+    "readonly now: number"
+   ],
+   "SimLoopFacade": [
+    "method clearPauseReasons: (reason?: string) => void",
+    "method eachDrive: (fn: (drive: RVDrive, index: number) => void) => void",
+    "method isPaused: () => boolean",
+    "method onTick: (stage: TickStage, callback: (dt: number) => void, order?: number) => () => void",
+    "method setPaused: (reason: string, paused: boolean) => void",
+    "readonly driveCount: number"
+   ],
+   "SimRunPreparation": [
+    "method neutralizeFeedback: (fn: () => void) => void",
+    "method own: (release: () => void) => void",
+    "method replayInputs: (fn: () => void) => void",
+    "method resetState: (fn: () => void) => void",
+    "readonly events: SimEventFacade"
+   ],
+   "SimTimeFacade": [
+    "readonly kernel: \"des\" | \"continuous\" | \"none\"",
+    "readonly poseTime: number",
+    "readonly recordRefusal: string | null",
+    "readonly speed: number"
+   ],
+   "SnapshotGate": [
+    "method check: () => { code: string; detail: string; } | null",
+    "method whenClear: () => Promise<void>"
+   ],
+   "SnapshotProvider": [
+    "= (ctx: { raw?: SnapshotProviderFrame; restoring: boolean; }) => readonly Snapshottable[]",
+    "call: (ctx: { raw?: SnapshotProviderFrame; restoring: boolean; }) => readonly Snapshottable[]"
+   ],
+   "SpawnListener": [
+    "= (owner: string, cb: (event: MuSpawn) => void) => () => void",
+    "call: (owner: string, cb: (event: MuSpawn) => void) => () => void"
+   ],
+   "StageInputFacade": [
+    "method collect: () => StageInputSnapshot | null",
+    "method forEachMu: (fn: (mu: StageMu) => void) => void",
+    "method muEntry: (mu: StageMu) => MuExportEntry",
+    "readonly generation: number"
+   ],
+   "StageInputSnapshot": [
+    "readonly generation: number",
+    "readonly input: RuntimeStageInput",
+    "readonly mus: readonly MuExportEntry[]"
+   ],
+   "StageMu": [
+    "method getPosition: () => Vector3",
+    "method getQuaternion: () => Quaternion",
+    "readonly id: number",
+    "readonly isInstanced: boolean",
+    "readonly node: Object3D<Object3DEventMap>"
+   ],
+   "TransportFacade": [
+    "method forEachMU: (fn: (mu: RVMovingUnit | InstancedMovingUnit) => void) => void",
+    "method forEachSurface: (fn: (surface: RVTransportSurface, path: string) => void) => void",
+    "method getSurfaceByPath: (path: string) => RVTransportSurface | null"
+   ],
+   "UISlot": [
+    "= \"kpi-bar\" | \"activity-bar\" | \"button-group\" | \"search-bar\" | \"messages\" | \"hint\" | \"views\" | \"settings-tab\" | \"toolbar-button-leading\" | \"toolbar-status\" | \"toolbar-button\" | \"toolbar-button-center\" | \"toolbar-button-trailing\" | \"view-overflow\" | \"usd-menu\" | \"overlay\""
+   ],
+   "UISlotEntry": [
+    "property component: ComponentType<UISlotProps>",
+    "property group?: string | undefined",
+    "property label?: string | undefined",
+    "property order?: number | undefined",
+    "property placement?: \"top\" | \"bottom\" | undefined",
+    "property pluginId?: string | undefined",
+    "property settingsSearch?: readonly SettingsSearchEntry[] | undefined",
+    "property slot: UISlot",
+    "property slotKey?: string | undefined",
+    "property visibilityId?: string | undefined",
+    "property visibilityRule?: UIVisibilityRule | undefined"
+   ],
+   "UISlotProps": [
+    "property viewer: RVViewer"
+   ],
+   "UIVisibilityRule": [
+    "property hiddenIn?: string[] | undefined",
+    "property shownOnlyIn?: string[] | undefined",
+    "property shownOnlyInAny?: string[] | undefined"
+   ]
+  }
+ }
+}

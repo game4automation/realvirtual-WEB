@@ -1,0 +1,62 @@
+// ==============================================================================
+// PROGRAM:   Coordinate_Golden
+// GENERATED: 2026-11-24 13:05:07
+// USER:      realvirtual
+// SOURCE:    realvirtual Robot Program Export
+// KINEMATIC: 1
+// UUID:      {00000000-0000-4000-8000-000000000000}
+// ==============================================================================
+// COPY-PASTE TEMPLATE for the SEW MOVI-C CONTROLLER (MOVIKIT Robotics / MOVISUITE) - Beta.
+// Verify KINEMATIC / MotionSet / REALVAR mapping and tool/base on the (virtual) controller.
+
+// --- Initialize Variables ---
+
+// mapped from: GRIPPER_tool0
+REALVAR[10] := 0.0
+// mapped from: DO_Clamp
+REALVAR[11] := 0.0
+// mapped from: DI_Ready
+REALVAR[12] := 0.0
+
+// --- Initial Dynamic Values ---
+// For LIN:
+TransVel := 100     TransAcc := 1000     TransDec := 1000     TransJerk := 10000
+RotVel   := 100     RotAcc   := 1000     RotDec   := 1000     RotJerk   := 10000
+
+// For PTP:
+J1Vel := 100   J1Acc := 1000   J1Dec := 1000   J1Jerk := 10000
+J2Vel := 100   J2Acc := 1000   J2Dec := 1000   J2Jerk := 10000
+J3Vel := 100   J3Acc := 1000   J3Dec := 1000   J3Jerk := 10000
+J4Vel := 100   J4Acc := 1000   J4Dec := 1000   J4Jerk := 10000
+J5Vel := 100   J5Acc := 1000   J5Dec := 1000   J5Jerk := 10000
+J6Vel := 100   J6Acc := 1000   J6Dec := 1000   J6Jerk := 10000
+
+// --- Select MotionSet ---
+MotionSet := 1
+// --- Select Coordinate System ---
+// CoordinateSystem := Base
+// --- Set blending mode ---
+BlendRefersToTarget := TRUE
+
+// END Initialization
+// =========================================================
+
+// --- Main Program ---
+// Move PTP to point: P0  (speed 80%)
+PTP_J J1 := 135 J2 := -45 J3 := -10 J4 := -12 J5 := -30 J6 := 51 BlendDist := 0
+// LIN to point: P1  (v=250 mm/s)
+LIN X := -601.1 Y := -187.3 Z := 220.9 RotZ := -37 RotY := 0 RotX := -180 BlendDist := 27
+// LIN to point: P2  (v=250 mm/s)
+LIN X := -440.2 Y := 312.1 Z := 451.7 RotZ := 42.238 RotY := -1.922 RotX := -155.256 BlendDist := 0
+// OUT: GRIPPER_tool0 := 1
+GRIPPER_tool0 := 1
+// OUT: DO_Clamp := 1
+DO_Clamp := 1
+// Wait for 1500 ms (1.5 s)
+WAIT_TIME 1500
+// WAIT until: DI_Ready == 1
+WAIT_UNTIL DI_Ready == 1
+// Move PTP to point: P3  (speed 80%)
+PTP_J J1 := 114 J2 := -36 J3 := -10 J4 := -9 J5 := 3 J6 := 39 BlendDist := 0
+
+END_PROG

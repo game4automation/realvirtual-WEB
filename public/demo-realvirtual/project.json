@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "id": "prj_sample",
+  "name": "DemoRealvirtual",
+  "canonicalName": "demorealvirtual",
+  "kind": "demo",
+  "relocated": [
+    {
+      "documentId": "doc_laserweldingassemblystation_1n66y05",
+      "projectId": "prj_mt0v529k_mq9glv",
+      "path": "LaserWeldingAssemblyStation.glb"
+    },
+    {
+      "documentId": "doc_deltapickerdemo_1b8uocx",
+      "projectId": "prj_delta_picker_demo"
+    }
+  ],
+  "createdAt": "2026-08-27",
+  "activeSceneId": null,
+  "settings": {
+    "defaultModel": "DemoRealvirtualWeb.glb"
+  },
+  "libraries": [
+    {
+      "projectId": "prj_realvirtual_library",
+      "label": "realvirtual Library",
+      "hint": "library/project.json"
+    },
+    {
+      "projectId": "prj_realvirtual_hosted_library",
+      "label": "realvirtual Library (hosted)",
+      "hint": "https://library.realvirtual.io/realvirtual/project.json"
+    }
+  ],
+  "demos": {
+    "hmi": "doc_demorealvirtualweb_7l7hfw",
+    "planner": "doc_demoplanner_gf4m6v"
+  },
+  "documents": [
+    {
+      "id": "doc_demorealvirtualweb_7l7hfw",
+      "name": "realvirtual WEB Demo",
+      "path": "DemoRealvirtualWeb.glb",
+      "mode": "hmi",
+      "settingsPath": "DemoRealvirtualWeb.settings.json",
+      "sizeBytes": 8924164,
+      "mtimeMs": 1793460737773.9485,
+      "sha256": "866035e5c1544dc1c295f34b1a20eb829cd9a61da89d730a57ec6783c098d0c9",
+      "documentInfo": {
+        "v": 1,
+        "summary": "Sandbox cell showing realvirtual WEB as a 3D machine information system: what a 3D-HMI does once it is connected to a real machine, for operators and maintenance.",
+        "description": "# realvirtual WEB Demo — 3D machine information system\n\nA sandbox cell that ships with every realvirtual WEB installation. Its purpose is to show what a **3D-HMI** adds once it is connected to a real machine: the same model that runs here in standalone mode becomes a live, browser-based **machine information system** when its signals come from the real controller through realvirtual CONNECT.\n\n## What it demonstrates\n\n- **Live machine state in 3D** — drives, sensors and material follow the real PLC signals, so operators see the machine as it is, not as a schematic.\n- **Signals where the hardware is** — `WebSensor`, signal bindings and `AASLink` markers put values, states and alarms on the part they belong to instead of in a table.\n- **Interaction from the model** — 3D scene buttons and the Signals panel let an operator force inputs, acknowledge states and jog drives directly on the model.\n- **Context for maintenance** — node knowledge, documents and the Ask-AI assistant answer \"what is this part, what does this signal mean, what do I check first\" from the model itself.\n\n## Why it matters\n\nOperators get one picture that matches the floor, faster fault localisation and fewer trips between panel, drawing and machine. Maintenance gets the signal history, the documentation and the 3D context in one place — a better operator experience and shorter downtime.\n\n## What is in the cell\n\nA Fanuc CRX-10iA/L robot with a Schunk EGH80 gripper, transport surfaces with sensors, PLC-style signals (`PLCInputBool` / `PLCOutputBool`, `ConnectSignal` bindings) and a `LogicStep` sequence that runs the cell without an external PLC.\n\n## How to use it\n\nPress **Play** to run the built-in sequence. Open the Signals panel to force inputs, or bind the scene to a live controller to see it follow the real machine. It is a sandbox: jog, force, break it on purpose. If you want to keep changes, copy the document into your own project first (*Save into project…*) — the demo folder may be replaced by a later realvirtual release.",
+        "updatedAt": "2026-09-27T20:24:55.516Z",
+        "updatedBy": "realvirtual"
+      },
+      "extrasScan": 2,
+      "thumbnail": ".thumbnails/doc_demorealvirtualweb_7l7hfw.b22542b8.webp",
+      "showcase": {
+        "Category": "3d-hmi-maintenance",
+        "Order": 10,
+        "Featured": true,
+        "TryThis": [
+          "Click a machine part to see its live signals.",
+          "Open the messages on the right and ask the AI about one."
+        ]
+      }
+    },
+    {
+      "id": "doc_demoplanner_gf4m6v",
+      "name": "Layout Planner Demo",
+      "path": "DemoPlanner.glb",
+      "mode": "planner",
+      "classification": {
+        "v": 1,
+        "level": "scene"
+      },
+      "sizeBytes": 8228,
+      "mtimeMs": 1790539738820,
+      "sha256": "744fdb836a09ecb05ac7a48efb124bac5f31c740b996a993db282bbbbe79c8d4",
+      "documentInfo": {
+        "v": 1,
+        "summary": "Layout Planner example: a pallet-handling loop assembled from library conveyors, transfers and turntables via snap points.",
+        "description": "# Layout Planner Demo\n\nA layout built entirely from **library assets** — roll conveyors, chain conveyors, chain transfers, turntables and a loaded Europallet — placed with the Layout Planner and joined at their `Snap-*` ports. The document itself carries no geometry: every element is an `AssetReference` placement that is materialised from the library when the scene loads.\n\n## Try this\n\n- Press **Play**: pallets travel the loop across conveyor, transfer and turntable hand-overs.\n- Open the **Layout** panel to move, rotate or remove placements, or drag new assets from the library onto a free snap point.\n- Use `web_layout_place` / `web_layout_snap_attach` over MCP to extend the line from an agent.\n\nThe loop is the reference layout for the `layout` MCP guide (`web_help(topic=\"layout\")`).",
+        "updatedAt": "2026-09-27T20:08:58.820Z",
+        "updatedBy": "realvirtual"
+      },
+      "extrasScan": 2,
+      "thumbnail": ".thumbnails/doc_demoplanner_gf4m6v.c2e33802.webp",
+      "showcase": {
+        "Category": "layout-planning",
+        "Order": 110,
+        "Featured": false,
+        "TryThis": [
+          "Drag a conveyor from the library and snap it to the line.",
+          "Press Play to run material through your layout."
+        ]
+      }
+    },
+    {
+      "id": "doc_palletyard_hzmdb6",
+      "name": "Pallet Yard (DES)",
+      "path": "PalletYard.glb",
+      "mode": "des",
+      "sizeBytes": 36212,
+      "mtimeMs": 1796983759942,
+      "sha256": "912396fa7a7004f350d5358a3f86a3373fe065a611d1e6942525c7176e31a096",
+      "documentInfo": {
+        "v": 1,
+        "summary": "Discrete event simulation of a pallet yard: three AGV forklifts serve production, buffers, shipping and chargers; edit the yard in the Inspector or try variants, including Higher load.",
+        "description": "# Pallet Yard (DES)\n\nA pallet yard simulated with **discrete event simulation** (DES). Three AGV forklifts (AGV Stacker) run a one-way path network and serve two production outputs, six floor slots, two shipping lanes and two chargers with a wait point.\n\n## Try this\n\n- Switch to **DES** mode and press **Play**: the forklifts pick, buffer, ship and charge; the event queue and statistics show what happens.\n- Switch between the **variants** with the chip in the top bar (Base, 2 AGVs, 4 AGVs, Higher load, No downtime).\n- Select the yard and edit the **PalletYard** component in the Inspector: AGVs and breakdowns (`VehicleCount`, `AgvMtbf`, `AgvMttr`), yard size (`Size`), buffer slots (`SlotsPerModule`), output rates (`StationRatePerHour`), stations on/off (`StationActive`), shipping pauses (`ShippingEverySec`, `ShippingDurationSec`) and battery thresholds (`BatteryThreshold`, `BatteryTarget`). Rates, shipping and battery act at once; slots and station on/off restart the run; size and vehicle count rebuild the yard.\n- Use FastForward to run a whole shift in seconds.\n- Open **Experiments** (flask icon in the DES toolbar) and press **Run all**: Base (3 AGVs with breakdowns, MTBF 1 h / MTTR 10 min) is compared with *2 AGVs*, *4 AGVs*, *Higher load* and *No downtime*, 5 runs of 8 h each. Breakdowns cost about a fifth of the throughput, because a broken AGV also blocks the others. A 4th AGV does not help: the vehicles block each other on the one-way network.\n\nThe yard is assembled from library assets (Pallet Handling, Mobile Robots); its logic is the PalletYard model plugin of realvirtual WEB.",
+        "updatedAt": "2026-11-02T12:00:00.000Z",
+        "updatedBy": "realvirtual"
+      },
+      "extrasScan": 2,
+      "modifiedAt": "2026-12-11T10:09:19.942Z",
+      "thumbnail": ".thumbnails/doc_palletyard_hzmdb6.b46eb7f8.webp",
+      "experiments": "experiments/doc_palletyard_hzmdb6.rvexp.ndjson",
+      "showcase": {
+        "Category": "discrete-event-simulation",
+        "Order": 100,
+        "Featured": false,
+        "TryThis": [
+          "Press Play and watch the statistics fill.",
+          "Change the speed to run hours in seconds."
+        ]
+      }
+    },
+    {
+      "id": "doc_test-des-turntable-loop_1y3v7m0",
+      "name": "Test DES Turntable Loop",
+      "path": "Test-DES-Turntable-Loop.glb",
+      "mode": "des",
+      "devOnly": true,
+      "classification": {
+        "v": 1,
+        "level": "scene"
+      },
+      "sizeBytes": 3084,
+      "mtimeMs": 1790539738823,
+      "sha256": "99870b736fd184eb4813adcced4d2c0fdffc3b74a2848e475623827d15e4f107",
+      "documentInfo": {
+        "v": 1,
+        "summary": "Developer fixture: a minimal conveyor loop with one turntable for discrete-event simulation (DES) tests.",
+        "description": "# Test DES Turntable Loop\n\nA **dev-only fixture** (not part of delivered installations). Four roll conveyors, one turntable, a loaded Europallet source and a pallet sink form the smallest loop that exercises the DES mode: event-driven material flow, station hand-over and sink statistics.\n\nUsed by the DES feature tests and the `des` MCP guide. Open it in **DES** mode to step events or fast-forward the flow.",
+        "updatedAt": "2026-09-27T20:08:58.822Z",
+        "updatedBy": "realvirtual"
+      },
+      "extrasScan": 2,
+      "thumbnail": ".thumbnails/doc_test-des-turntable-loop_1y3v7m0.4d0a97ac.webp"
+    },
+    {
+      "id": "doc_fmu-demo_154b2h4",
+      "name": "FMU Demo (BouncingBall)",
+      "path": "fmu-demo.glb",
+      "mode": "commissioning",
+      "sizeBytes": 221176,
+      "mtimeMs": 1790539907838,
+      "sha256": "3326aa95993d2e36a6eb631697cfc9fb2af814ecf88c889127de682a3961d750",
+      "documentInfo": {
+        "v": 1,
+        "summary": "Co-simulation example: a bouncing ball driven by an embedded FMU (Modelica Reference FMUs BouncingBall.fmu).",
+        "description": "# FMU Demo (BouncingBall)\n\nThe smallest possible **FMI co-simulation** scene. The node *Ball* carries an `Fmu` component that embeds the unmodified `BouncingBall.fmu` from the Modelica Reference FMUs v0.0.40 and a `Drive` with `Drive_FollowPosition`, so the ball's height in the 3D scene follows the FMU's `h` output every fixed step.\n\nA small `LogicStep` sequence (*Sequence → RestartBall → Wait*) drops the ball again every 12 s so the demo keeps running.\n\n## What to look at\n\n- The **Signals** panel shows the FMU outputs updating live.\n- Change the restitution parameter `e` in the Fmu component to see the bounce decay differently.\n\nLicense of the embedded FMU: see *fmu-demo.LICENSE.txt* (2-Clause BSD, Modelica Association Project \"FMI\").",
+        "updatedAt": "2026-09-27T00:00:00.000Z",
+        "updatedBy": "realvirtual"
+      },
+      "extrasScan": 2,
+      "thumbnail": ".thumbnails/doc_fmu-demo_154b2h4.53394716.webp"
+    },
+    {
+      "id": "doc_mujocowalker_15i4u8p",
+      "name": "Walking Robot (MuJoCo detail physics)",
+      "path": "MuJoCoWalker.glb",
+      "mode": "commissioning",
+      "modes": [
+        "commissioning",
+        "viewer"
+      ],
+      "sizeBytes": 1124568,
+      "mtimeMs": 1792965973107,
+      "sha256": "fda4ca5e35998c400d8062a390265a602336b016f0027c9a1374ac17727daa55",
+      "documentInfo": {
+        "v": 1,
+        "summary": "Steer a two-legged robot on a trained neural policy through a field of obstacles it can push, trip over and fall against — MuJoCo detail physics in the browser.",
+        "description": "# Walking Robot — MuJoCo detail physics\n\nA small two-legged service robot walks across a field of obstacles. Nothing in this scene is\nanimated: the robot is a **MuJoCo** model stepped at 5 ms, driven by a **trained neural policy**\nthat runs in the browser through ONNX Runtime, and every obstacle is a rigid body in the same\nsolver.\n\n## What it demonstrates\n\n- **A controller that is not a script.** The policy is blind — 61 observation values, no\n  distance sensor and no image — so it absorbs a collision by yawing away from it. Walk it into\n  the same cube twice and it leaves differently. You steer it by setting a walk and a turn\n  command — nothing more — and the gait that carries it there is the network's, not a path\n  someone drew.\n- **Obstacles that are objects, not settings.** Each one carries its own components:\n  `CollisionShapeSet` for its collision geometry, `FreeBody` for mass, contact dimensionality\n  and friction, `Movable` to mark it as a body that may be repositioned, and a `ContactProfile` on the\n  balls, which need rolling friction. Click one and the Property Inspector shows the physics it\n  is actually running on.\n- **Numbers you can feel.** The robot weighs 0.737 kg and the whole model declares no friction\n  coefficient, so it runs on MuJoCo's default mu = 1.0 and can push with its own ground grip:\n  7.2 N. That one number sorts the field — a 50 g ball is played away, a 100 g cube is shoved,\n  a 200 g cube trips it, and a 2 kg block at chest height puts it on its back.\n- **A recovery policy.** It gets up again, which is the second network in the document.\n\n## Try this\n\n- **Press Play, then steer with W/A/S/D, Q/E sidestep, Space to shove.** **W**/**S** is forward\n  and back, **A**/**D** steers, **Q**/**E** steps sideways without turning, **R** puts the scene\n  back. The dial on the plate sets how fast; the keys only say which way.\n- **Or let it walk the course by itself:** turn **Autopilot** on, on the plate. It then walks at\n  the nearest obstacle it has not shifted yet, hands the robot straight back the moment you\n  touch anything, and takes over again about five seconds after your last input.\n- **Press Space to shove the robot** and watch the gait absorb it — or not, and then get up again.\n- **Click an obstacle** and change `MassKg` in the inspector. Above roughly 0.7 kg it stops\n  being something the robot can move at all — that is the 7.2 N above, not a threshold someone\n  typed in.\n- **Watch the ring at 2 m.** The field is deliberately wide rather than deep: a blind policy\n  drifts about 0.5 m per 5 m after a collision, so a single obstacle per station gets missed.\n\n## Why the obstacles look the way they do\n\nColour reads weight — sand is played away, steel trips, graphite is a wall. The cube spacing is\nmeasured and deliberate: three 90 mm cubes 0.20 m apart box the robot in and it never gets up,\nwhile the same cube alone produces trip, fall, stand up, walk on. A blind policy can only stand\nup where there is room to.\n",
+        "updatedAt": "2026-10-25T00:00:00.000Z",
+        "updatedBy": "realvirtual"
+      },
+      "extrasScan": 2,
+      "thumbnail": ".thumbnails/doc_mujocowalker_15i4u8p.27f7c21f.webp",
+      "showcase": {
+        "Category": "simulation-physics",
+        "Order": 20,
+        "Featured": false,
+        "TryThis": [
+          "Press Play, then steer the robot with W/A/S/D; Space gives it a shove.",
+          "Turn Autopilot on, on the plate, and it walks the obstacle course by itself."
+        ]
+      }
+    },
+    {
+      "id": "doc_demo-knowledge-md_1bio4kv",
+      "name": "About this demo project",
+      "path": "demo.knowledge.md"
+    }
+  ],
+  "modifiedAt": "2026-11-08T12:00:00.000Z"
+}

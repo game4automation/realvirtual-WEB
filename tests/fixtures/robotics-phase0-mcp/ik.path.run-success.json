@@ -1,0 +1,57 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "timeoutMs": 120000
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "finished": true,
+      "reachedTargets": [
+        {
+          "index": 0,
+          "name": "Target0",
+          "path": "Target0"
+        },
+        {
+          "index": 1,
+          "name": "TargetExtra",
+          "path": "TargetExtra"
+        }
+      ],
+      "skipped": [],
+      "linFallbacks": [],
+      "durationS": 0,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false
+    }
+  },
+  "public": {
+    "finished": true,
+    "reachedTargets": [
+      {
+        "index": 0,
+        "name": "Target0",
+        "path": "Target0"
+      },
+      {
+        "index": 1,
+        "name": "TargetExtra",
+        "path": "TargetExtra"
+      }
+    ],
+    "skipped": [],
+    "linFallbacks": [],
+    "durationS": 0,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "path": "#rig-1",
+      "wristType": "NonSpherical"
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "The rig could not be persisted: phase0 rig storage refused",
+    "details": {
+      "path": "Robot0",
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false
+    }
+  },
+  "public": {
+    "error": "The rig could not be persisted: phase0 rig storage refused",
+    "path": "Robot0",
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false
+  }
+}

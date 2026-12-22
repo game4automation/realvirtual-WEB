@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "results": [
+    {
+      "file": "abb-rapid-axis.mod",
+      "changedLines": 1,
+      "positionsAndJointLinesByteIdentical": true,
+      "changes": [
+        {
+          "line": 9,
+          "before": "    CONST robtarget p_p2 := [[-440.2, 312.1, 451.7], [0.206, 0.91, 0.355, -0.062], [1, -1, 0, 1], [9E9,9E9,9E9,9E9,9E9,9E9]];",
+          "after": "    CONST robtarget p_p2 := [[-440.2, 312.1, 451.7], [-0.206, 0.91, 0.355, -0.062], [1, -1, 0, 1], [9E9,9E9,9E9,9E9,9E9,9E9]];"
+        }
+      ]
+    },
+    {
+      "file": "abb-rapid-cart.mod",
+      "changedLines": 2,
+      "positionsAndJointLinesByteIdentical": true,
+      "changes": [
+        {
+          "line": 9,
+          "before": "    CONST robtarget p_p2 := [[-440.2, 312.1, 451.7], [0.206, 0.91, 0.355, -0.062], [1, -1, 0, 1], [9E9,9E9,9E9,9E9,9E9,9E9]];",
+          "after": "    CONST robtarget p_p2 := [[-440.2, 312.1, 451.7], [-0.206, 0.91, 0.355, -0.062], [1, -1, 0, 1], [9E9,9E9,9E9,9E9,9E9,9E9]];"
+        },
+        {
+          "line": 10,
+          "before": "    CONST robtarget p_p3 := [[-387.6, -265.4, 199.8], [0.701, -0.092, -0.327, -0.627], [1, -1, 0, 0], [9E9,9E9,9E9,9E9,9E9,9E9]];",
+          "after": "    CONST robtarget p_p3 := [[-387.6, -265.4, 199.8], [-0.701, -0.092, -0.327, -0.627], [1, -1, 0, 0], [9E9,9E9,9E9,9E9,9E9,9E9]];"
+        }
+      ]
+    },
+    {
+      "file": "sew-srlprg-axis.srlprg",
+      "changedLines": 1,
+      "positionsAndJointLinesByteIdentical": true,
+      "changes": [
+        {
+          "line": 50,
+          "before": "LIN X := -440.2 Y := 312.1 Z := 451.7 RotZ := 40 RotY := 15 RotX := 160 BlendDist := 0",
+          "after": "LIN X := -440.2 Y := 312.1 Z := 451.7 RotZ := 42.238 RotY := -1.922 RotX := -155.256 BlendDist := 0"
+        }
+      ]
+    },
+    {
+      "file": "sew-srlprg-cart.srlprg",
+      "changedLines": 1,
+      "positionsAndJointLinesByteIdentical": true,
+      "changes": [
+        {
+          "line": 50,
+          "before": "LIN X := -440.2 Y := 312.1 Z := 451.7 RotZ := 40 RotY := 15 RotX := 160 BlendDist := 0",
+          "after": "LIN X := -440.2 Y := 312.1 Z := 451.7 RotZ := 42.238 RotY := -1.922 RotX := -155.256 BlendDist := 0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "parts": [
+    {"name":"WallTop","positionMm":[0,19,0]},
+    {"name":"Playfield","positionMm":[0,0,0]},
+    {"name":"Ramp","positionMm":[0,19,0]},
+    {"name":"Post","positionMm":[110,19,-190]}
+  ],
+  "data": {
+    "top":[-255,0, -255,-400, 255,-400, 255,0],
+    "topB":[0,1,0,0],
+    "fieldO":[-270,-665, 270,-665, 270,250, -270,250],
+    "drain":[-50,175, 50,175, 50,205, -50,205],
+    "scoop":[100,-370, 150,-370, 150,-330, 100,-330],
+    "drainB":[0,1,0,1],
+    "scoopB":[0,1,0,1],
+    "channel":[-25,-24, -25,0, 25,0, 25,-24, 21,-24, 21,-4, -21,-4, -21,-24],
+    "ramp":[-170,0,120, -170,15,-40, -135,42,-200, -55,72,-340, 20,86,-430],
+    "circle":[10,0, 0,10, -10,0, 0,-10],
+    "quarter":[0.41421356237309503,0.41421356237309503,0.41421356237309503,0.41421356237309503]
+  },
+  "ops": [
+    {"op":"offset","id":"wallTop","path":"top","bulges":"topB","delta":6,"joinType":"round","endType":"butt"},
+    {"op":"extrude","into":"WallTop","shape":"wallTop","height":60},
+    {"op":"shape","id":"field","outline":"fieldO","holes":["drain","scoop"],"holeBulges":["drainB","scoopB"],"cornerRadiusMm":6},
+    {"op":"extrude","into":"Playfield","shape":"field","height":18,"chamferMm":1},
+    {"op":"shape","id":"uChannel","outline":"channel"},
+    {"op":"sweep","into":"Ramp","shape":"uChannel","path":"ramp","frame":"up"},
+    {"op":"shape","id":"circle20","outline":"circle","bulges":"quarter"},
+    {"op":"extrude","into":"Post","shape":"circle20","height":40,"scaleTop":0.6}
+  ]
+}

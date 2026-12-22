@@ -1,0 +1,140 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "index": 0,
+      "targetPath": "#rig-9"
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "ok": true,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "path": "Target0",
+      "name": "Target0",
+      "ikPath": "Path0",
+      "robot": "Robot0",
+      "pathPath": "#rig-8",
+      "index": 0,
+      "angles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "solutionIndex": 0,
+      "configuration": null,
+      "configurationReason": "configuration-geometry-unsupported",
+      "configurationChanged": false,
+      "preferredConfigurationUnreachable": false,
+      "reference": "own",
+      "reserve": true,
+      "reachable": true,
+      "applied": true,
+      "solveFrame": "chain",
+      "solver": "cobot",
+      "solutionCount": 1,
+      "selectedSolution": 0,
+      "solutions": [
+        {
+          "index": 0,
+          "anglesDeg": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "axisPos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "verify": {
+        "positionErrorMm": 515.82,
+        "orientationErrorDeg": 21,
+        "note": "Forward kinematics of the applied configuration against the waypoint node, in the chain frame — the same measurement web_query(\"ik.robot.verifyFk\", {path}) makes."
+      },
+      "persistence": "none",
+      "persistenceNote": "Applied LIVE only: no document is open in the planner in this session, so the change is lost on reload. Nothing was persisted.",
+      "problems": []
+    }
+  },
+  "public": {
+    "ok": true,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "name": "Target0",
+    "ikPath": "Path0",
+    "robot": "Robot0",
+    "pathPath": "#rig-8",
+    "index": 0,
+    "angles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "solutionIndex": 0,
+    "configuration": null,
+    "configurationReason": "configuration-geometry-unsupported",
+    "configurationChanged": false,
+    "preferredConfigurationUnreachable": false,
+    "reference": "own",
+    "reserve": true,
+    "reachable": true,
+    "applied": true,
+    "solveFrame": "chain",
+    "solver": "cobot",
+    "solutionCount": 1,
+    "selectedSolution": 0,
+    "solutions": [
+      {
+        "index": 0,
+        "anglesDeg": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "axisPos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "verify": {
+      "positionErrorMm": 515.82,
+      "orientationErrorDeg": 21,
+      "note": "Forward kinematics of the applied configuration against the waypoint node, in the chain frame — the same measurement web_query(\"ik.robot.verifyFk\", {path}) makes."
+    },
+    "persistence": "none",
+    "persistenceNote": "Applied LIVE only: no document is open in the planner in this session, so the change is lost on reload. Nothing was persisted.",
+    "problems": []
+  }
+}

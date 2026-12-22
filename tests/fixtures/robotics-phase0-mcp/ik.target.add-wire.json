@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "command": "ik.target.add",
+  "status": "ok",
+  "recorded": false,
+  "value": {
+    "ok": true,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Path0/AddedPoint",
+    "name": "AddedPoint",
+    "ikPath": "Path0",
+    "robot": "Robot0",
+    "pathPath": "#rig-8",
+    "angles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "solutionIndex": 0,
+    "configuration": null,
+    "configurationReason": "configuration-geometry-unsupported",
+    "configurationChanged": false,
+    "preferredConfigurationUnreachable": false,
+    "reference": "previous",
+    "reserve": true,
+    "created": true,
+    "index": 2,
+    "reachable": true,
+    "solveFrame": "chain",
+    "solver": "cobot",
+    "solutionCount": 1,
+    "selectedSolution": 0,
+    "solutions": [
+      {
+        "index": 0,
+        "anglesDeg": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "pose": {
+      "positionM": [
+        0,
+        0.6,
+        0
+      ],
+      "eulerDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    "axisPos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "targetCount": 3,
+    "persistence": "none",
+    "persistenceNote": "Applied LIVE only: no document is open in the planner in this session, so the change is lost on reload. Nothing was persisted.",
+    "problems": [],
+    "nextStep": "web_query(\"ik.path.inspect\", {pathPath:ikPath}) lists the order; ik.target.solve(path) drives the robot there and lists the alternative configurations."
+  }
+}

@@ -1,0 +1,21 @@
+tests/fixtures/news-contract-v1.sample.json -text
+
+# The three per-file LFS rules that used to stand here (plan-360:
+# DemoRobotIK.glb, EuropalletEmpty.glb, tests.glb) are GONE, and so are their
+# files: plan-395 moved every internal model and fixture into the private
+# sibling's projects/Development/, where a blanket `*.glb` LFS rule covers
+# them. Nothing large enough to need LFS is tracked here any more - and
+# deliberately so, since this repo is mirrored to a public GitHub remote whose
+# LFS free tier allows 1 GB of bandwidth a month. If a new large model ever
+# has to ship publicly, add its path here explicitly rather than a blanket
+# rule: ~198 MB of GLBs are tracked as plain blobs and must stay that way.
+
+# The generated rv-odt split must stay byte-identical across checkouts (drift guard compares text).
+schema/v1/rv-odt*.json text eol=lf
+
+# plan-783: the checked-in closed-mesh weld kernel and its pin. The pin hashes LF-normalized
+# sources, so the crate sources and the pin stay LF on every checkout.
+*.wasm binary
+native/rv-mesh-weld/WASM_PIN.json text eol=lf
+native/**/*.rs text eol=lf
+native/**/Cargo.toml text eol=lf

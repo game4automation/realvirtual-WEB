@@ -1,0 +1,449 @@
+{
+  "mujocoPackageVersion": "4.0.1",
+  "nodeVersion": "v26.13.0",
+  "timestamp": "2026-11-19T11:04:51.535Z",
+  "units": {
+    "length": "mm",
+    "speed": "mm/s",
+    "stepCost": "ms/step",
+    "mass": "kg"
+  },
+  "weldLayout": {
+    "stride": 12,
+    "anchor": [
+      0,
+      3
+    ],
+    "relposePosition": [
+      3,
+      6
+    ],
+    "relposeQuaternion": [
+      6,
+      10
+    ],
+    "torquescale": 10,
+    "preservedExtraSlot": 11
+  },
+  "results": {
+    "S1": {
+      "nflex": 1,
+      "nflexvert": 41,
+      "massKg": 0.3000000000000002,
+      "maxSpeedMmS": 0.0017393812075292715,
+      "minZMm": 25.804400346987286,
+      "maxZMm": 25.891629609715658,
+      "expectedRestZMm": 26.000000000000004,
+      "vertexBodyNamesVerified": true,
+      "eqDataStride": 12
+    },
+    "S2": {
+      "attachTimeMs": 1000,
+      "observationMs": 20,
+      "jumpMm": 0.00000431891626713976,
+      "weldData": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "eqDataStride": 12
+    },
+    "S3": [
+      {
+        "chordMm": 1000,
+        "edge": "default",
+        "maxGapMm": 15.139143448748882,
+        "minZMm": 25.767779508443237,
+        "maxLengthMm": 1549.87246287132,
+        "stepP50Ms": 0.10549999999989268,
+        "stepMaxMs": 0.5442000000000462,
+        "steps": 2000,
+        "tableTopMinusRadiusMm": 14
+      },
+      {
+        "chordMm": 1000,
+        "edge": "stiff",
+        "maxGapMm": 15.078181599582248,
+        "minZMm": 25.85610432834487,
+        "maxLengthMm": 1075.6514268685553,
+        "stepP50Ms": 0.10470000000032087,
+        "stepMaxMs": 0.42410000000018044,
+        "steps": 2000,
+        "tableTopMinusRadiusMm": 14
+      },
+      {
+        "chordMm": 800,
+        "edge": "default",
+        "maxGapMm": 15.13357006607389,
+        "minZMm": -23.880508367317336,
+        "maxLengthMm": 1928.318524111903,
+        "stepP50Ms": 0.11149999999997817,
+        "stepMaxMs": 0.5463999999997213,
+        "steps": 2000,
+        "tableTopMinusRadiusMm": 14
+      },
+      {
+        "chordMm": 800,
+        "edge": "stiff",
+        "maxGapMm": 15.135038727901545,
+        "minZMm": 25.705983021653815,
+        "maxLengthMm": 1084.8725044496402,
+        "stepP50Ms": 0.10530000000017026,
+        "stepMaxMs": 0.5725999999999658,
+        "steps": 2000,
+        "tableTopMinusRadiusMm": 14
+      },
+      {
+        "chordMm": 1000,
+        "edge": "stiff+solimp",
+        "maxGapMm": 15.09214354480615,
+        "minZMm": 25.859200233516695,
+        "maxLengthMm": 1034.606686125376,
+        "stepP50Ms": 0.10500000000001819,
+        "stepMaxMs": 0.39390000000003056,
+        "steps": 2000,
+        "tableTopMinusRadiusMm": 14
+      },
+      {
+        "chordMm": 800,
+        "edge": "stiff+solimp",
+        "maxGapMm": 15.171405012856624,
+        "minZMm": 25.709786812692613,
+        "maxLengthMm": 1042.577085687631,
+        "stepP50Ms": 0.10529999999926076,
+        "stepMaxMs": 0.32070000000021537,
+        "steps": 2000,
+        "tableTopMinusRadiusMm": 14
+      }
+    ],
+    "S3-production-stretch-pct": 4.2577085687631095,
+    "S4": [
+      {
+        "contact": "default",
+        "timestepMs": 2,
+        "minZMm": -3.324137764624646,
+        "restMinZMm": 25.80439895770614,
+        "restMaxZMm": 25.891630720409896,
+        "maxSpeedMmS": 0.0785136147461243
+      },
+      {
+        "contact": "default",
+        "timestepMs": 4,
+        "minZMm": 1.315730281096772,
+        "restMinZMm": 25.80772926093855,
+        "restMaxZMm": 25.892698799210635,
+        "maxSpeedMmS": 0.04410346793601673
+      },
+      {
+        "contact": "stiff",
+        "timestepMs": 2,
+        "minZMm": 5.607703664300523,
+        "restMinZMm": 25.94246034340364,
+        "restMaxZMm": 25.970849061906275,
+        "maxSpeedMmS": 0.02595211051127521
+      },
+      {
+        "contact": "stiff",
+        "timestepMs": 4,
+        "minZMm": 10.53937275307243,
+        "restMinZMm": 25.94356910736134,
+        "restMaxZMm": 25.971166502324227,
+        "maxSpeedMmS": 0.03075856036496391
+      },
+      {
+        "contact": "stiff",
+        "timestepMs": 1,
+        "minZMm": 5.8012687512815075,
+        "restMinZMm": 25.940212780409144,
+        "restMaxZMm": 25.97018128327022,
+        "maxSpeedMmS": 0.026035426425281484
+      },
+      {
+        "contact": "stiff+margin3",
+        "timestepMs": 2,
+        "minZMm": 13.817573782984315,
+        "restMinZMm": 28.953675001532563,
+        "restMaxZMm": 28.976923138236742,
+        "maxSpeedMmS": 0.0028016805360915856
+      },
+      {
+        "contact": "stiff+margin6",
+        "timestepMs": 2,
+        "minZMm": 14.920130404154241,
+        "restMinZMm": 31.962275842992437,
+        "restMaxZMm": 31.981515392211833,
+        "maxSpeedMmS": 0.002449300734313593
+      }
+    ],
+    "S4-passing-at-2ms": [
+      "stiff+margin6"
+    ],
+    "S5": {
+      "cantilever200mm": [
+        {
+          "segments": 10,
+          "bendStiffness": 0,
+          "youngPa": 100000,
+          "stable": true,
+          "tipSagMm": 187.79775049771996,
+          "maxSpeedMmS": 806.063642884976,
+          "lengthMm": 212.82499991930592
+        },
+        {
+          "segments": 10,
+          "bendStiffness": 0.25,
+          "youngPa": 562341.3251903491,
+          "stable": true,
+          "tipSagMm": 168.30887952632813,
+          "maxSpeedMmS": 534.1490393929869,
+          "lengthMm": 210.65390362206782
+        },
+        {
+          "segments": 10,
+          "bendStiffness": 0.5,
+          "youngPa": 3162277.660168379,
+          "stable": true,
+          "tipSagMm": 127.8633344372122,
+          "maxSpeedMmS": 245.80147357069617,
+          "lengthMm": 206.4299385492585
+        },
+        {
+          "segments": 10,
+          "bendStiffness": 0.75,
+          "youngPa": 17782794.100389227,
+          "stable": true,
+          "tipSagMm": 33.99115536046082,
+          "maxSpeedMmS": 0.7226670065481975,
+          "lengthMm": 202.72012197549037
+        },
+        {
+          "segments": 10,
+          "bendStiffness": 1,
+          "youngPa": 100000000,
+          "stable": true,
+          "tipSagMm": 11.388414752023346,
+          "maxSpeedMmS": 4.898353654396891e-7,
+          "lengthMm": 201.08097503545116
+        },
+        {
+          "segments": 20,
+          "bendStiffness": 0,
+          "youngPa": 100000,
+          "stable": true,
+          "tipSagMm": 215.7864740038432,
+          "maxSpeedMmS": 137.39273126139142,
+          "lengthMm": 238.12934142592113
+        },
+        {
+          "segments": 20,
+          "bendStiffness": 0.25,
+          "youngPa": 562341.3251903491,
+          "stable": true,
+          "tipSagMm": 213.8895136907284,
+          "maxSpeedMmS": 289.8657444678182,
+          "lengthMm": 235.98897797988232
+        },
+        {
+          "segments": 20,
+          "bendStiffness": 0.5,
+          "youngPa": 3162277.660168379,
+          "stable": true,
+          "tipSagMm": 158.66370253876093,
+          "maxSpeedMmS": 180.997094253257,
+          "lengthMm": 225.53887731122163
+        },
+        {
+          "segments": 20,
+          "bendStiffness": 0.75,
+          "youngPa": 17782794.100389227,
+          "stable": true,
+          "tipSagMm": 58.41835352766233,
+          "maxSpeedMmS": 2.8251258383402154,
+          "lengthMm": 211.84125433289188
+        },
+        {
+          "segments": 20,
+          "bendStiffness": 1,
+          "youngPa": 100000000,
+          "stable": true,
+          "tipSagMm": 32.29987136664691,
+          "maxSpeedMmS": 0.04340926781557259,
+          "lengthMm": 208.5396960155185
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 0,
+          "youngPa": 100000,
+          "stable": true,
+          "tipSagMm": 329.67688418177676,
+          "maxSpeedMmS": 135.7658926111542,
+          "lengthMm": 359.26733163315254
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 0.25,
+          "youngPa": 562341.3251903491,
+          "stable": true,
+          "tipSagMm": 315.4746637281195,
+          "maxSpeedMmS": 742.7119581818636,
+          "lengthMm": 335.68049404572
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 0.5,
+          "youngPa": 3162277.660168379,
+          "stable": true,
+          "tipSagMm": 269.89840557388357,
+          "maxSpeedMmS": 228.15042298619682,
+          "lengthMm": 317.6635881359037
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 0.75,
+          "youngPa": 17782794.100389227,
+          "stable": true,
+          "tipSagMm": 303.4769241011965,
+          "maxSpeedMmS": 20.16412779489202,
+          "lengthMm": 336.80999132394584
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 1,
+          "youngPa": 100000000,
+          "stable": false,
+          "error": "Error: MuJoCo reset time during step (unstable state)"
+        }
+      ],
+      "cantilever200mm40segEdgeStiff": [
+        {
+          "segments": 40,
+          "bendStiffness": 0,
+          "youngPa": 100000,
+          "stable": true,
+          "tipSagMm": 184.458170049131,
+          "maxSpeedMmS": 766.8523872771,
+          "lengthMm": 211.97464454901555,
+          "edge": "stiff"
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 0.25,
+          "youngPa": 562341.3251903491,
+          "stable": true,
+          "tipSagMm": 179.92854752468946,
+          "maxSpeedMmS": 116.28564350932507,
+          "lengthMm": 208.8619761124684,
+          "edge": "stiff"
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 0.5,
+          "youngPa": 3162277.660168379,
+          "stable": true,
+          "tipSagMm": 184.036437910313,
+          "maxSpeedMmS": 538.7824268981167,
+          "lengthMm": 210.2931259782858,
+          "edge": "stiff"
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 0.75,
+          "youngPa": 17782794.100389227,
+          "stable": true,
+          "tipSagMm": 120.43505421345225,
+          "maxSpeedMmS": 180.86478124465265,
+          "lengthMm": 206.99151422275975,
+          "edge": "stiff"
+        },
+        {
+          "segments": 40,
+          "bendStiffness": 1,
+          "youngPa": 100000000,
+          "stable": true,
+          "tipSagMm": 102.21196882835892,
+          "maxSpeedMmS": 95.41727723220116,
+          "lengthMm": 205.99473494066294,
+          "edge": "stiff"
+        }
+      ],
+      "demoCableSwing": [
+        {
+          "bendStiffness": 0,
+          "stable": true,
+          "maxGapMm": 15.144162475734579,
+          "minZMm": 25.787758871092837,
+          "stepP50Ms": 0.10459999999875436
+        },
+        {
+          "bendStiffness": 0.25,
+          "stable": true,
+          "maxGapMm": 15.142333602274585,
+          "minZMm": 25.8533788306195,
+          "stepP50Ms": 0.10449999999946158
+        },
+        {
+          "bendStiffness": 0.5,
+          "stable": true,
+          "maxGapMm": 15.139143448748882,
+          "minZMm": 25.767779508443237,
+          "stepP50Ms": 0.10419999999976426
+        },
+        {
+          "bendStiffness": 0.75,
+          "stable": true,
+          "maxGapMm": 15.133563000329387,
+          "minZMm": 25.577218202505925,
+          "stepP50Ms": 0.10390000000188593
+        },
+        {
+          "bendStiffness": 1,
+          "stable": true,
+          "maxGapMm": 15.130807574419178,
+          "minZMm": 25.430505379084696,
+          "stepP50Ms": 0.10559999999895808
+        }
+      ]
+    },
+    "S6": {
+      "selectedVariant": "contact-on",
+      "variants": [
+        {
+          "excludeFingers": false,
+          "jitterRmsMm": 0.017788365199714568,
+          "maxGapMm": 3.23673909343617,
+          "minZMm": 25.767779508443237,
+          "fingerCableContacts": 1002,
+          "passed": true
+        }
+      ]
+    },
+    "S7": {
+      "selfcollide": "auto",
+      "rows": [
+        {
+          "contact": "default",
+          "compiledMode": 4,
+          "flexElementContactSamples": 2640,
+          "maxPenetrationMm": 7.445485109729713,
+          "settledPenetrationMm": 1.5746849003098906
+        },
+        {
+          "contact": "stiff",
+          "compiledMode": 4,
+          "flexElementContactSamples": 960,
+          "maxPenetrationMm": 1.7847376381640805,
+          "settledPenetrationMm": 0.08493974453757831
+        }
+      ]
+    }
+  }
+}

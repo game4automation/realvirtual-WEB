@@ -1,0 +1,31 @@
+{
+  "prepared": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "target-not-found: No IKPath at \"Missing\". Choose a full path or address. Candidates: Path0 #rig-8"
+  },
+  "registry": {
+    "ok": false,
+    "kind": "disabled",
+    "reason": "target-not-found: No IKPath at \"Missing\". Choose a full path or address. Candidates: Path0 #rig-8",
+    "details": {
+      "code": "target-not-found",
+      "candidates": [
+        {
+          "path": "Path0",
+          "address": "#rig-8"
+        }
+      ]
+    }
+  },
+  "public": {
+    "error": "target-not-found: No IKPath at \"Missing\". Choose a full path or address. Candidates: Path0 #rig-8",
+    "code": "target-not-found",
+    "candidates": [
+      {
+        "path": "Path0",
+        "address": "#rig-8"
+      }
+    ]
+  }
+}

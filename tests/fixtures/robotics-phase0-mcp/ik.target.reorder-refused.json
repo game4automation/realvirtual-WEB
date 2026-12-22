@@ -1,0 +1,25 @@
+{
+  "prepared": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "target-not-found: No IKPath at \"Missing\". Choose a full path or address. Candidates: Path0 #rig-8"
+  },
+  "registry": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "target-not-found: No IKPath at \"Missing\". Choose a full path or address. Candidates: Path0 #rig-8",
+    "details": {
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false
+    }
+  },
+  "public": {
+    "error": "target-not-found: No IKPath at \"Missing\". Choose a full path or address. Candidates: Path0 #rig-8",
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false
+  }
+}

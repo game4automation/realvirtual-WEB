@@ -1,0 +1,59 @@
+{
+  "note": "First 64 bytes of real files per format (plan-2663 measurement 2026-12-05). Header bytes only, no geometry. Parasolid X_T/X_B: no sample available; detection by extension only.",
+  "heads": [
+    {
+      "name": "nx-splmsstr.prt",
+      "format": "nx",
+      "origin": "NIST MBE PMI test models (public), NX 2027",
+      "hex": "53504c4d5353545206d1f801000000000063432400000000004845414445520f000000060000002f526f6f742f611ec9b3fa60d1118ad90800362fb3020a0000"
+    },
+    {
+      "name": "nx-1980.prt",
+      "format": "nx",
+      "origin": "NIST FTC/CTC PMI models (public), NX 1980",
+      "hex": "53504c4d53535452063d210100000000002bdd0e00000000004845414445520f000000060000002f526f6f742f611ec9b3fa60d1118ad90800362fb3020f0000"
+    },
+    {
+      "name": "nx-cfb.prt",
+      "format": "nx",
+      "origin": "older NX part (OLE compound file header only)",
+      "hex": "d0cf11e0a1b11ae1000000000000000000000000000000003e000300feff09000600000000000000000000000600000001000000000000000010000002000000"
+    },
+    {
+      "name": "creo.prt.3",
+      "format": "creo",
+      "origin": "NIST MBE PMI test models (public), Creo 10, version suffix .3",
+      "hex": "235547433a32205041525420323134392031383630203830302031203120313520343130302032303233323934203030303030326363205c0a232d2056455253"
+    },
+    {
+      "name": "creo4.prt.1",
+      "format": "creo",
+      "origin": "NIST FTC/CTC PMI models (public), Creo 4",
+      "hex": "235547433a32205041525420313837362031323630203830302031203120313520333530302032303138303230203030303030326363205c0a232d2056455253"
+    },
+    {
+      "name": "solidworks.sldprt",
+      "format": "solidworks",
+      "origin": "NIST FTC/CTC PMI models (public), SolidWorks MBD 2018",
+      "hex": "4acba72b00000004ae6eb9e42a35f2d2d705381ddf73140006000800dfd8e233680900005a020000b40400001500000034f6e64756e64737f244963707c61697"
+    },
+    {
+      "name": "solidworks.sldasm",
+      "format": "solidworks",
+      "origin": "SolidWorks assembly test data (header bytes only)",
+      "hex": "af639541000000048a81b6bde11400060008003712f01b70030000dc000000b80100000a0000000527566796567705e474a016d59fdb4bc373c88b2c000e3307"
+    },
+    {
+      "name": "step.stp",
+      "format": "step",
+      "origin": "STEP AP214 test file (CAx-IF)",
+      "hex": "49534f2d31303330332d32313b0d0a4845414445523b0d0a46494c455f4445534352495054494f4e2828274f70656e2043415343414445204d6f64656c27292c"
+    },
+    {
+      "name": "model.glb",
+      "format": "glb",
+      "origin": "repo fixture",
+      "hex": "676c544602000000b4750000347000004a534f4e7b226173736574223a7b2267656e657261746f72223a22556e697479476c746620322e31392e352c20556e69"
+    }
+  ]
+}

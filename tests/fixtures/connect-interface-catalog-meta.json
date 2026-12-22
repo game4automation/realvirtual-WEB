@@ -1,0 +1,562 @@
+[
+  {
+    "type": "AbbRobotStudio",
+    "preset": null,
+    "beta": false,
+    "group": "Tracking \u0026 simulation",
+    "keywords": [
+      "abb",
+      "robotstudio",
+      "simit",
+      "shared memory",
+      "robot",
+      "simulation"
+    ],
+    "docSlug": "abb-robotstudio"
+  },
+  {
+    "type": "CtrlX",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "bosch",
+      "rexroth",
+      "ctrlx",
+      "core",
+      "bridge",
+      "plc"
+    ],
+    "docSlug": "ctrlx"
+  },
+  {
+    "type": "CtrlXDataLayer",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "bosch",
+      "rexroth",
+      "ctrlx",
+      "data layer",
+      "rest",
+      "sse",
+      "plc"
+    ],
+    "docSlug": "ctrlx"
+  },
+  {
+    "type": "DTrack",
+    "preset": null,
+    "beta": false,
+    "group": "Tracking \u0026 simulation",
+    "keywords": [
+      "art",
+      "dtrack",
+      "tracking",
+      "flystick",
+      "cave",
+      "head tracking"
+    ],
+    "docSlug": "dtrack"
+  },
+  {
+    "type": "Denso",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "denso",
+      "b-cap",
+      "wincaps",
+      "vrc",
+      "robot"
+    ],
+    "docSlug": "denso"
+  },
+  {
+    "type": "EthernetIp",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "allen-bradley",
+      "rockwell",
+      "controllogix",
+      "compactlogix",
+      "micro800",
+      "ethernet/ip",
+      "plc"
+    ],
+    "docSlug": "ethernet-ip"
+  },
+  {
+    "type": "FMI",
+    "preset": null,
+    "beta": false,
+    "group": "Tracking \u0026 simulation",
+    "keywords": [
+      "fmi",
+      "fmu",
+      "co-simulation",
+      "simulation",
+      "model"
+    ],
+    "docSlug": null
+  },
+  {
+    "type": "Fanuc",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "fanuc",
+      "roboguide",
+      "robot-if",
+      "snpx",
+      "robot"
+    ],
+    "docSlug": "fanuc"
+  },
+  {
+    "type": "Festo",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "festo",
+      "ax",
+      "plcnext",
+      "phoenix contact",
+      "rsc",
+      "plc"
+    ],
+    "docSlug": "festo-plcnext"
+  },
+  {
+    "type": "IgusRebel",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "igus",
+      "rebel",
+      "rebel robot",
+      "irc",
+      "cri",
+      "robot"
+    ],
+    "docSlug": "igus-rebel"
+  },
+  {
+    "type": "Keba",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "keba",
+      "kemro",
+      "kemro x",
+      "websocket",
+      "plc"
+    ],
+    "docSlug": "keba"
+  },
+  {
+    "type": "Kuka",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "kuka",
+      "officelite",
+      "y200",
+      "opencommissioning",
+      "robot"
+    ],
+    "docSlug": "kuka-officelite"
+  },
+  {
+    "type": "KukaRsi",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "kuka",
+      "iiqka",
+      "rsi",
+      "vrc",
+      "robot"
+    ],
+    "docSlug": "kuka-rsi"
+  },
+  {
+    "type": "MQTT",
+    "preset": null,
+    "beta": false,
+    "group": "Fieldbus \u0026 IT",
+    "keywords": [
+      "mqtt",
+      "broker",
+      "iot",
+      "publish",
+      "subscribe",
+      "siemens",
+      "process image"
+    ],
+    "docSlug": "mqtt"
+  },
+  {
+    "type": "MQTT",
+    "preset": "SEW",
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "sew",
+      "eurodrive",
+      "movi-c",
+      "codesys",
+      "mqtt",
+      "json",
+      "process image"
+    ],
+    "docSlug": "mqtt"
+  },
+  {
+    "type": "MQTT",
+    "preset": "SparkplugB",
+    "beta": true,
+    "group": "Fieldbus & IT",
+    "keywords": [
+      "sparkplug",
+      "sparkplug b",
+      "ignition",
+      "inductive automation",
+      "mqtt",
+      "tahu",
+      "edge node"
+    ],
+    "docSlug": "mqtt"
+  },
+  {
+    "type": "Mitsubishi",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "mitsubishi",
+      "melsec",
+      "iq-r",
+      "iq-f",
+      "mc",
+      "slmp",
+      "gx works3",
+      "plc"
+    ],
+    "docSlug": "mitsubishi-melsec"
+  },
+  {
+    "type": "Modbus",
+    "preset": null,
+    "beta": false,
+    "group": "Fieldbus \u0026 IT",
+    "keywords": [
+      "modbus",
+      "tcp",
+      "client",
+      "master",
+      "coils",
+      "registers"
+    ],
+    "docSlug": "modbus-tcp"
+  },
+  {
+    "type": "ModbusServer",
+    "preset": null,
+    "beta": false,
+    "group": "Fieldbus \u0026 IT",
+    "keywords": [
+      "modbus",
+      "tcp",
+      "server",
+      "slave",
+      "coils",
+      "registers"
+    ],
+    "docSlug": "modbus-tcp"
+  },
+  {
+    "type": "NatNet",
+    "preset": null,
+    "beta": false,
+    "group": "Tracking \u0026 simulation",
+    "keywords": [
+      "optitrack",
+      "natnet",
+      "motive",
+      "tracking",
+      "motion capture"
+    ],
+    "docSlug": "natnet"
+  },
+  {
+    "type": "OpcUa",
+    "preset": null,
+    "beta": false,
+    "group": "Fieldbus \u0026 IT",
+    "keywords": [
+      "opc",
+      "opc ua",
+      "opcua",
+      "server",
+      "nodeid"
+    ],
+    "docSlug": "opc-ua"
+  },
+  {
+    "type": "PlcSimAdvanced",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "siemens",
+      "plcsim",
+      "plcsim advanced",
+      "tia",
+      "simulation",
+      "plc"
+    ],
+    "docSlug": "plcsim-advanced"
+  },
+  {
+    "type": "Pvi",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "b\u0026r",
+      "bernecker",
+      "rainer",
+      "pvi",
+      "ansl",
+      "ina2000",
+      "arsim",
+      "plc"
+    ],
+    "docSlug": "br-pvi"
+  },
+  {
+    "type": "RESTAPI",
+    "preset": null,
+    "beta": false,
+    "group": "Fieldbus \u0026 IT",
+    "keywords": [
+      "rest",
+      "api",
+      "http",
+      "oauth2",
+      "proxy",
+      "cloud"
+    ],
+    "docSlug": "rest-api"
+  },
+  {
+    "type": "RoboDk",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "robodk",
+      "robot",
+      "simulation",
+      "joints",
+      "station"
+    ],
+    "docSlug": "robodk"
+  },
+  {
+    "type": "Ros",
+    "preset": null,
+    "beta": true,
+    "group": "Robotics",
+    "keywords": [
+      "ros",
+      "ros2",
+      "rosbridge",
+      "robot",
+      "topics",
+      "services"
+    ],
+    "docSlug": "ros2"
+  },
+  {
+    "type": "S7",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "siemens",
+      "s7-300",
+      "s7-400",
+      "s7-1200",
+      "s7-1500",
+      "tia",
+      "plc"
+    ],
+    "docSlug": "siemens-s7"
+  },
+  {
+    "type": "SHM",
+    "preset": null,
+    "beta": false,
+    "group": "Tracking \u0026 simulation",
+    "keywords": [
+      "siemens",
+      "simit",
+      "shm",
+      "shared memory",
+      "simulation"
+    ],
+    "docSlug": "simit-shared-memory"
+  },
+  {
+    "type": "Staubli",
+    "preset": null,
+    "beta": true,
+    "group": "Robotics",
+    "keywords": [
+      "staubli",
+      "cs8",
+      "cs9",
+      "soap",
+      "robot"
+    ],
+    "docSlug": "staubli"
+  },
+  {
+    "type": "TwinCat",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "beckhoff",
+      "twincat",
+      "ads",
+      "ams",
+      "plc"
+    ],
+    "docSlug": "twincat-ads"
+  },
+  {
+    "type": "Udp",
+    "preset": null,
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "udp",
+      "binary",
+      "telegram",
+      "datagram",
+      "scada"
+    ],
+    "docSlug": "udp"
+  },
+  {
+    "type": "Udp",
+    "preset": "CODESYS-NVL",
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "codesys",
+      "nvl",
+      "network variable list",
+      "wago",
+      "ctrlx",
+      "plc"
+    ],
+    "docSlug": "codesys"
+  },
+  {
+    "type": "Udp",
+    "preset": "SEW-UDP",
+    "beta": false,
+    "group": "PLCs",
+    "keywords": [
+      "sew",
+      "eurodrive",
+      "movi-c",
+      "udp",
+      "binary",
+      "telegram"
+    ],
+    "docSlug": "udp"
+  },
+  {
+    "type": "UniversalRobots",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "universal robots",
+      "ur",
+      "ursim",
+      "rtde",
+      "urscript",
+      "robot"
+    ],
+    "docSlug": "universal-robots"
+  },
+  {
+    "type": "WandelbotsNova",
+    "preset": null,
+    "beta": false,
+    "group": "Robotics",
+    "keywords": [
+      "wandelbots",
+      "nova",
+      "wandelscript",
+      "robot"
+    ],
+    "docSlug": "wandelbots-nova"
+  },
+  {
+    "type": "WebSocketRealtime",
+    "preset": null,
+    "beta": false,
+    "group": "Fieldbus \u0026 IT",
+    "keywords": [
+      "realvirtual",
+      "websocket",
+      "realtime",
+      "unity",
+      "signal exchange"
+    ],
+    "docSlug": "websocket-realtime"
+  },
+  {
+    "type": "WinmodY200",
+    "preset": null,
+    "beta": false,
+    "group": "Tracking \u0026 simulation",
+    "keywords": [
+      "winmod",
+      "y200",
+      "shared memory",
+      "simulation"
+    ],
+    "docSlug": "winmod"
+  },
+  {
+    "type": "Yaskawa",
+    "preset": null,
+    "beta": true,
+    "group": "Robotics",
+    "keywords": [
+      "yaskawa",
+      "motoman",
+      "hses",
+      "robot"
+    ],
+    "docSlug": "yaskawa"
+  }
+]

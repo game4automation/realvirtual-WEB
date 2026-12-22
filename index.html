@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only
+     Copyright (C) 2025 realvirtual GmbH <https://realvirtual.io> -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e94078" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+  <!-- The boot manifest, fetched before anything else can be decided (plan-731 5a).
+
+       `readManifest()` is awaited before the SceneStore exists and before the
+       start document is even known (`main.ts`), so this request sits at the
+       head of a strictly serial chain: manifest → start document → GLB. Warming
+       it costs nothing and saves one round trip off the critical path.
+
+       The options must MATCH `BundledBackend._fetchJson()`, which issues
+       `fetch(url, { cache: 'no-cache' })`, or the browser treats the preload as
+       a different request and downloads the file twice — worse than not
+       preloading at all:
+
+         - `as="fetch"` because a `fetch()` is what consumes it. Without `as`
+           Chrome discards the entry with "preload not used".
+         - `crossorigin` because a `fetch()` without an explicit `credentials`
+           option is `same-origin`, which in preload terms is the anonymous
+           mode. Omitting it mismatches on a CDN sub-domain — which is exactly
+           where our public demo is served from.
+
+       Deliberately NOT `no-store`-shaped: the whole point of plan-726 §8 was
+       that an unchanged manifest costs a conditional request, not a download.
+
+       `%BASE_URL%` rather than `/`: Vite prefixes the base only on hrefs it can
+       resolve in `public/` at build time, and `project.json` is written by the
+       deploy, not the build. A hard-coded `/project.json` therefore survived
+       the `--base /demo/` build untouched and preloaded the ZONE root
+       (`web.realvirtual.io/project.json`, 404, "preloaded but not used") while
+       `BundledBackend` fetched `/demo/project.json`. The env placeholder is
+       replaced by Vite's HTML transform, so the preload follows the base like
+       every fetch in `_url()` does. -->
+  <link rel="preload" href="%BASE_URL%project.json" as="fetch" type="application/json" crossorigin />
+  <title>realvirtual — Browser-based 3D HMI & Digital Twin Viewer</title>
+  <meta name="description" content="realvirtual is the open, browser-based 3D HMI and digital twin viewer for industrial automation. Explore live demos of conveyor simulation, robotics and PLC-connected 3D visualization — no installation, right in the browser." />
+  <!-- URL-bound SEO tags (canonical, og:url, og:image, twitter:card) are injected
+       per deploy by scripts/bunny-deploy.mjs — the committed file stays deployment-neutral. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="realvirtual" />
+  <meta property="og:title" content="realvirtual — Browser-based 3D HMI & Digital Twin Viewer" />
+  <meta property="og:description" content="Open, browser-based 3D HMI and digital twin viewer for industrial automation. Live demos: conveyor simulation, robotics, PLC-connected 3D visualization." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "realvirtual WEB",
+    "alternateName": "realvirtual WebViewer",
+    "description": "Open, browser-based 3D HMI and digital twin viewer for industrial automation: conveyor simulation, robotics, sensors and live PLC signals rendered in real time in the browser.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript and WebGL2",
+    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "realvirtual GmbH", "url": "https://realvirtual.io" },
+    "sameAs": ["https://github.com/game4automation/realvirtual-WEB"]
+  }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100dvh; height: 100vh; overflow: hidden; background: #9a9a9a; }
+
+    /* --- Global scrollbar styling ---
+       Transparent track (no white background); the thumb is invisible by default
+       and only fades in while the scrollable container is hovered. Applied
+       app-wide so every UI window matches — including native scrollbars that
+       don't use the .rv-scroll helper class. */
+    * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    *:hover { scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: transparent; border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+    *:hover::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); }
+    *:hover::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.38); }
+    ::-webkit-scrollbar-button { display: none !important; }
+    ::-webkit-scrollbar-corner { background: transparent; }
+    /* Scale up react-root overlay on touch devices so buttons/text are physically large enough.
+       The 3D canvas is unaffected. On phones the viewport is ~360-430px CSS-wide but
+       devicePixelRatio is 2-3x, making CSS-px physically tiny. */
+    @media (hover: none) and (pointer: coarse) {
+      #react-root { zoom: 1; }
+    }
+    #app { width: 100%; height: 100dvh; height: 100vh; touch-action: none; }
+    #react-root { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
+
+    /* Signal / node-link drag in progress. The body class was set but had NO
+       rule anywhere in the repo, so it promised something it never did. It now
+       does exactly one thing: stop the pointer from selecting label text while
+       it is dragged across panels. It deliberately does NOT dim non-candidate
+       rows — compatible rows announce themselves, the rest stays calm
+       (Entscheidungs-Log 29.07.). */
+    body.rv-signal-dragging, body.rv-node-link-dragging {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* --- Loading Overlay --- */
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease-out;
+    }
+    #loading-overlay.hidden {
+      display: none;
+    }
+    #loading-overlay.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ── Robot cell (top view) ───────────────────────────────────────────
+       SVG user origin (0,0) = robot base; 1 unit = 1 px at full width. Infeed
+       belt left, outfeed belt right, both at the base's height. Reach 170 =
+       upper arm 100 + forearm 55 + tool 15. The arm turns a full circle per cycle. While lifted, the
+       links shorten in top view (scaleX = foreshortening) and the tool grows
+       slightly (closer to the camera). One cycle = 2 s. */
+    /* 70 % of the 720 px drawing; on short screens the height decides
+       (viewBox aspect 720 / 265 = 2.717). Above the text: the arm sweeps across
+       the brand on its empty return. */
+    .rv-cell {
+      position: relative; z-index: 1;
+      display: block; width: min(504px, 100vw, calc((100vh - 300px) * 2.717)); height: auto;
+      overflow: visible; pointer-events: none;
+    }
+    .rv-cell { --rv-out-to: 156px; --rv-belt-to: 156px; --rv-q-shift: 0px; --rv-q-exit: 0px; }
+    .rv-cell * { transform-origin: 0 0; }
+    .rv-cell .a1      { transform: rotate(0deg);          animation: rv-a1 2s infinite; }
+    .rv-cell .a2      {                                   animation: rv-a2 2s infinite; }
+    .rv-cell .a3pos   { transform: translate(100px, 0);   animation: rv-a3pos 2s infinite; }
+    .rv-cell .a3      {                                   animation: rv-a3 2s infinite; }
+    .rv-cell .wpos    { transform: translate(55px, 0);    animation: rv-wpos 2s infinite; }
+    .rv-cell .lift    {                                   animation: rv-lift 2s infinite; }
+    .rv-cell .finger-a { transform: translate(15px, -19px); animation: rv-finger-a 2s infinite; }
+    .rv-cell .finger-b { transform: translate(15px, 19px);  animation: rv-finger-b 2s infinite; }
+    .rv-cell .held    {                                   animation: rv-held 2s infinite step-end; }
+    .rv-cell .in-box  {                                   animation: rv-in-box 2s infinite; }
+    .rv-cell .out-box { transform: translate(var(--rv-out-to), 0);   animation: rv-out-box 2s infinite; }
+    .rv-cell .queue   {                                   animation: rv-queue 2s infinite; }
+    .rv-cell .slot.lead {                                 animation: rv-lead 2s infinite; }
+    .rv-cell .in-belt {                                   animation: rv-in-belt 2s infinite; }
+    .rv-cell .out-belt {                                  animation: rv-out-belt 2s infinite; }
+
+    /* Near-continuous turn: 2 s per full circle, pick and place are short
+       dwells (8 % ≈ 0.16 s each), the swings use soft easing so A1 barely stops.
+       Pick at 180° (left) → carry over the top → place at 360° (right) → on
+       through the bottom across the text → 540° ≡ 180°: the restart is seamless. */
+    @keyframes rv-a1 {
+      0%, 4%    { transform: rotate(180deg); animation-timing-function: cubic-bezier(.3, .1, .7, .9); }
+      46%, 54%  { transform: rotate(360deg); animation-timing-function: cubic-bezier(.3, .1, .7, .9); }
+      96%, 100% { transform: rotate(540deg); }
+    }
+    /* Foreshortening while lifted: upper arm 100 → 70, forearm 55 → 49.5. */
+    @keyframes rv-a2 {
+      0%, 4%, 46%, 54%, 96%, 100% { transform: scaleX(1); }
+      25%, 75% { transform: scaleX(.7); }
+    }
+    @keyframes rv-a3pos {
+      0%, 4%, 46%, 54%, 96%, 100% { transform: translate(100px, 0); }
+      25%, 75% { transform: translate(70px, 0); }
+    }
+    @keyframes rv-a3 {
+      0%, 4%, 46%, 54%, 96%, 100% { transform: scaleX(1); }
+      25%, 75% { transform: scaleX(.9); }
+    }
+    @keyframes rv-wpos {
+      0%, 4%, 46%, 54%, 96%, 100% { transform: translate(55px, 0); }
+      25%, 75% { transform: translate(49.5px, 0); }
+    }
+    @keyframes rv-lift {
+      0%, 4%, 46%, 54%, 96%, 100% { transform: scale(1); }
+      14%, 36%, 64%, 86% { transform: scale(1.14); }
+    }
+    @keyframes rv-finger-a {
+      0%, 53%, 100% { transform: translate(15px, -19px); }
+      3%, 50%       { transform: translate(15px, -15px); }
+    }
+    @keyframes rv-finger-b {
+      0%, 53%, 100% { transform: translate(15px, 19px); }
+      3%, 50%       { transform: translate(15px, 15px); }
+    }
+    @keyframes rv-held { 0% { opacity: 0; } 3% { opacity: 1; } 51% { opacity: 0; } }
+    /* Infeed box waits at the pick point, vanishes when gripped, rides in again. */
+    @keyframes rv-in-box {
+      0%, 3%     { transform: translate(0, 0); }
+      3.1%, 50%  { transform: translate(-220px, 0); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+      93%, 100%  { transform: translate(0, 0); }
+    }
+    /* The placed box rides to the tail of the queue (--rv-out-to, set by the
+       page: 156 px for an empty belt, 36 px less per queued box) and fades into
+       the queue box that appears there. */
+    @keyframes rv-out-box {
+      0%, 50.9%  { transform: translate(var(--rv-out-to), 0); opacity: 0; }
+      51%, 55%   { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+      90%, 100%  { transform: translate(var(--rv-out-to), 0); opacity: 1; }
+    }
+    /* Ahead of the load the placed box joins the queue at the tail while the
+       whole queue moves on one pitch (--rv-q-shift) and the lead box at the
+       belt end rides off (--rv-q-exit): the box count stays the earned steps.
+       Both are 0 for an earned box. At the cycle end the shifted picture equals
+       the unshifted queue, so the reset is seamless. */
+    @keyframes rv-queue {
+      0%, 55%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+      90%, 100% { transform: translate(var(--rv-q-shift), 0); }
+    }
+    @keyframes rv-lead {
+      0%, 55%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+      90%, 100% { transform: translate(var(--rv-q-exit), 0); }
+    }
+    /* Slats move with the box; 84 = 7 × 12 px pitch, so the reset is seamless. */
+    @keyframes rv-in-belt {
+      0%, 50%  { transform: translate(0, 0); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+      93%, 100% { transform: translate(84px, 0); }
+    }
+    /* --rv-belt-to = --rv-out-to rounded to the 12 px slat pitch: seamless reset. */
+    @keyframes rv-out-belt {
+      0%, 55%  { transform: translate(0, 0); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+      90%, 100% { transform: translate(var(--rv-belt-to), 0); }
+    }
+
+    /* Outfeed queue = load progress: one delivered box per load step. At the
+       end of a carrying cycle the delivered box becomes a queue box in place. */
+    .rv-cell .slot { opacity: 0; }
+    .rv-cell .slot.on { opacity: 1; }
+    /* Load failed: the cell stops where it is, like an E-stop. */
+    #loading-overlay.rv-fault .rv-cell * { animation-play-state: paused !important; }
+
+    /* Version label — bottom of the splash, written in at build time. */
+    .loader-version {
+      position: absolute; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom));
+      text-align: center; color: #8a8a8a;
+      font-family: 'Consolas', 'Monaco', monospace; font-size: 11px; letter-spacing: 0.5px;
+    }
+
+    /* Short screens (panel PCs, phones in landscape): drop the slogan and tighten. */
+    @media (max-height: 560px) {
+      .loader-slogan { display: none; }
+      .loader-brand { margin-top: 14px; }
+      .loader-status { margin-top: 12px; }
+    }
+
+    /* Brand name — prominent */
+    .loader-brand {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ccc;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+    }
+
+    .loader-brand img { width: 24px; height: 24px; filter: drop-shadow(0 0 6px rgba(233, 64, 120, 0.5)); }
+
+    /* Slogan — below brand */
+    .loader-slogan {
+      margin-top: 6px;
+      color: #888;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* GitHub link — below slogan */
+    .loader-github {
+      margin-top: 8px;
+      color: #666;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 11px;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .loader-github:hover {
+      color: #e94078;
+    }
+
+    /* Status line — subtle */
+    .loader-status {
+      margin-top: 22px;
+      color: #9a9a9a;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+    .loader-status .model-name {
+      color: #c8c8c8;
+      font-family: 'Consolas', 'Monaco', monospace;
+    }
+
+    /* Progress text: load step + quips under the robot cell */
+    .loader-progress-wrap {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .loader-progress-pct {
+      color: rgba(255, 255, 255, 0.7); /* MUI dark text.secondary, the design-system secondary text colour */
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      min-height: 14px;
+    }
+    /* Secondary line: what is happening + how long it should still take.
+       Reserved height so the overlay never reflows as the text changes. */
+    .loader-detail {
+      color: #8a8a8a;
+      font-family: 'Consolas', 'Monaco', monospace;
+      transition: opacity 0.25s;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+      min-height: 14px;
+      text-align: center;
+    }
+    .loader-detail.warn { color: #b8860b; }
+    .loader-detail.out { opacity: 0; }
+
+    /* --- Error state --- */
+    .loader-error {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: min(380px, 86vw);
+      text-align: center;
+    }
+    .loader-error.hidden { display: none; }
+    .loader-error-title {
+      color: #ff6b6b;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .loader-error-detail {
+      margin-top: 8px;
+      color: #888;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .loader-error-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .loader-btn {
+      appearance: none;
+      border: 1px solid #444;
+      background: transparent;
+      color: #ccc;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      padding: 9px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .loader-btn:hover { border-color: #666; color: #fff; }
+    .loader-btn-primary {
+      border-color: #e94078;
+      background: linear-gradient(90deg, #e94078, #ff6b9d);
+      color: #fff;
+    }
+    .loader-btn-primary:hover { filter: brightness(1.08); color: #fff; }
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <noscript>
+    <div style="max-width: 640px; margin: 10vh auto 0; padding: 0 24px; color: #222; font-family: 'Segoe UI', sans-serif; line-height: 1.6;">
+      <h2>realvirtual — Browser-based 3D HMI &amp; Digital Twin Viewer</h2>
+      <p>realvirtual loads industrial 3D models (GLB) and runs interactive simulation of
+         conveyors, drives, sensors and robots directly in the browser — as a 3D HMI connected
+         to live PLC signals or as a standalone digital twin demo. JavaScript and WebGL are
+         required to run the viewer.</p>
+      <p><a href="https://realvirtual.io">realvirtual.io</a> ·
+         <a href="https://github.com/game4automation/realvirtual-WEB">Source on GitHub (AGPL-3.0)</a> ·
+         <a href="https://doc.realvirtual.io">Documentation</a></p>
+    </div>
+  </noscript>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <svg class="rv-cell" viewBox="-360 -195 720 265" aria-hidden="true">
+      <defs>
+        <linearGradient id="rv-fade" gradientUnits="userSpaceOnUse" x1="-360" y1="0" x2="360" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0" />
+          <stop offset=".04" stop-color="#fff" stop-opacity="1" />
+          <stop offset=".96" stop-color="#fff" stop-opacity="1" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id="rv-mask" maskUnits="userSpaceOnUse" x="-360" y="-195" width="720" height="265">
+          <rect x="-360" y="-195" width="720" height="265" fill="url(#rv-fade)" />
+        </mask>
+        <clipPath id="rv-clip-in"><rect x="-190" y="-19" width="214" height="38" /></clipPath>
+        <clipPath id="rv-clip-out"><rect x="-24" y="-19" width="214" height="38" /></clipPath>
+        <g id="rv-box">
+          <rect x="-13" y="-13" width="26" height="26" rx="2" fill="#8a6b40" stroke="#9c7b4c" />
+          <rect x="-13" y="-2.5" width="26" height="5" fill="#a88a5c" />
+        </g>
+        <path id="rv-slats" stroke="#2d2d2d" stroke-width="3"
+          d="M-300 -19v38M-288 -19v38M-276 -19v38M-264 -19v38M-252 -19v38M-240 -19v38M-228 -19v38M-216 -19v38M-204 -19v38M-192 -19v38M-180 -19v38M-168 -19v38M-156 -19v38M-144 -19v38M-132 -19v38M-120 -19v38M-108 -19v38M-96 -19v38M-84 -19v38M-72 -19v38M-60 -19v38M-48 -19v38M-36 -19v38M-24 -19v38M-12 -19v38M0 -19v38M12 -19v38M24 -19v38M36 -19v38M48 -19v38M60 -19v38M72 -19v38M84 -19v38M96 -19v38M108 -19v38M120 -19v38M132 -19v38M144 -19v38M156 -19v38M168 -19v38M180 -19v38M192 -19v38" />
+      </defs>
+
+      <!-- Belts at the robot's height: infeed (left, boxes run right to the pick point),
+           outfeed (right, boxes run away to the right). -->
+      <g mask="url(#rv-mask)">
+        <g transform="translate(-170 0)">
+          <rect x="-190" y="-23" width="214" height="46" rx="3" fill="#222" stroke="#333" />
+          <g clip-path="url(#rv-clip-in)">
+            <use class="in-belt" href="#rv-slats" />
+            <g class="in-box"><use href="#rv-box" /></g>
+          </g>
+        </g>
+        <g transform="translate(170 0)">
+          <rect x="-24" y="-23" width="214" height="46" rx="3" fill="#222" stroke="#333" />
+          <g clip-path="url(#rv-clip-out)">
+            <use class="out-belt" href="#rv-slats" />
+            <g class="queue">
+              <g transform="translate(156 0)"><g class="slot lead"><use href="#rv-box" /></g></g>
+              <g transform="translate(126 0)"><g class="slot"><use href="#rv-box" /></g></g>
+              <g transform="translate(96 0)"><g class="slot"><use href="#rv-box" /></g></g>
+              <g transform="translate(66 0)"><g class="slot"><use href="#rv-box" /></g></g>
+              <g transform="translate(36 0)"><g class="slot"><use href="#rv-box" /></g></g>
+            </g>
+            <g class="out-box"><use href="#rv-box" /></g>
+          </g>
+        </g>
+      </g>
+
+
+
+      <!-- Robot, base at the origin -->
+      <g>
+        <!-- fixed base plate with bolts and cable connector -->
+        <rect x="-50" y="-50" width="100" height="100" rx="12" fill="#212121" stroke="#2e2e2e" />
+        <circle cx="-38" cy="-38" r="3.5" fill="#2b2b2b" /><circle cx="38" cy="-38" r="3.5" fill="#2b2b2b" />
+        <circle cx="-38" cy="38" r="3.5" fill="#2b2b2b" /><circle cx="38" cy="38" r="3.5" fill="#2b2b2b" />
+        <rect x="-15" y="-68" width="30" height="20" rx="4" fill="#232323" stroke="#2e2e2e" />
+
+        <!-- A1: everything above the base turns -->
+        <g class="a1">
+          <!-- motor pack / counterweight behind the turret -->
+          <rect x="-68" y="-25" width="46" height="50" rx="10" fill="#2d2d2d" stroke="#3a3a3a" />
+          <circle r="40" fill="#323232" stroke="#424242" />
+          <!-- A2 motor sticking out sideways -->
+          <rect x="-14" y="-60" width="28" height="22" rx="5" fill="#2b2b2b" stroke="#3a3a3a" />
+          <rect x="-10" y="-64" width="20" height="6" rx="2" fill="#383838" />
+
+          <!-- upper arm (foreshortens) -->
+          <g class="a2">
+            <path d="M-4 -20 L100 -14 L100 14 L-4 20 Z" fill="#3a3a3a" stroke="#4b4b4b"
+                  stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            <rect x="12" y="-2" width="78" height="4" fill="rgba(233, 64, 120, .55)" />
+          </g>
+          <circle r="17" fill="#3e3e3e" stroke="#4d4d4d" />
+          <circle r="6" fill="#2f2f2f" />
+
+          <!-- elbow + forearm -->
+          <g class="a3pos">
+            <g class="a3">
+              <rect x="-42" y="-12" width="26" height="24" rx="5" fill="#303030" stroke="#404040"
+                    vector-effect="non-scaling-stroke" />
+              <rect x="-4" y="-10" width="59" height="20" rx="9" fill="#404040" stroke="#4f4f4f"
+                    vector-effect="non-scaling-stroke" />
+            </g>
+            <rect x="-17" y="-21" width="34" height="42" rx="10" fill="#3c3c3c" stroke="#4c4c4c" />
+            <rect x="-9" y="21" width="18" height="13" rx="3" fill="#2e2e2e" stroke="#3b3b3b" />
+            <circle r="5" fill="#2f2f2f" />
+
+            <!-- wrist + gripper (scales up while lifted) -->
+            <g class="wpos">
+              <g class="lift">
+                <g class="held"><use href="#rv-box" transform="translate(15 0)" /></g>
+                <rect x="-9" y="-11" width="18" height="22" rx="6" fill="#464646" stroke="#565656" />
+                <rect x="11" y="-17" width="8" height="34" rx="2" fill="#4c4c4c" stroke="#5c5c5c" />
+                <rect class="finger-a" x="-7" y="-2" width="14" height="4" rx="1" fill="#777" />
+                <rect class="finger-b" x="-7" y="-2" width="14" height="4" rx="1" fill="#777" />
+                <circle cx="15" r="5" fill="#2f2f2f" stroke="rgba(233, 64, 120, .7)" stroke-width="1.5" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <h1 class="loader-brand"><img src="/logo.png" alt="" />realvirtual</h1>
+    <div class="loader-slogan">Open. Light. Industrial. AI-native.</div>
+    <div class="loader-status" id="loading-status"><span id="loading-label">Starting… </span><span class="model-name" id="loading-model-name"></span></div>
+    <div class="loader-progress-wrap">
+      <div class="loader-progress-pct" id="loading-progress-pct"></div>
+      <div class="loader-detail" id="loading-detail"></div>
+    </div>
+    <!-- Error state (hidden until a load fails after all retries) -->
+    <div class="loader-error hidden" id="loading-error">
+      <div class="loader-error-title">Could not load the model</div>
+      <div class="loader-error-detail" id="loading-error-detail"></div>
+      <a id="loading-error-back" href="https://realvirtual.io" target="_blank" rel="noopener" hidden>Back to realvirtual.io</a>
+      <div class="loader-error-actions">
+        <button type="button" class="loader-btn loader-btn-primary" id="loading-retry-btn">Retry</button>
+        <button type="button" class="loader-btn" id="loading-reload-btn">Reload page</button>
+      </div>
+    </div>
+    <!-- Filled in by the rv-version-label plugin in vite.config.ts -->
+    <div class="loader-version">{{RV_VERSION_LABEL}}</div>
+  </div>
+
+  <div id="react-root"></div>
+
+  <!-- AGPL Watermark — removal requires a commercial license. Keeping it visible is an additional
+       term under AGPL-3.0 section 7(b), see NOTICE.md: do not remove, hide or cover it. -->
+  <a id="rv-watermark" href="https://github.com/game4automation/realvirtual-WEB" target="_blank" rel="noopener noreferrer">
+    Powered by <strong>realvirtual WEB</strong> · AGPL-3.0
+  </a>
+  <style>
+    #rv-watermark {
+      position: fixed;
+      bottom: 60px;
+      right: 8px;
+      z-index: 9999;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      pointer-events: auto;
+      letter-spacing: 0.4px;
+      transition: color 0.2s;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    #rv-watermark:hover {
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(0, 0, 0, 0.5);
+    }
+    #rv-watermark strong {
+      font-weight: 600;
+    }
+    /* Compact layout (phones): shrink the AGPL attribution to a tiny, pill-less
+       line tucked into the bottom-right corner so it no longer overlaps the
+       centered mobile library tab / bottom nav. Stays visible + linked (AGPL). */
+    @media (max-width: 899px) {
+      #rv-watermark {
+        bottom: 2px;
+        right: 4px;
+        font-size: 8px;
+        letter-spacing: 0;
+        background: transparent;
+        padding: 0;
+      }
+      #rv-watermark:hover {
+        background: transparent;
+      }
+    }
+  </style>
+
+  <!-- Demo notice - only in the public demo build (RV_DEMO_NOTICE=1 + private tree); removed from every other build by rv-agpl-attribution. Sits where the AGPL watermark sits; never both. -->
+  <a id="rv-demo-notice" href="https://realvirtual.io/en/terms/#part-b" target="_blank" rel="noopener noreferrer">
+    Evaluation – not for commercial use · Terms
+  </a>
+  <style>
+    /* Placement is aligned to the HMI chrome (measured, values from the components):
+       - right: 8px  = the right edge of the card column (MessagePanel right: 8), the bottom-right
+         toolbar and the top-right controls (App.tsx top: 8 / right: 8).
+       - bottom: 38px = 8px gap above the bottom-right toolbar, whose top edge sits 30px above the
+         viewport bottom (bottom: 8px + 22px bar height); 8px is also the gap between the cards.
+       Plain CSS cannot read the React constants, so keep these in step with them. */
+    #rv-demo-notice {
+      position: fixed;
+      bottom: 38px;
+      right: 8px;
+      z-index: 999; /* below the HMI shell and its windows, like consent notices */
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Roboto', 'Arial', sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none; /* a link by cursor + hover, not by a permanent underline */
+      cursor: pointer;
+      pointer-events: auto;
+      letter-spacing: 0;
+      transition: color 0.2s, background 0.2s;
+      background: rgba(30, 30, 30, 0.6);
+      backdrop-filter: blur(calc(16px * var(--rv-ui-blur-scale, 1)));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    #rv-demo-notice:hover,
+    #rv-demo-notice:focus-visible {
+      color: #4fc3f7;
+      background: rgba(30, 30, 30, 0.6);
+      text-decoration: none;
+    }
+    #rv-demo-notice:focus-visible {
+      outline: 2px solid #4fc3f7;
+      outline-offset: 2px;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      #rv-demo-notice {
+        backdrop-filter: blur(calc(8px * var(--rv-ui-blur-scale, 1)));
+      }
+    }
+    /* Step aside while a toolbar tooltip is open in the same corner. */
+    body:has(.MuiTooltip-popper) #rv-demo-notice {
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* A demo document may switch the notice off (Showcase.HideDemoNotice, contract-files-models
+       rule 8 amendment 2026-12-20); the viewer sets the class while that document is open. */
+    body.rv-hide-demo-notice #rv-demo-notice {
+      display: none;
+    }
+    /* Compact layout (phones): stacked directly above the floating search button (BottomBar:
+       right: 12px, bottom: 60px, rendered 44px box), same
+       right edge as the button, 8px above it. */
+    @media (max-width: 899px) {
+      #rv-demo-notice {
+        bottom: calc(60px + 44px + 8px + env(safe-area-inset-bottom, 0px));
+        right: 12px;
+        max-width: calc(100vw - 24px);
+        box-sizing: border-box;
+        letter-spacing: 0;
+        padding: 4px 10px;
+      }
+    }
+  </style>
+
+  <!-- On-screen DevTools console (opt-in via ?eruda=1, independent of ?debug categories) -->
+  <script>
+    if (new URLSearchParams(location.search).get('eruda') === '1') {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/eruda@3.4.1/eruda.min.js';
+      s.onload = () => { (window).eruda?.init(); };
+      document.head.appendChild(s);
+    }
+  </script>
+
+  <!-- Splash boot phase = load step 1 (virtual, before the app code runs):
+       the first robot turn delivers its box, then the cell keeps carrying
+       boxes ahead of the load (each one pushes the lead box off the belt)
+       until rv-splash-robot.ts takes over (data-rv-load). Same tail geometry
+       and rates as the controller. -->
+  <script>
+    (function () {
+      var cell = document.querySelector('#loading-overlay .rv-cell');
+      var box = cell && cell.querySelector('.out-box');
+      if (!box) return;
+      var slots = cell.querySelectorAll('.slot');
+      var n = 0;
+      box.addEventListener('animationiteration', function () {
+        if (cell.closest('[data-rv-load]') || n >= 1) return;
+        slots[n++].classList.add('on');
+        var to = 156 - 30 * (n - 1);
+        cell.style.setProperty('--rv-out-to', to + 'px');
+        cell.style.setProperty('--rv-belt-to', Math.round(to / 12) * 12 + 'px');
+        cell.style.setProperty('--rv-q-shift', '30px');
+        cell.style.setProperty('--rv-q-exit', '50px');
+        if (cell.getAnimations) {
+          cell.getAnimations({ subtree: true }).forEach(function (a) { a.updatePlaybackRate(0.8); });
+        }
+      });
+    })();
+  </script>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

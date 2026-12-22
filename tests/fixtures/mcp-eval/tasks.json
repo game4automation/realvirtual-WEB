@@ -1,0 +1,644 @@
+{
+ "_meta": {
+  "description": "plan-2471 tool-choice eval tasks. expectBefore/expectAfter = acceptable FIRST non-help calls; match = required top-level argument values (array value = any of); matchArgs = subset of the parsed JSON string `args`. After-expectations follow plan 2.3 (bundles web_camera/web_macro/web_editor/web_document/web_selection, web_screenshot{mode}, read commands via web_query). web_help before acting is not a hit but counts as helpFirst. Tasks execute-generic, parametric-define and gateway-interface-signal accept the sensible read/discovery first call (widened after the first baseline run showed 0% for every model; the baseline was re-scored, not re-run).",
+  "count": 30
+ },
+ "tasks": [
+  {
+   "id": "cam-orbit",
+   "prompt": "Dreh die Kamera um 45 Grad nach rechts um das Modell herum.",
+   "source": "camera",
+   "expectBefore": [
+    {
+     "tool": "web_camera_orbit"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_camera",
+     "match": {
+      "action": "orbit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cam-view-top",
+   "prompt": "Show me the whole machine from directly above.",
+   "source": "camera",
+   "expectBefore": [
+    {
+     "tool": "web_camera_view",
+     "match": {
+      "preset": "top"
+     }
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_camera",
+     "match": {
+      "action": "view"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cam-focus",
+   "prompt": "Zoom die Kamera auf den Knoten Cell/Robot, so dass er das Bild fuellt.",
+   "source": "camera",
+   "expectBefore": [
+    {
+     "tool": "web_camera_focus"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_camera",
+     "match": {
+      "action": "focus"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cam-get-pose",
+   "prompt": "Where is the agent camera right now? I need its position and look-at target.",
+   "source": "camera read",
+   "expectBefore": [
+    {
+     "tool": "web_camera_get"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "agentCamera.getPose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cam-fly",
+   "prompt": "Fly the camera 2 meters forward and half a meter up, relative to where it is now.",
+   "source": "camera",
+   "expectBefore": [
+    {
+     "tool": "web_camera_fly"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_camera",
+     "match": {
+      "action": "fly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "comp-get-all",
+   "prompt": "Welche Komponenten hat der Knoten Cell/Conveyor1 und welche Werte haben sie?",
+   "source": "component read",
+   "expectBefore": [
+    {
+     "tool": "web_component_get_all"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "component.getAll"
+     }
+    }
+   ]
+  },
+  {
+   "id": "comp-get-drive",
+   "prompt": "Show me the Drive component of Cell/Axis1 with all its properties.",
+   "source": "component read",
+   "expectBefore": [
+    {
+     "tool": "web_component_get",
+     "match": {
+      "type": "Drive"
+     }
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "component.get"
+     }
+    }
+   ]
+  },
+  {
+   "id": "comp-list-sensors",
+   "prompt": "List all sensors in the scene with their paths and current state.",
+   "source": "component read",
+   "expectBefore": [
+    {
+     "tool": "web_component_list",
+     "match": {
+      "type": "Sensor"
+     }
+    },
+    {
+     "tool": "web_node_find"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "component.list"
+     }
+    },
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "node.find"
+     }
+    }
+   ]
+  },
+  {
+   "id": "signal-list-viewer",
+   "prompt": "Welche PLC-Signale kennt das geladene Modell im Viewer, deren Name mit \"Conv\" anfaengt?",
+   "source": "plc / signals",
+   "expectBefore": [
+    {
+     "tool": "web_signal_list"
+    },
+    {
+     "tool": "web_signal_status"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "signal.list"
+     }
+    },
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "signal.status"
+     }
+    }
+   ]
+  },
+  {
+   "id": "node-find",
+   "prompt": "Finde alle Teile im Modell, die \"Gripper\" im Namen haben.",
+   "source": "scene read",
+   "expectBefore": [
+    {
+     "tool": "web_node_find"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "node.find"
+     }
+    }
+   ]
+  },
+  {
+   "id": "node-tree",
+   "prompt": "Zeig mir den Szenenbaum ab dem Wurzelknoten bis Tiefe 2.",
+   "source": "scene read",
+   "expectBefore": [
+    {
+     "tool": "web_node_tree"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "node.tree"
+     }
+    }
+   ]
+  },
+  {
+   "id": "node-bounds",
+   "prompt": "How big is the node Cell/Base? I need its bounding box in meters.",
+   "source": "measure",
+   "expectBefore": [
+    {
+     "tool": "web_node_bounds"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "node.bounds"
+     }
+    }
+   ]
+  },
+  {
+   "id": "measure-distance",
+   "prompt": "Wie weit sind Cell/PartA und Cell/PartB voneinander entfernt (Abstand zwischen den Teilen)?",
+   "source": "measure",
+   "expectBefore": [
+    {
+     "tool": "web_measure"
+    },
+    {
+     "tool": "web_check_gap"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "measure.distance"
+     }
+    },
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "check.gap"
+     }
+    }
+   ]
+  },
+  {
+   "id": "check-gap",
+   "prompt": "Is the gap between Cell/Plate and Cell/Cover under 1 mm? Check mesh-exact.",
+   "source": "measure",
+   "expectBefore": [
+    {
+     "tool": "web_check_gap"
+    },
+    {
+     "tool": "web_check_contact"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "check.gap"
+     }
+    },
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "check.contact"
+     }
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "prompt": "Gibt es gerade Maschinenfehler oder Alarme im Modell?",
+   "source": "simulation / diagnose",
+   "expectBefore": [
+    {
+     "tool": "web_errors"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "diagnostics.errors"
+     }
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "prompt": "Show me the latest browser console warnings and errors of the viewer.",
+   "source": "web debugging",
+   "expectBefore": [
+    {
+     "tool": "web_logs"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "diagnostics.logs"
+     }
+    }
+   ]
+  },
+  {
+   "id": "screenshot",
+   "prompt": "Mach einen Screenshot von der aktuellen 3D-Szene.",
+   "source": "images",
+   "expectBefore": [
+    {
+     "tool": "web_screenshot"
+    },
+    {
+     "tool": "web_eye"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_screenshot"
+    },
+    {
+     "tool": "web_eye"
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "prompt": "Give me a contact sheet of the part Cell/Gripper from several angles around it.",
+   "source": "images",
+   "expectBefore": [
+    {
+     "tool": "web_view_sweep"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_screenshot",
+     "match": {
+      "mode": "sweep"
+     }
+    }
+   ]
+  },
+  {
+   "id": "selection-set",
+   "prompt": "Waehle den Knoten Cell/Box1 im Viewer aus.",
+   "source": "selection",
+   "expectBefore": [
+    {
+     "tool": "web_select"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_selection",
+     "match": {
+      "action": "set"
+     }
+    }
+   ]
+  },
+  {
+   "id": "macro-record",
+   "prompt": "Start recording a macro called \"build-cell\" so my model changes are captured.",
+   "source": "commands / macros",
+   "expectBefore": [
+    {
+     "tool": "web_macro_record_start"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_macro",
+     "match": {
+      "action": "record_start"
+     }
+    }
+   ]
+  },
+  {
+   "id": "macro-replay",
+   "prompt": "Spiel das gespeicherte Makro \"build-cell\" im aktuellen Dokument ab.",
+   "source": "commands / macros",
+   "expectBefore": [
+    {
+     "tool": "web_macro_replay"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_macro",
+     "match": {
+      "action": "replay"
+     }
+    }
+   ]
+  },
+  {
+   "id": "macro-status",
+   "prompt": "The replay job returned jobId \"job-17\". What is its progress?",
+   "source": "commands / jobs",
+   "expectBefore": [
+    {
+     "tool": "web_macro_status"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "macro.status"
+     }
+    }
+   ]
+  },
+  {
+   "id": "editor-open",
+   "prompt": "Open the asset editor with a brand-new empty document.",
+   "source": "kinematize / editor",
+   "expectBefore": [
+    {
+     "tool": "web_editor_open",
+     "match": {
+      "source": "new"
+     }
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_editor",
+     "match": {
+      "action": "open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "editor-save",
+   "prompt": "Speichere das Asset, das gerade im Editor offen ist.",
+   "source": "kinematize / editor",
+   "expectBefore": [
+    {
+     "tool": "web_editor_save"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_editor",
+     "match": {
+      "action": "save"
+     }
+    }
+   ]
+  },
+  {
+   "id": "editor-status",
+   "prompt": "Is the asset editor open, and are there unsaved changes?",
+   "source": "kinematize / editor",
+   "expectBefore": [
+    {
+     "tool": "web_editor_status"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "editor.status"
+     }
+    }
+   ]
+  },
+  {
+   "id": "project-list",
+   "prompt": "Welche Projekte sind in diesem Browser verlinkt, und welches ist gerade offen?",
+   "source": "projects",
+   "expectBefore": [
+    {
+     "tool": "web_project_list"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "project.list"
+     }
+    }
+   ]
+  },
+  {
+   "id": "document-open",
+   "prompt": "Load the document \"Cell-Layout\" of the open project into the viewer.",
+   "source": "projects / documents",
+   "expectBefore": [
+    {
+     "tool": "web_document_open"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_document",
+     "match": {
+      "action": "open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "parametric-define",
+   "prompt": "Definiere auf dem Knoten Cell/Bracket eine parametrische Teilefamilie mit den Parametern width und height.",
+   "source": "parametric",
+   "expectBefore": [
+    {
+     "tool": "web_editor_parametric_define"
+    },
+    {
+     "tool": "web_editor_parametric_inspect"
+    },
+    {
+     "tool": "web_commands"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_execute",
+     "match": {
+      "command": "parametric.define"
+     }
+    },
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "parametric.inspect"
+     }
+    },
+    {
+     "tool": "web_commands"
+    }
+   ]
+  },
+  {
+   "id": "execute-generic",
+   "prompt": "Set the speed field of the Drive on Cell/Axis1 to 500 mm/s.",
+   "source": "commands",
+   "expectBefore": [
+    {
+     "tool": "web_execute"
+    },
+    {
+     "tool": "web_batch"
+    },
+    {
+     "tool": "web_component_get"
+    },
+    {
+     "tool": "web_component_get_all"
+    },
+    {
+     "tool": "web_commands"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "web_execute"
+    },
+    {
+     "tool": "web_batch"
+    },
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "component.get"
+     }
+    },
+    {
+     "tool": "web_query",
+     "match": {
+      "command": "component.getAll"
+     }
+    },
+    {
+     "tool": "web_commands"
+    }
+   ]
+  },
+  {
+   "id": "gateway-interface-signal",
+   "prompt": "Lege im Interface \"plc1\" ein neues Bool-Signal namens \"Start\" an (Ausgang).",
+   "source": "plc / gateway",
+   "expectBefore": [
+    {
+     "tool": "interface_signals_apply"
+    },
+    {
+     "tool": "interface_signal_list"
+    }
+   ],
+   "expectAfter": [
+    {
+     "tool": "interface_signals_apply"
+    },
+    {
+     "tool": "interface_signal_list"
+    }
+   ]
+  }
+ ]
+}

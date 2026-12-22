@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2025 realvirtual GmbH <https://realvirtual.io>
+#
+# rv-mesh-weld - closed-mesh weld for tessellated CAD (plan-783). Zero dependencies.
+# The built wasm is checked in at src/core/import/rv_mesh_weld.wasm; see README.md.
+[package]
+name = "rv-mesh-weld"
+version = "1.0.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+name = "rv_mesh_weld"
+# cdylib = browser WASM (raw C ABI, no wasm-bindgen); rlib = cargo test.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false

@@ -1,0 +1,393 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "path": "#rig-1",
+      "wristType": "NonSpherical"
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "ok": true,
+      "path": "Robot0",
+      "name": "Robot0",
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "verified": true,
+      "homeNotPrefilled": "preferred-home-not-front-up",
+      "rig": {
+        "axes": [
+          {
+            "index": 0,
+            "name": "J0",
+            "path": "Robot0/J0",
+            "direction": "RotationZ"
+          },
+          {
+            "index": 1,
+            "name": "J1",
+            "path": "Robot0/J0/J1",
+            "direction": "RotationZ"
+          },
+          {
+            "index": 2,
+            "name": "J2",
+            "path": "Robot0/J0/J1/J2",
+            "direction": "RotationZ"
+          },
+          {
+            "index": 3,
+            "name": "J3",
+            "path": "Robot0/J0/J1/J2/J3",
+            "direction": "RotationZ"
+          },
+          {
+            "index": 4,
+            "name": "J4",
+            "path": "Robot0/J0/J1/J2/J3/J4",
+            "direction": "RotationZ"
+          },
+          {
+            "index": 5,
+            "name": "J5",
+            "path": "Robot0/J0/J1/J2/J3/J4/J5",
+            "direction": "RotationZ"
+          }
+        ],
+        "tcp": null,
+        "wristType": "NonSpherical",
+        "wristOverridden": true,
+        "elbowInUnityX": true,
+        "toolOffset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "wristMeasurement": {
+        "offsetMm": 200,
+        "verdict": "NonSpherical",
+        "evidence": "Caller override: NonSpherical. The MEASUREMENT says NonSpherical — Axis 6 passes 200.0 mm beside the point where axes 4 and 5 meet, so the wrist is NOT spherical. The rig is set to NonSpherical, which routes the solve to the numerical cobot solver over the derived joint chain (Pro tier) instead of the analytic OPW model."
+      },
+      "opw": {
+        "confidence": "seed-only",
+        "unrepresentableOffsetMm": 200,
+        "params": {
+          "a1": 0.1,
+          "a2": 0.1,
+          "b": 0,
+          "c1": 0,
+          "c2": 0.1,
+          "c3": 0,
+          "c4": 0
+        },
+        "sources": {
+          "a1": "measured",
+          "a2": "measured",
+          "b": "measured-zero",
+          "c1": "measured-zero",
+          "c2": "measured",
+          "c3": "measured-zero",
+          "c4": "measured-zero",
+          "ElbowInUnityX": "inferred"
+        },
+        "measurements": [
+          {
+            "name": "c1",
+            "value": 0,
+            "unit": "m",
+            "note": "Axis 1 to axis 2, measured along the base axis."
+          },
+          {
+            "name": "a1",
+            "value": 0.1,
+            "unit": "m",
+            "note": "Axis 1 to axis 2, measured across the base axis."
+          },
+          {
+            "name": "c2",
+            "value": 0.1,
+            "unit": "m",
+            "note": "Distance from axis 2 to axis 3 (the upper arm)."
+          },
+          {
+            "name": "c3",
+            "value": 0,
+            "unit": "m",
+            "note": "Axis 3 to the wrist point, along the forearm axis."
+          },
+          {
+            "name": "a2",
+            "value": 0.1,
+            "unit": "m",
+            "note": "Axis 3 to the wrist point, across the forearm axis (the elbow's offset)."
+          },
+          {
+            "name": "c4",
+            "value": 0,
+            "unit": "m",
+            "note": "Wrist point to the flange, along the tool axis."
+          },
+          {
+            "name": "b",
+            "value": 0,
+            "unit": "m",
+            "note": "Lateral offset of the arm plane from the base axis."
+          },
+          {
+            "name": "toolOffsetLength",
+            "value": 0,
+            "unit": "m",
+            "note": "Axis 6 to TCP length, measured in glTF axis-6-local metres; RobotIK.ToolOffset stores the displacement in TCP-local Unity coordinates."
+          },
+          {
+            "name": "upperArmToBaseAngle",
+            "value": 90,
+            "unit": "deg",
+            "note": "Angle between the upper arm and the base axis at the home pose — what ElbowInUnityX is inferred from."
+          }
+        ],
+        "modelAssumptions": [
+          {
+            "name": "axis2-axis3-parallel",
+            "deviation": 0,
+            "unit": "deg",
+            "note": "OPW assumes axes 2 and 3 are parallel. This is how far this robot is from that."
+          },
+          {
+            "name": "axis1-axis2-perpendicular",
+            "deviation": 90,
+            "unit": "deg",
+            "note": "OPW assumes axis 1 is perpendicular to axis 2. Deviation."
+          },
+          {
+            "name": "wrist-axis4-axis5-gap",
+            "deviation": 100,
+            "unit": "mm",
+            "note": "How far the axis-4 and axis-5 lines miss each other. OPW assumes they meet."
+          },
+          {
+            "name": "wrist-axis6-offset",
+            "deviation": 200,
+            "unit": "mm",
+            "note": "How far axis 6 passes beside the wrist point. OPW assumes 0 (spherical wrist)."
+          },
+          {
+            "name": "parameter-signs-not-derivable",
+            "deviation": 100,
+            "unit": "mm",
+            "note": "Every length is reported as a MAGNITUDE: a drive direction encodes a rotation sense, not the direction the arm extends in, so no sign can be read off the scene graph. This is the largest offset whose sign is therefore unknown (a2 and b) — 0 means nothing is affected. A robot whose OPW a2 or b is genuinely negative needs that sign set by hand."
+          }
+        ],
+        "summary": "Every OPW parameter was measured off this robot's own joint chain, but the OPW model cannot carry all of its geometry: 200.0 mm of the wrist offset has no OPW equivalent. These values are therefore a valid cold-start SEED for the numerical cobot solver (which works from the exact joint chain, not from these numbers) and must not be read as a kinematic datasheet. ElbowInUnityX is inferred, not measured."
+      },
+      "opwFrame": "adapter rejected: OPW requires A1 perpendicular to A2 and A2 parallel to A3",
+      "liveReadback": {
+        "componentPresent": true,
+        "axesResolved": 6,
+        "chainDerived": true,
+        "tcpResolved": false,
+        "opwUsable": true,
+        "opwUnusableReason": null
+      },
+      "problems": [],
+      "tierVerdict": "Tier \"pro\" can solve this robot live (8 robot(s) concurrently).",
+      "nextStep": "web_query(\"ik.robot.verifyFk\", {path}) measures this rig against the scene; web_query(\"ik.robot.chain\", {path}) prints it. Save it with web_document_save (or web_editor_save inside the asset editor) — an unsaved rig is lost on a scene change.",
+      "disclaimer": "A derived rig is measured off the robot's own scene graph, not read from a datasheet. Verify it with ik.robot.verifyFk before you trust a pose, and read the opw.confidence field: \"seed-only\" means the OPW parameters are a solver seed, not kinematic data."
+    }
+  },
+  "public": {
+    "ok": true,
+    "path": "Robot0",
+    "name": "Robot0",
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "verified": true,
+    "homeNotPrefilled": "preferred-home-not-front-up",
+    "rig": {
+      "axes": [
+        {
+          "index": 0,
+          "name": "J0",
+          "path": "Robot0/J0",
+          "direction": "RotationZ"
+        },
+        {
+          "index": 1,
+          "name": "J1",
+          "path": "Robot0/J0/J1",
+          "direction": "RotationZ"
+        },
+        {
+          "index": 2,
+          "name": "J2",
+          "path": "Robot0/J0/J1/J2",
+          "direction": "RotationZ"
+        },
+        {
+          "index": 3,
+          "name": "J3",
+          "path": "Robot0/J0/J1/J2/J3",
+          "direction": "RotationZ"
+        },
+        {
+          "index": 4,
+          "name": "J4",
+          "path": "Robot0/J0/J1/J2/J3/J4",
+          "direction": "RotationZ"
+        },
+        {
+          "index": 5,
+          "name": "J5",
+          "path": "Robot0/J0/J1/J2/J3/J4/J5",
+          "direction": "RotationZ"
+        }
+      ],
+      "tcp": null,
+      "wristType": "NonSpherical",
+      "wristOverridden": true,
+      "elbowInUnityX": true,
+      "toolOffset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wristMeasurement": {
+      "offsetMm": 200,
+      "verdict": "NonSpherical",
+      "evidence": "Caller override: NonSpherical. The MEASUREMENT says NonSpherical — Axis 6 passes 200.0 mm beside the point where axes 4 and 5 meet, so the wrist is NOT spherical. The rig is set to NonSpherical, which routes the solve to the numerical cobot solver over the derived joint chain (Pro tier) instead of the analytic OPW model."
+    },
+    "opw": {
+      "confidence": "seed-only",
+      "unrepresentableOffsetMm": 200,
+      "params": {
+        "a1": 0.1,
+        "a2": 0.1,
+        "b": 0,
+        "c1": 0,
+        "c2": 0.1,
+        "c3": 0,
+        "c4": 0
+      },
+      "sources": {
+        "a1": "measured",
+        "a2": "measured",
+        "b": "measured-zero",
+        "c1": "measured-zero",
+        "c2": "measured",
+        "c3": "measured-zero",
+        "c4": "measured-zero",
+        "ElbowInUnityX": "inferred"
+      },
+      "measurements": [
+        {
+          "name": "c1",
+          "value": 0,
+          "unit": "m",
+          "note": "Axis 1 to axis 2, measured along the base axis."
+        },
+        {
+          "name": "a1",
+          "value": 0.1,
+          "unit": "m",
+          "note": "Axis 1 to axis 2, measured across the base axis."
+        },
+        {
+          "name": "c2",
+          "value": 0.1,
+          "unit": "m",
+          "note": "Distance from axis 2 to axis 3 (the upper arm)."
+        },
+        {
+          "name": "c3",
+          "value": 0,
+          "unit": "m",
+          "note": "Axis 3 to the wrist point, along the forearm axis."
+        },
+        {
+          "name": "a2",
+          "value": 0.1,
+          "unit": "m",
+          "note": "Axis 3 to the wrist point, across the forearm axis (the elbow's offset)."
+        },
+        {
+          "name": "c4",
+          "value": 0,
+          "unit": "m",
+          "note": "Wrist point to the flange, along the tool axis."
+        },
+        {
+          "name": "b",
+          "value": 0,
+          "unit": "m",
+          "note": "Lateral offset of the arm plane from the base axis."
+        },
+        {
+          "name": "toolOffsetLength",
+          "value": 0,
+          "unit": "m",
+          "note": "Axis 6 to TCP length, measured in glTF axis-6-local metres; RobotIK.ToolOffset stores the displacement in TCP-local Unity coordinates."
+        },
+        {
+          "name": "upperArmToBaseAngle",
+          "value": 90,
+          "unit": "deg",
+          "note": "Angle between the upper arm and the base axis at the home pose — what ElbowInUnityX is inferred from."
+        }
+      ],
+      "modelAssumptions": [
+        {
+          "name": "axis2-axis3-parallel",
+          "deviation": 0,
+          "unit": "deg",
+          "note": "OPW assumes axes 2 and 3 are parallel. This is how far this robot is from that."
+        },
+        {
+          "name": "axis1-axis2-perpendicular",
+          "deviation": 90,
+          "unit": "deg",
+          "note": "OPW assumes axis 1 is perpendicular to axis 2. Deviation."
+        },
+        {
+          "name": "wrist-axis4-axis5-gap",
+          "deviation": 100,
+          "unit": "mm",
+          "note": "How far the axis-4 and axis-5 lines miss each other. OPW assumes they meet."
+        },
+        {
+          "name": "wrist-axis6-offset",
+          "deviation": 200,
+          "unit": "mm",
+          "note": "How far axis 6 passes beside the wrist point. OPW assumes 0 (spherical wrist)."
+        },
+        {
+          "name": "parameter-signs-not-derivable",
+          "deviation": 100,
+          "unit": "mm",
+          "note": "Every length is reported as a MAGNITUDE: a drive direction encodes a rotation sense, not the direction the arm extends in, so no sign can be read off the scene graph. This is the largest offset whose sign is therefore unknown (a2 and b) — 0 means nothing is affected. A robot whose OPW a2 or b is genuinely negative needs that sign set by hand."
+        }
+      ],
+      "summary": "Every OPW parameter was measured off this robot's own joint chain, but the OPW model cannot carry all of its geometry: 200.0 mm of the wrist offset has no OPW equivalent. These values are therefore a valid cold-start SEED for the numerical cobot solver (which works from the exact joint chain, not from these numbers) and must not be read as a kinematic datasheet. ElbowInUnityX is inferred, not measured."
+    },
+    "opwFrame": "adapter rejected: OPW requires A1 perpendicular to A2 and A2 parallel to A3",
+    "liveReadback": {
+      "componentPresent": true,
+      "axesResolved": 6,
+      "chainDerived": true,
+      "tcpResolved": false,
+      "opwUsable": true,
+      "opwUnusableReason": null
+    },
+    "problems": [],
+    "tierVerdict": "Tier \"pro\" can solve this robot live (8 robot(s) concurrently).",
+    "nextStep": "web_query(\"ik.robot.verifyFk\", {path}) measures this rig against the scene; web_query(\"ik.robot.chain\", {path}) prints it. Save it with web_document_save (or web_editor_save inside the asset editor) — an unsaved rig is lost on a scene change.",
+    "disclaimer": "A derived rig is measured off the robot's own scene graph, not read from a datasheet. Verify it with ik.robot.verifyFk before you trust a pose, and read the opw.confidence field: \"seed-only\" means the OPW parameters are a solver seed, not kinematic data."
+  }
+}

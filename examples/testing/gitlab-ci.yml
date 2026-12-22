@@ -1,0 +1,9 @@
+commissioning:
+  tags: [windows, self-hosted]
+  script:
+    - powershell.exe -NoProfile -File examples/testing/run-tests.ps1 -ConnectExe "$env:CONNECT_EXE" -Project prj_sample -ProjectRoot ./public/demo-realvirtual -Document doc_demorealvirtualweb_7l7hfw -JUnit out/junit.xml
+  artifacts:
+    when: always
+    paths: [out/junit.xml]
+    reports:
+      junit: out/junit.xml

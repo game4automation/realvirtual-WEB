@@ -1,0 +1,6 @@
+{
+  "$schema": "https://realvirtual.io/schema/v1/rv-test.json",
+  "name": "Demo simulation advances",
+  "timeoutSec": 15,
+  "steps": [{ "wait": { "simSeconds": 0.1 }, "timeoutSec": 10 }]
+}

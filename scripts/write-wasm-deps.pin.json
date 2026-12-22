@@ -1,0 +1,4 @@
+{
+  "$note": "plan-2651: sha256 of scripts/write-wasm-deps.mjs with LF line endings. The out-of-repo build tools carry a copy that states this hash in its header; when the script changes, update the copy and then this pin.",
+  "sha256": "4b2602b5087bfdfe90322420529c328c1b4d52d2837614836c922d35132584d7"
+}

@@ -1,0 +1,41 @@
+{
+  "limit": 2000,
+  "tolerance": 20,
+  "takenAt": {
+    "commit": "55f735135baf57d565cd6b5e2eb2608d2a8506cc",
+    "measuredAt": "2026-11-13T18:10:49.936Z",
+    "worktree": true,
+    "note": "baseline taken on the integration state (main after collective merge #5 plus the plan-2364 chain); growth from other sessions before that is not legitimised later",
+    "repinnedUp": "2026-11-14 batch/2026-11-14-7: rv-signal-store.ts 2093->2274 (plan-2370 STRING signals + scenario faults landed on main after the baseline), ProjectsDashboardHost.tsx 5433->5500 (fix/projects-restore-no-overlay), scene-store.ts 4805->4896 (main plans since #5); announced in the batch report; 2026-11-14 batch/2026-11-14-11: 2330 part 2 + 2343 + 2360 realtime clock (rv-asset-document 2744->2794, rv-scene-glb-bake 2006->2029, scene-store 4896->4922, rv-viewer 5076->5144, des-runner 4489->4516; approved by Thomas 2026-11-14) and feature/tutorial-recorder-framing-checks (scripts/tutorial/run.mjs 2208->2270); 2026-11-29 fix/batch-2026-11-29 (orchestrator, no comment shortening): src/plugins/mcp-bridge-plugin.ts 2544->2564 (78fc25269 CONNECT refusal notice +8, ee0befcaa quiet demo onboarding +7, plan-2500/plan-786 +3, merge resolution +3), tests/test-lock.node.test.ts 2666->2674 (LOP #369 86c113de0 / LOP #375 f59f8e025, net +8 after the trim in 29a0f3125); 2026-12-02 train AB (orchestrator in writing, exception to split-not-bump): src/plugins/des/des-runner.ts 4516->4545 for plan-2404 P2c stage 1 - the pure logic already moved to rv-des-drive-state.ts (4581->4545, no comment shortening); a further cut is its own refactoring (LOP #687, plan-2598); 2026-12-04 fix/main-reds-2026-12-04 (Freigabe Thomas 04.12., Multiuser-v2-Port ac3e98282; Split als LOP #710 bei Vincent): rv-scene-loader.ts 4084->4115, rv-signal-store.ts 2274->2299, rv-transport-manager.ts 2915->2937; 2026-12-09 fix/ratchet-scene-store-1209 (orchestrator, overnight mode, interim release 11.12.): scene-store.ts 4922->4988 for the stability fixes B1/B2/B3 (8c49224f8, 34c26d2df) plus 404d4b488/218d6ed5c landed since the pin; split of the open/start-candidate logic into a lazy module after the release (LOP); 2026-12-09 fix/main-reds-2026-12-09 (orchestrator, overnight mode, release week, exception to split-not-bump): rv-transport-manager.ts 2937->3082 for plan-791 (94b19a86a, pre-placed MUs simulate inside placements); split after the release (LOP); 2026-12-10 refactor/scene-store-split-869 (LOP #869): scene-store.ts 4988->4910, document identity and project capture moved to scene-store-document-identity.ts; 2026-12-10 feat/plan-2718 P1: scene-store.ts 4910->4612 (open lifecycle moved to scene-store-open-lifecycle.ts)"
+  },
+  "files": {
+    "scripts/_workspace-lib.mjs": 4972,
+    "scripts/tutorial/run.mjs": 2270,
+    "src/behaviors/Agv.ts": 2486,
+    "src/core/editor/rv-asset-document.ts": 2794,
+    "src/core/editor/rv-asset-executors.ts": 3636,
+    "src/core/engine/rv-bake-pipeline.ts": 2078,
+    "src/core/engine/rv-movement-authority.ts": 3714,
+    "src/core/engine/rv-node-registry.ts": 3083,
+    "src/core/engine/rv-placement-instancer.ts": 2114,
+    "src/core/engine/rv-ribbon-path.ts": 2387,
+    "src/core/engine/rv-scene-loader.ts": 4115,
+    "src/core/engine/rv-signal-store.ts": 2299,
+    "src/core/engine/rv-transport-manager.ts": 3082,
+    "src/core/engine/rv-video-capture.ts": 2426,
+    "src/core/hmi/connect-state.ts": 2322,
+    "src/core/hmi/problems-store.ts": 2459,
+    "src/core/hmi/projects/ProjectsDashboardHost.tsx": 5194,
+    "src/core/hmi/scene/rv-scene-glb-bake.ts": 2029,
+    "src/core/hmi/scene/scene-store.ts": 4612,
+    "src/core/project/project-store.ts": 3780,
+    "src/core/rv-viewer.ts": 5142,
+    "src/plugins/des/des-runner.ts": 4545,
+    "src/plugins/layout-planner/index.ts": 4934,
+    "src/plugins/mcp-bridge-plugin.ts": 2564,
+    "src/plugins/path-network/path-network-interaction.ts": 2160,
+    "tests/bunny-deploy.node.test.ts": 3223,
+    "tests/customer-workspace.node.test.ts": 2957,
+    "tests/test-lock.node.test.ts": 2674
+  }
+}

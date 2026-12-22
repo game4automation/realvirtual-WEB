@@ -1,0 +1,73 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "nodeId": "phase0-added",
+      "positionJson": "[0,0.6,0]",
+      "rotationJson": "[0,0,0]",
+      "index": 2,
+      "name": "AddedPoint",
+      "allowUnreachable": false
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "The pose is outside this robot's workspace: the solver returned no reachable configuration. Move the waypoint closer to the robot, or check its joint limits with web_query(\"ik.robot.chain\", {path}).",
+    "details": {
+      "ok": false,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "reachable": false,
+      "created": false,
+      "refusal": "The pose is outside this robot's workspace: the solver returned no reachable configuration. Move the waypoint closer to the robot, or check its joint limits with web_query(\"ik.robot.chain\", {path}).",
+      "solveFrame": "chain",
+      "solver": "cobot",
+      "requestedPose": {
+        "positionM": [
+          0,
+          0.6,
+          0
+        ],
+        "eulerDeg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hint": "Nothing was created — the waypoint and its joint angles are written together or not at all. Move the pose into the workspace, or pass allowUnreachable=true to store it WITHOUT angles (it is then skipped by the replay and listed in the Problems panel).",
+      "problems": []
+    }
+  },
+  "public": {
+    "error": "The pose is outside this robot's workspace: the solver returned no reachable configuration. Move the waypoint closer to the robot, or check its joint limits with web_query(\"ik.robot.chain\", {path}).",
+    "ok": false,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "reachable": false,
+    "created": false,
+    "refusal": "The pose is outside this robot's workspace: the solver returned no reachable configuration. Move the waypoint closer to the robot, or check its joint limits with web_query(\"ik.robot.chain\", {path}).",
+    "solveFrame": "chain",
+    "solver": "cobot",
+    "requestedPose": {
+      "positionM": [
+        0,
+        0.6,
+        0
+      ],
+      "eulerDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hint": "Nothing was created — the waypoint and its joint angles are written together or not at all. Move the pose into the workspace, or pass allowUnreachable=true to store it WITHOUT angles (it is then skipped by the replay and listed in the Problems panel).",
+    "problems": []
+  }
+}

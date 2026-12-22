@@ -1,0 +1,118 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "index": 0,
+      "targetPath": "#rig-9",
+      "positionJson": "[0.2,0.3,0.4]",
+      "rotationJson": "[0,0,0]",
+      "fieldsJson": "{\"WaitForSeconds\":0.5}",
+      "allowUnreachable": false,
+      "railFrozen": {
+        "angles": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          70
+        ],
+        "reference": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startMm": 0,
+        "mm": 0,
+        "mode": "Fixed"
+      }
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "frozen-angles-mismatch: The frozen angles do not close against the target pose within the drive limits.",
+    "details": {
+      "ok": false,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "path": "Target0",
+      "reachable": false,
+      "changed": false,
+      "externalAxisMm": 0,
+      "externalAxisMode": "Fixed",
+      "refusal": "The frozen angles do not close against the target pose within the drive limits.",
+      "code": "frozen-angles-mismatch",
+      "solveFrame": "chain",
+      "solver": null,
+      "requestedPose": {
+        "positionM": [
+          0.2,
+          0.3,
+          0.4
+        ],
+        "eulerDeg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "currentAxisPos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hint": "NOTHING was written — not the transform either. This is deliberate: a persisted pose next to the joint angles of the PREVIOUS pose is a silent drift between what the viewer shows and what the replay drives. Pass allowUnreachable=true to move it and EMPTY AxisPos instead.",
+      "problems": []
+    }
+  },
+  "public": {
+    "error": "frozen-angles-mismatch: The frozen angles do not close against the target pose within the drive limits.",
+    "ok": false,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "reachable": false,
+    "changed": false,
+    "externalAxisMm": 0,
+    "externalAxisMode": "Fixed",
+    "refusal": "The frozen angles do not close against the target pose within the drive limits.",
+    "code": "frozen-angles-mismatch",
+    "solveFrame": "chain",
+    "solver": null,
+    "requestedPose": {
+      "positionM": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "eulerDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    "currentAxisPos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "hint": "NOTHING was written — not the transform either. This is deliberate: a persisted pose next to the joint angles of the PREVIOUS pose is a silent drift between what the viewer shows and what the replay drives. Pass allowUnreachable=true to move it and EMPTY AxisPos instead.",
+    "problems": []
+  }
+}

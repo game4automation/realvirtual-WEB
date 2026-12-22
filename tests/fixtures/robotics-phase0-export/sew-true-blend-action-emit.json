@@ -1,0 +1,46 @@
+[
+  {
+    "returned": {
+      "ok": true,
+      "vendor": "SEW MOVI-C (.srlprg)",
+      "axisBased": true,
+      "files": [
+        {
+          "fileName": "Phase0_Reference.srlprg",
+          "content": "// ==============================================================================\n// PROGRAM:   Phase0_Reference\n// GENERATED: 2026-11-29 12:00:00\n// USER:      phase0\n// SOURCE:    realvirtual Robot Program Export\n// KINEMATIC: 1\n// UUID:      {00000000-0000-4000-8000-000000000000}\n// ==============================================================================\n// COPY-PASTE TEMPLATE for the SEW MOVI-C CONTROLLER (MOVIKIT Robotics / MOVISUITE) - Beta.\n// Verify KINEMATIC / MotionSet / REALVAR mapping and tool/base on the (virtual) controller.\n\n// --- Initialize Variables ---\n\n// (no program signals)\n\n// --- Initial Dynamic Values ---\n// For LIN:\nTransVel := 100     TransAcc := 1000     TransDec := 1000     TransJerk := 10000\nRotVel   := 100     RotAcc   := 1000     RotDec   := 1000     RotJerk   := 10000\n\n// For PTP:\nJ1Vel := 100   J1Acc := 1000   J1Dec := 1000   J1Jerk := 10000\nJ2Vel := 100   J2Acc := 1000   J2Dec := 1000   J2Jerk := 10000\nJ3Vel := 100   J3Acc := 1000   J3Dec := 1000   J3Jerk := 10000\nJ4Vel := 100   J4Acc := 1000   J4Dec := 1000   J4Jerk := 10000\nJ5Vel := 100   J5Acc := 1000   J5Dec := 1000   J5Jerk := 10000\nJ6Vel := 100   J6Acc := 1000   J6Dec := 1000   J6Jerk := 10000\n\n// --- Select MotionSet ---\nMotionSet := 1\n// --- Select Coordinate System ---\n// CoordinateSystem := Base\n// --- Set blending mode ---\nBlendRefersToTarget := TRUE\n\n// END Initialization\n// =========================================================\n\n// --- Main Program ---\n// Move PTP to point: P0  (speed 100%)\nPTP_J J1 := 10 J2 := -20 J3 := 30 J4 := -40 J5 := 50 J6 := -60 BlendDist := 0\n// Move PTP to point: P1  (speed 100%)\nPTP_J J1 := 11 J2 := -20 J3 := 30 J4 := -40 J5 := 50 J6 := -60 BlendDist := 0\n// Wait for 250 ms (0.25 s)\nWAIT_TIME 250\n// Move PTP to point: P2  (speed 100%)\nPTP_J J1 := 12 J2 := -20 J3 := 30 J4 := -40 J5 := 50 J6 := -60 BlendDist := 0\n\nEND_PROG\n"
+        }
+      ],
+      "warnings": [
+        "SEW MOVI-C (.srlprg): stand-still barrier at main[1] P1; blend radius forced to 0 before target-bound action."
+      ],
+      "disclaimer": "The generated output is a copy-paste text template for the target controller's program editor — NOT a complete, ready-to-run robot program (tool/base/frame/IO calibration stays on the controller)."
+    },
+    "counts": {
+      "validation": 1,
+      "standstill": 1,
+      "preparation": 0
+    }
+  },
+  {
+    "returned": {
+      "ok": true,
+      "vendor": "SEW MOVI-C (.srlprg)",
+      "axisBased": true,
+      "files": [
+        {
+          "fileName": "Phase0_Reference.srlprg",
+          "content": "// ==============================================================================\n// PROGRAM:   Phase0_Reference\n// GENERATED: 2026-11-29 12:00:00\n// USER:      phase0\n// SOURCE:    realvirtual Robot Program Export\n// KINEMATIC: 1\n// UUID:      {00000000-0000-4000-8000-000000000000}\n// ==============================================================================\n// COPY-PASTE TEMPLATE for the SEW MOVI-C CONTROLLER (MOVIKIT Robotics / MOVISUITE) - Beta.\n// Verify KINEMATIC / MotionSet / REALVAR mapping and tool/base on the (virtual) controller.\n\n// --- Initialize Variables ---\n\n// (no program signals)\n\n// --- Initial Dynamic Values ---\n// For LIN:\nTransVel := 100     TransAcc := 1000     TransDec := 1000     TransJerk := 10000\nRotVel   := 100     RotAcc   := 1000     RotDec   := 1000     RotJerk   := 10000\n\n// For PTP:\nJ1Vel := 100   J1Acc := 1000   J1Dec := 1000   J1Jerk := 10000\nJ2Vel := 100   J2Acc := 1000   J2Dec := 1000   J2Jerk := 10000\nJ3Vel := 100   J3Acc := 1000   J3Dec := 1000   J3Jerk := 10000\nJ4Vel := 100   J4Acc := 1000   J4Dec := 1000   J4Jerk := 10000\nJ5Vel := 100   J5Acc := 1000   J5Dec := 1000   J5Jerk := 10000\nJ6Vel := 100   J6Acc := 1000   J6Dec := 1000   J6Jerk := 10000\n\n// --- Select MotionSet ---\nMotionSet := 1\n// --- Select Coordinate System ---\n// CoordinateSystem := Base\n// --- Set blending mode ---\nBlendRefersToTarget := TRUE\n\n// END Initialization\n// =========================================================\n\n// --- Main Program ---\n// Move PTP to point: P0  (speed 100%)\nPTP_J J1 := 10 J2 := -20 J3 := 30 J4 := -40 J5 := 50 J6 := -60 BlendDist := 0\n// Move PTP to point: P1  (speed 100%)\nPTP_J J1 := 11 J2 := -20 J3 := 30 J4 := -40 J5 := 50 J6 := -60 BlendDist := 0\n// Wait for 250 ms (0.25 s)\nWAIT_TIME 250\n// Move PTP to point: P2  (speed 100%)\nPTP_J J1 := 12 J2 := -20 J3 := 30 J4 := -40 J5 := 50 J6 := -60 BlendDist := 0\n\nEND_PROG\n"
+        }
+      ],
+      "warnings": [
+        "SEW MOVI-C (.srlprg): stand-still barrier at main[1] P1; blend radius forced to 0 before target-bound action."
+      ],
+      "disclaimer": "The generated output is a copy-paste text template for the target controller's program editor — NOT a complete, ready-to-run robot program (tool/base/frame/IO calibration stays on the controller)."
+    },
+    "counts": {
+      "validation": 1,
+      "standstill": 1,
+      "preparation": 0
+    }
+  }
+]

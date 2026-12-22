@@ -1,0 +1,383 @@
+{
+  "timestamp": "2026-11-19T11:27:52.945Z",
+  "note": "headless Chromium via Playwright, 1280x720, Vite dev server; see gpu for the renderer that ran",
+  "results": [
+    {
+      "done": true,
+      "scene": "pendulum",
+      "backend": "text",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+      "viewport": [
+        1280,
+        720
+      ],
+      "vertices": 41,
+      "timestepMs": 2,
+      "measuredSeconds": 60.0142,
+      "frames": 3602,
+      "fps": 60.019128806182536,
+      "frameIntervalMs": {
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291,
+        "mean": 16.66599111604581
+      },
+      "substepsPerFrame": {
+        "p50": 8,
+        "p95": 9,
+        "p99": 9,
+        "max": 9,
+        "mean": 8.333148250971682
+      },
+      "stepMsPerFrame": {
+        "p50": 1.7000000476837158,
+        "p95": 2.299999952316284,
+        "p99": 2.6999999284744263,
+        "max": 3.799999952316284,
+        "mean": 1.7176568573014992
+      },
+      "stepMsPerStep": 0.20612340085287847,
+      "readbackMsPerFrame": {
+        "p50": 0.20000004768371582,
+        "p95": 0.30000007152557373,
+        "p99": 0.3999999761581421,
+        "max": 0.5,
+        "mean": 0.20752359833206355
+      },
+      "tubeMsPerFrame": {
+        "p50": 0,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "mean": 0.02093281446729085
+      },
+      "renderCallMsPerFrame": {
+        "p50": 0.19999992847442627,
+        "p95": 0.2999999523162842,
+        "p99": 0.30000007152557373,
+        "max": 0.6000000238418579,
+        "mean": 0.16143808978455124
+      },
+      "simSecondsPerWallSecond": 1.0002965964721682,
+      "substepCapHits": 0,
+      "exploded": "",
+      "maxGapMm": 15.230088266582797,
+      "maxStretchPct": 4.172101781434123,
+      "pageErrors": []
+    },
+    {
+      "done": true,
+      "scene": "circle",
+      "backend": "text",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+      "viewport": [
+        1280,
+        720
+      ],
+      "vertices": 61,
+      "timestepMs": 2,
+      "measuredSeconds": 60.014300000000006,
+      "frames": 3602,
+      "fps": 60.01902879813644,
+      "frameIntervalMs": {
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291,
+        "mean": 16.665991116045895
+      },
+      "substepsPerFrame": {
+        "p50": 8,
+        "p95": 9,
+        "p99": 9,
+        "max": 9,
+        "mean": 8.333148250971682
+      },
+      "stepMsPerFrame": {
+        "p50": 1.7000000476837158,
+        "p95": 2.600000023841858,
+        "p99": 3.0999999046325684,
+        "max": 3.899999976158142,
+        "mean": 1.8148806216914015
+      },
+      "stepMsPerStep": 0.21779051170483835,
+      "readbackMsPerFrame": {
+        "p50": 0.20000004768371582,
+        "p95": 0.3999999761581421,
+        "p99": 0.40000009536743164,
+        "max": 0.6000000238418579,
+        "mean": 0.23911715665835265
+      },
+      "tubeMsPerFrame": {
+        "p50": 0,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "mean": 0.021016101913939312
+      },
+      "renderCallMsPerFrame": {
+        "p50": 0.10000002384185791,
+        "p95": 0.20000004768371582,
+        "p99": 0.30000007152557373,
+        "max": 0.40000009536743164,
+        "mean": 0.13684064503976334
+      },
+      "simSecondsPerWallSecond": 1.0002949297084194,
+      "substepCapHits": 0,
+      "exploded": "",
+      "maxGapMm": 15.94998377800631,
+      "maxStretchPct": 12.023955435289757,
+      "pageErrors": []
+    },
+    {
+      "done": true,
+      "scene": "circle1ms",
+      "backend": "text",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+      "viewport": [
+        1280,
+        720
+      ],
+      "vertices": 61,
+      "timestepMs": 1,
+      "measuredSeconds": 60.0143,
+      "frames": 3602,
+      "fps": 60.019028798136446,
+      "frameIntervalMs": {
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291,
+        "mean": 16.665991116045838
+      },
+      "substepsPerFrame": {
+        "p50": 17,
+        "p95": 17,
+        "p99": 17,
+        "max": 17,
+        "mean": 16.666018878400887
+      },
+      "stepMsPerFrame": {
+        "p50": 3.1999999284744263,
+        "p95": 4.799999952316284,
+        "p99": 5.200000047683716,
+        "max": 7,
+        "mean": 3.3946418655640147
+      },
+      "stepMsPerStep": 0.2036864286745445,
+      "readbackMsPerFrame": {
+        "p50": 0.20000004768371582,
+        "p95": 0.30000007152557373,
+        "p99": 0.40000009536743164,
+        "max": 0.8999999761581421,
+        "mean": 0.2248750680489781
+      },
+      "tubeMsPerFrame": {
+        "p50": 0,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791,
+        "max": 2.399999976158142,
+        "mean": 0.022154359040427115
+      },
+      "renderCallMsPerFrame": {
+        "p50": 0.10000002384185791,
+        "p95": 0.20000004768371582,
+        "p99": 0.30000007152557373,
+        "max": 0.5,
+        "mean": 0.1316213224875404
+      },
+      "simSecondsPerWallSecond": 1.0002782670130286,
+      "substepCapHits": 0,
+      "exploded": "",
+      "maxGapMm": 7.7410949815052,
+      "maxStretchPct": 4.33362958267991,
+      "pageErrors": []
+    },
+    {
+      "done": true,
+      "scene": "recompile",
+      "backend": "spec",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+      "viewport": [
+        1280,
+        720
+      ],
+      "vertices": 61,
+      "timestepMs": 2,
+      "measuredSeconds": 54.0145,
+      "frames": 3242,
+      "fps": 60.0209203084357,
+      "frameIntervalMs": {
+        "p50": 16.69999999999709,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291,
+        "mean": 16.665977791485943
+      },
+      "substepsPerFrame": {
+        "p50": 8,
+        "p95": 9,
+        "p99": 9,
+        "max": 9,
+        "mean": 8.332819247378161
+      },
+      "stepMsPerFrame": {
+        "p50": 1.2999999523162842,
+        "p95": 2,
+        "p99": 2.5,
+        "max": 3.100000023841858,
+        "mean": 1.396668722348622
+      },
+      "stepMsPerStep": 0.1676105866316577,
+      "readbackMsPerFrame": {
+        "p50": 0.19999992847442627,
+        "p95": 0.30000007152557373,
+        "p99": 0.3999999761581421,
+        "max": 0.5999999046325684,
+        "mean": 0.1765268381034644
+      },
+      "tubeMsPerFrame": {
+        "p50": 0,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "mean": 0.023719925155321953
+      },
+      "renderCallMsPerFrame": {
+        "p50": 0.10000002384185791,
+        "p95": 0.20000004768371582,
+        "p99": 0.30000007152557373,
+        "max": 0.5,
+        "mean": 0.14441702565905637
+      },
+      "simSecondsPerWallSecond": 1.0002869599829676,
+      "substepCapHits": 0,
+      "exploded": "",
+      "maxGapMm": 15.920430219754266,
+      "maxStretchPct": 8.371197997910262,
+      "recompiles": 50,
+      "stateKept": 50,
+      "compileMs": {
+        "p50": 1.5,
+        "p95": 3.100000023841858,
+        "p99": 3.399999976158142,
+        "max": 3.399999976158142,
+        "mean": 1.7220000076293944
+      },
+      "swapMs": {
+        "p50": 0.5,
+        "p95": 1,
+        "p99": 1.5,
+        "max": 1.5,
+        "mean": 0.5499999904632569
+      },
+      "frameIntervalAtRecompileMs": {
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291,
+        "mean": 16.659999999999762
+      },
+      "heapStartBytes": 33619968,
+      "heapEndBytes": 59244544,
+      "heapGrowthBytes": 25624576,
+      "pageErrors": []
+    },
+    {
+      "done": true,
+      "scene": "recompile",
+      "backend": "text",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+      "viewport": [
+        1280,
+        720
+      ],
+      "vertices": 61,
+      "timestepMs": 2,
+      "measuredSeconds": 54.0145,
+      "frames": 3242,
+      "fps": 60.0209203084357,
+      "frameIntervalMs": {
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291,
+        "mean": 16.66600863664325
+      },
+      "substepsPerFrame": {
+        "p50": 8,
+        "p95": 9,
+        "p99": 9,
+        "max": 9,
+        "mean": 8.332819247378161
+      },
+      "stepMsPerFrame": {
+        "p50": 1.7000000476837158,
+        "p95": 2.600000023841858,
+        "p99": 3.100000023841858,
+        "max": 3.6999999284744263,
+        "mean": 1.8245527439467484
+      },
+      "stepMsPerStep": 0.21895983697484206,
+      "readbackMsPerFrame": {
+        "p50": 0.20000004768371582,
+        "p95": 0.3999999761581421,
+        "p99": 0.40000009536743164,
+        "max": 0.7999999523162842,
+        "mean": 0.23945095603808733
+      },
+      "tubeMsPerFrame": {
+        "p50": 0,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791,
+        "max": 0.20000004768371582,
+        "mean": 0.022578654761376167
+      },
+      "renderCallMsPerFrame": {
+        "p50": 0.10000002384185791,
+        "p95": 0.20000004768371582,
+        "p99": 0.30000007152557373,
+        "max": 0.5,
+        "mean": 0.13834053112503042
+      },
+      "simSecondsPerWallSecond": 1.0002869599829676,
+      "substepCapHits": 0,
+      "exploded": "",
+      "maxGapMm": 15.897685296640276,
+      "maxStretchPct": 11.817870315232714,
+      "recompiles": 50,
+      "stateKept": 50,
+      "compileMs": {
+        "p50": 3.600000023841858,
+        "p95": 4.600000023841858,
+        "p99": 5.700000047683716,
+        "max": 5.700000047683716,
+        "mean": 3.6779999947547912
+      },
+      "swapMs": {
+        "p50": 0.5,
+        "p95": 1,
+        "p99": 1.7000000476837158,
+        "max": 1.7000000476837158,
+        "mean": 0.6
+      },
+      "frameIntervalAtRecompileMs": {
+        "p50": 16.69999999999709,
+        "p95": 16.800000000000182,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291,
+        "mean": 16.664000000000144
+      },
+      "heapStartBytes": 42991616,
+      "heapEndBytes": 82116608,
+      "heapGrowthBytes": 39124992,
+      "pageErrors": []
+    }
+  ]
+}

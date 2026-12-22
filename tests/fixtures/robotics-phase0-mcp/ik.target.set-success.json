@@ -1,0 +1,98 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "index": 0,
+      "targetPath": "#rig-9",
+      "fieldsJson": "{\"WaitForSeconds\":0.5}",
+      "allowUnreachable": false
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "ok": true,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "path": "Target0",
+      "name": "Target0",
+      "ikPath": "Path0",
+      "robot": "Robot0",
+      "pathPath": "#rig-8",
+      "index": 0,
+      "changed": true,
+      "movedPose": false,
+      "fieldsWritten": [
+        "WaitForSeconds"
+      ],
+      "pose": {
+        "positionM": [
+          0.2,
+          0.3,
+          0.4
+        ],
+        "eulerDeg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "axisPos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "persistence": "none",
+      "persistenceNote": "Applied LIVE only: no document is open in the planner in this session, so the change is lost on reload. Nothing was persisted.",
+      "problems": []
+    }
+  },
+  "public": {
+    "ok": true,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "name": "Target0",
+    "ikPath": "Path0",
+    "robot": "Robot0",
+    "pathPath": "#rig-8",
+    "index": 0,
+    "changed": true,
+    "movedPose": false,
+    "fieldsWritten": [
+      "WaitForSeconds"
+    ],
+    "pose": {
+      "positionM": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "eulerDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    "axisPos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "persistence": "none",
+    "persistenceNote": "Applied LIVE only: no document is open in the planner in this session, so the change is lost on reload. Nothing was persisted.",
+    "problems": []
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-11-19T11:31:24.225Z",
+  "iterations": 300,
+  "units": "bytes",
+  "results": {
+    "text: from_xml_string + model.delete": {
+      "label": "text: from_xml_string + model.delete",
+      "heapStartBytes": 46202880,
+      "growthAfter100": 0,
+      "growthAfter200": 0,
+      "growthAfter300": 0,
+      "bytesPerRecompile": 0,
+      "ownProcess": true
+    },
+    "spec: mj_compile + model.delete": {
+      "label": "spec: mj_compile + model.delete",
+      "heapStartBytes": 33619968,
+      "growthAfter100": 0,
+      "growthAfter200": 0,
+      "growthAfter300": 0,
+      "bytesPerRecompile": 0,
+      "ownProcess": true
+    },
+    "text: model + data, 100 steps, delete both": {
+      "label": "text: model + data, 100 steps, delete both",
+      "heapStartBytes": 46202880,
+      "growthAfter100": 0,
+      "growthAfter200": 0,
+      "growthAfter300": 0,
+      "bytesPerRecompile": 0,
+      "ownProcess": true
+    },
+    "spec: model + data, 100 steps, delete both": {
+      "label": "spec: model + data, 100 steps, delete both",
+      "heapStartBytes": 33619968,
+      "growthAfter100": 0,
+      "growthAfter200": 0,
+      "growthAfter300": 0,
+      "bytesPerRecompile": 0,
+      "ownProcess": true
+    },
+    "text: state hand-over (swap), no steps": {
+      "label": "text: state hand-over (swap), no steps",
+      "heapStartBytes": 98959360,
+      "growthAfter100": 0,
+      "growthAfter200": 0,
+      "growthAfter300": 0,
+      "bytesPerRecompile": 0,
+      "ownProcess": true
+    },
+    "text: state hand-over (swap) + 100 steps": {
+      "label": "text: state hand-over (swap) + 100 steps",
+      "heapStartBytes": 98959360,
+      "growthAfter100": 0,
+      "growthAfter200": 0,
+      "growthAfter300": 0,
+      "bytesPerRecompile": 0,
+      "ownProcess": true
+    },
+    "spec: state hand-over (swap) + 100 steps": {
+      "label": "spec: state hand-over (swap) + 100 steps",
+      "heapStartBytes": 49807360,
+      "growthAfter100": 21954560,
+      "growthAfter200": 21954560,
+      "growthAfter300": 21954560,
+      "bytesPerRecompile": 73181.86666666667,
+      "ownProcess": true
+    },
+    "text: state hand-over (swap) + 500 steps": {
+      "label": "text: state hand-over (swap) + 500 steps",
+      "heapStartBytes": 98959360,
+      "growthAfter100": 0,
+      "growthAfter200": 0,
+      "growthAfter300": 0,
+      "bytesPerRecompile": 0,
+      "ownProcess": true
+    },
+    "spec: state hand-over (swap) + 500 steps": {
+      "label": "spec: state hand-over (swap) + 500 steps",
+      "heapStartBytes": 49807360,
+      "growthAfter100": 21954560,
+      "growthAfter200": 21954560,
+      "growthAfter300": 21954560,
+      "bytesPerRecompile": 73181.86666666667,
+      "ownProcess": true
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Source written with LEGACY field names: a conforming reader migrates SpawnInterval -> Interval and SpawnDistance -> GenerateIfDistance (aliases keyword).",
+  "nodes": {
+    "PartSource": {
+      "Source": {
+        "AutomaticGeneration": true,
+        "Interval": 5,
+        "ArrivalDistribution": "Constant",
+        "GenerateIfDistance": 450,
+        "PlaceOnTransportSurface": true,
+        "ThisObjectAsMU": "",
+        "Destination": "",
+        "CollisionRoleForMUs": "None",
+        "HideVisuals": false,
+        "RandomLateral": false,
+        "LateralRange": 0,
+        "RandomRotation": false,
+        "RotationRange": 0,
+        "RandomSeed": 0,
+        "Enabled": true,
+        "GenerateMU": true,
+        "DeleteAllMU": false,
+        "StartInterval": 0,
+        "RandomDistance": false,
+        "RangeDistance": 300,
+        "LimitNumber": false,
+        "MaxNumberMUs": 1,
+        "Mass": 1
+      }
+    }
+  }
+}

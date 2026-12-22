@@ -1,0 +1,62 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "index": 0,
+      "targetPath": "#rig-9"
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "ok": false,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "path": "Target0",
+      "reachable": false,
+      "applied": false,
+      "refusal": "The pose is inside the workspace but outside this rig's joint limits: all 1 reachable configuration(s) violate a limit (first offending axis: A1). web_query(\"ik.robot.chain\", {path}) lists the limits. Note that the analytic solver is not given the limits, so this is a rejection, not a search: a limit-aware solver might still find an admissible configuration here.",
+      "solveFrame": "chain",
+      "solver": "cobot",
+      "solutionCount": 0,
+      "axisPos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hint": "The robot was not moved and AxisPos was left as it is. Move the waypoint with ik.target.set, or read web_query(\"ik.robot.chain\", {path}) for the joint limits.",
+      "problems": []
+    }
+  },
+  "public": {
+    "ok": false,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "reachable": false,
+    "applied": false,
+    "refusal": "The pose is inside the workspace but outside this rig's joint limits: all 1 reachable configuration(s) violate a limit (first offending axis: A1). web_query(\"ik.robot.chain\", {path}) lists the limits. Note that the analytic solver is not given the limits, so this is a rejection, not a search: a limit-aware solver might still find an admissible configuration here.",
+    "solveFrame": "chain",
+    "solver": "cobot",
+    "solutionCount": 0,
+    "axisPos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "hint": "The robot was not moved and AxisPos was left as it is. Move the waypoint with ik.target.set, or read web_query(\"ik.robot.chain\", {path}) for the joint limits.",
+    "problems": []
+  }
+}

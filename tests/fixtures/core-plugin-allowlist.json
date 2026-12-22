@@ -1,0 +1,118 @@
+{
+  "$note": [
+    "plan-2617 / contract-plugins Rule 10. Only shrinks against tests/fixtures/core-plugin-anchor.json.",
+    "Allowed = (anchor - removed) + approvals. removed/linePins/grandfatheredRemoved/removedApprovals are written by node scripts/core-plugin-boundary.mjs --write (never by hand to raise anything).",
+    "An approval: { file, kind, value, approvedBy: \"thomas\" (+ reason, date) | \"grandfathered:plan-NNNN\" (+ date) }. kind: import | dynamicImport | computed | switch | mutation | registerImport | deviation | lines.",
+    "removedApprovals: identities { file, kind, value, approvedBy, date } of dropped approvals; such an entry never comes back (a returning item needs a new approval with a new date)."
+  ],
+  "removed": {
+    "src/boot/boot-core-plugins.ts": {
+      "import": [
+        "src/plugins/agv-scanner-field-plugin.ts",
+        "src/plugins/des/des-workspace-plugin.tsx",
+        "src/plugins/ik-path-visualizer-plugin.ts",
+        "src/plugins/snap-point/snap-flip-icon-overlay.ts"
+      ]
+    },
+    "src/core/hmi/App.tsx": {
+      "import": [
+        "src/core/hmi/StorageNoticeBanner.tsx"
+      ]
+    },
+    "src/core/hmi/ButtonPanel.tsx": {
+      "import": [
+        "src/core/hmi/rv-storage-keys.ts",
+        "src/core/rv-entry-intent.ts",
+        "src/plugins/kiosk-plugin.tsx"
+      ]
+    },
+    "src/core/rv-viewer-features.ts": {
+      "import": [
+        "src/features/collision.register.ts",
+        "src/features/data-features.register.ts",
+        "src/features/drive-texture-scrolling.register.ts",
+        "src/features/external-axis.register.ts",
+        "src/features/library-selector.register.ts",
+        "src/features/load-stack.register.ts",
+        "src/features/movable.register.ts",
+        "src/features/mu-data.register.ts",
+        "src/features/multiuser.register.ts",
+        "src/features/parametric-quick-edit.register.ts",
+        "src/features/pose-signals.register.ts",
+        "src/features/recipe-features.register.ts",
+        "src/features/robot-quick-program.register.ts",
+        "src/features/simulation-reset.register.ts",
+        "src/features/state-statistics.register.ts",
+        "src/features/transparency.register.ts",
+        "src/features/web-link.register.ts",
+        "src/features/web-sound-event.register.ts",
+        "src/features/web-start-layout.register.ts"
+      ]
+    },
+    "src/features/data-features.register.ts": {
+      "deviation": [
+        "body defineDataFeatures: call defineSignalConnectorFeature"
+      ],
+      "registerImport": [
+        "src/features/signal-connector.register.ts"
+      ]
+    }
+  },
+  "linePins": {
+    "src/boot/boot-core-plugins.ts": 228,
+    "src/core/hmi/App.tsx": 570,
+    "src/core/hmi/ButtonPanel.tsx": 306,
+    "src/core/rv-viewer-features.ts": 25
+  },
+  "grandfatheredRemoved": [],
+  "removedApprovals": [
+    {
+      "file": "src/core/hmi/ActivityBar.tsx",
+      "kind": "import",
+      "value": "src/core/hmi/rv-command-registry.ts",
+      "approvedBy": "thomas",
+      "date": "2026-12-09"
+    },
+    {
+      "file": "src/core/hmi/ActivityBar.tsx",
+      "kind": "lines",
+      "value": 770,
+      "approvedBy": "thomas",
+      "date": "2026-12-09"
+    }
+  ],
+  "approvals": [
+    {
+      "file": "src/core/hmi/ActivityBar.tsx",
+      "kind": "import",
+      "value": "src/core/rv-release-gate.ts",
+      "approvedBy": "thomas",
+      "date": "2026-12-09",
+      "reason": "plan-2715 New-draft entry under the logo; logic and command in the lazy drafts package, the core file only renders the button"
+    },
+    {
+      "file": "src/core/hmi/ActivityBar.tsx",
+      "kind": "dynamicImport",
+      "value": "src/core/hmi/document-commands.ts",
+      "approvedBy": "thomas",
+      "date": "2026-12-09",
+      "reason": "plan-2715 New-draft entry under the logo; logic and command in the lazy drafts package, the core file only renders the button"
+    },
+    {
+      "file": "src/core/hmi/App.tsx",
+      "kind": "dynamicImport",
+      "value": "src/core/hmi/GameHomeButton.tsx",
+      "approvedBy": "thomas",
+      "reason": "plan-2820 Home-Knopf Game View (Thomas 17.12.: integrieren wir das am besten)",
+      "date": "2026-12-17"
+    },
+    {
+      "file": "src/core/rv-viewer-features.ts",
+      "kind": "import",
+      "value": "src/features/core-features.index.ts",
+      "approvedBy": "thomas",
+      "reason": "Host schrumpft um 23 register-Importe; generierter Index statt Handliste (plan-2674 D6, Thomas 08.12. per Dialog in der Orchestrator-Session)",
+      "date": "2026-12-08"
+    }
+  ]
+}

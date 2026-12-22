@@ -1,0 +1,210 @@
+{
+  "source": "dcfcd6823f2727f3d7fd705729e748fef1d8a169",
+  "privateSource": "cd69fb6c03df70c8d7490fdf7ccc92d143ac7212",
+  "captureDate": "2026-11-18",
+  "derivation": "Runtime capture executed by Claude in a separate origin/main worktree: 11/11 tests passed and all 13 protocols were deeply equal to this fixture. The four source files are unchanged between Core 3ba310d04 and dcfcd6823. Repeat tests/des/des-no-preparation-protocol.node.test.ts with RV_PREPARATION_CAPTURE=<target-file> in an origin/main checkout with its own node_modules, then compare protocols with this fixture.",
+  "protocols": {
+    "settle:register:dueTime-throws": [
+      "readSet",
+      "dueTime",
+      "error:due failure",
+      "image:[\"throwing\"]",
+      "batches:[\"throwing\"]",
+      "dues:[]",
+      "dirty:[]",
+      "queue:0",
+      "retry:duplicate or empty event participant 'throwing'"
+    ],
+    "start": [
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des"
+    ],
+    "reset": [
+      "des:reset",
+      "des:clearMUs",
+      "lifecycle:reset:des",
+      "des:start",
+      "material",
+      "spawn",
+      "lifecycle:bound:des"
+    ],
+    "rebind": [
+      "des:rebindScene",
+      "lifecycle:reset:des",
+      "des:clearMUs",
+      "material",
+      "spawn",
+      "lifecycle:bound:des"
+    ],
+    "to-continuous": [
+      "des:clearMUs",
+      "lifecycle:reset:des",
+      "des:suspend",
+      "des:clearMUs",
+      "continuous:start",
+      "mode:continuous"
+    ],
+    "from-continuous": [
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des"
+    ],
+    "setMode:discrete": [
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des",
+      "return:undefined"
+    ],
+    "setMode:continuous": [
+      "des:clearMUs",
+      "lifecycle:reset:des",
+      "des:suspend",
+      "des:clearMUs",
+      "continuous:start",
+      "mode:continuous",
+      "return:undefined"
+    ],
+    "setModeAsync:discrete": [
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des",
+      "return:promise",
+      "resolved:true"
+    ],
+    "setModeAsync:continuous": [
+      "des:clearMUs",
+      "lifecycle:reset:des",
+      "des:suspend",
+      "des:clearMUs",
+      "continuous:start",
+      "mode:continuous",
+      "return:promise",
+      "resolved:true"
+    ],
+    "setMode:feature:same": [
+      "feature:begin",
+      "return:undefined",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des"
+    ],
+    "setMode:feature:same:kernel-continuous": [
+      "feature:begin",
+      "return:undefined",
+      "kernel:continuous",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des"
+    ],
+    "setMode:feature:replace": [
+      "feature:begin",
+      "return:undefined",
+      "model:replace",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des"
+    ],
+    "setMode:feature:replace:kernel-continuous": [
+      "feature:begin",
+      "return:undefined",
+      "model:replace",
+      "kernel:continuous",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des"
+    ],
+    "setModeAsync:feature:same": [
+      "feature:begin",
+      "return:promise",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des",
+      "resolved:true"
+    ],
+    "setModeAsync:feature:same:kernel-continuous": [
+      "feature:begin",
+      "return:promise",
+      "kernel:continuous",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des",
+      "resolved:true"
+    ],
+    "setModeAsync:feature:replace": [
+      "feature:begin",
+      "return:promise",
+      "model:replace",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des",
+      "resolved:true"
+    ],
+    "setModeAsync:feature:replace:kernel-continuous": [
+      "feature:begin",
+      "return:promise",
+      "model:replace",
+      "kernel:continuous",
+      "feature:ready",
+      "continuous:clearMUs",
+      "continuous:suspend",
+      "des:start",
+      "material",
+      "spawn",
+      "mode:des",
+      "lifecycle:bound:des",
+      "resolved:true"
+    ]
+  }
+}

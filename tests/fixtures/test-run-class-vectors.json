@@ -1,0 +1,428 @@
+[
+  {
+    "name": "sim steps",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "sim.play"
+              },
+              {
+                "do": "test.fault.set"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "class": "sim"
+  },
+  {
+    "name": "signal force",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "signal.force"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "class": "signal"
+  },
+  {
+    "name": "macro",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "macro": "saved"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "non object",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": null
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "missing cases",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {}
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "cases not array",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": {}
+      }
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "case not object",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          42
+        ]
+      }
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "step not object",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              42
+            ]
+          }
+        ]
+      }
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "do not string",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": 42
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "bad args json",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": "{broken"
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "read without reset",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "test.list"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "class": "read"
+  },
+  {
+    "name": "read with reset",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "test.list"
+              }
+            ]
+          }
+        ],
+        "resetBetween": true
+      }
+    },
+    "class": "sim"
+  },
+  {
+    "name": "reset requires literal true",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "test.list"
+              }
+            ]
+          }
+        ],
+        "resetBetween": "true"
+      }
+    },
+    "class": "read"
+  },
+  {
+    "name": "plc read",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "test.list"
+              }
+            ]
+          }
+        ],
+        "plcTests": true
+      }
+    },
+    "class": "read"
+  },
+  {
+    "name": "call fuzz",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "test.list"
+              }
+            ]
+          }
+        ],
+        "fuzz": {
+          "actions": [
+            "signal.force"
+          ]
+        }
+      }
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "case fuzz",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "steps": [
+              {
+                "do": "test.list"
+              }
+            ],
+            "fuzz": {}
+          }
+        ]
+      }
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "unknown command",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "do": "unknown.command"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "class": "edit"
+  },
+  {
+    "name": "checks and waits",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": {
+        "cases": [
+          {
+            "name": "case",
+            "timeoutSec": 5,
+            "steps": [
+              {
+                "check": {
+                  "signal": "S",
+                  "value": true
+                }
+              },
+              {
+                "wait": {
+                  "simSeconds": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "class": "read"
+  },
+  {
+    "name": "json args",
+    "tool": "web_execute",
+    "arguments": {
+      "command": "test.run",
+      "args": "{\"cases\": [{\"name\": \"case\", \"timeoutSec\": 5, \"steps\": [{\"do\": \"test.list\"}]}]}"
+    },
+    "class": "read"
+  },
+  {
+    "name": "kwargs wrapped",
+    "tool": "web_execute",
+    "arguments": {
+      "kwargs": "{\"command\": \"test.run\", \"args\": {\"cases\": [{\"name\": \"case\", \"timeoutSec\": 5, \"steps\": [{\"do\": \"signal.force\"}]}]}}"
+    },
+    "class": "signal"
+  },
+  {
+    "name": "invalid kwargs",
+    "tool": "web_execute",
+    "arguments": {
+      "kwargs": "{broken"
+    },
+    "class": "destructive"
+  },
+  {
+    "name": "batch signal",
+    "tool": "web_batch",
+    "arguments": {
+      "steps": [
+        {
+          "command": "test.run",
+          "args": {
+            "cases": [
+              {
+                "name": "case",
+                "timeoutSec": 5,
+                "steps": [
+                  {
+                    "do": "signal.force"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "class": "signal"
+  },
+  {
+    "name": "batch next to read",
+    "tool": "web_batch",
+    "arguments": {
+      "steps": [
+        {
+          "command": "test.run",
+          "args": {
+            "cases": [
+              {
+                "name": "case",
+                "timeoutSec": 5,
+                "steps": [
+                  {
+                    "do": "test.list"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "command": "test.list"
+        }
+      ]
+    },
+    "class": "read"
+  },
+  {
+    "name": "batch json args",
+    "tool": "web_batch",
+    "arguments": {
+      "steps": "[{\"command\": \"test.run\", \"args\": \"{\\\"cases\\\": [{\\\"name\\\": \\\"case\\\", \\\"timeoutSec\\\": 5, \\\"steps\\\": [{\\\"do\\\": \\\"test.list\\\"}]}], \\\"resetBetween\\\": true}\"}]"
+    },
+    "class": "sim"
+  }
+]

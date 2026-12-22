@@ -1,0 +1,36 @@
+[
+  {
+    "returned": {
+      "ok": false,
+      "vendor": "ABB RAPID",
+      "axisBased": true,
+      "refusal": {
+        "code": "angles",
+        "message": "ABB RAPID: this program has no waypoints, so there is nothing to format. Add waypoints to the IKPath (ik.target.add) before exporting."
+      },
+      "warnings": []
+    },
+    "counts": {
+      "validation": 1,
+      "standstill": 0,
+      "preparation": 0
+    }
+  },
+  {
+    "returned": {
+      "ok": false,
+      "vendor": "ABB RAPID",
+      "axisBased": true,
+      "refusal": {
+        "code": "angles",
+        "message": "ABB RAPID: this program has no waypoints, so there is nothing to format. Add waypoints to the IKPath (ik.target.add) before exporting."
+      },
+      "warnings": []
+    },
+    "counts": {
+      "validation": 1,
+      "standstill": 0,
+      "preparation": 0
+    }
+  }
+]

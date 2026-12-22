@@ -1,0 +1,29 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "fromIndex": 0,
+      "toIndex": 1,
+      "pathPath": "#rig-8"
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "The edit could not be applied: phase0 storage refused",
+    "details": {
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false
+    }
+  },
+  "public": {
+    "error": "The edit could not be applied: phase0 storage refused",
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false
+  }
+}

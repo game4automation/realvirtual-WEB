@@ -1,0 +1,1602 @@
+{
+  "source": "src/core/hmi/connect-store.ts",
+  "exports": [
+    "ConnectState",
+    "connectWriteDrops",
+    "connectWriteResyncResults",
+    "reportConnectWriteDrop",
+    "ConnectWriteHealth",
+    "ConnectWriteResyncResult",
+    "ConnectWriteResyncTransport",
+    "setConnectWriteResyncTransport",
+    "getConnectWriteResyncTransport",
+    "ConnectInterfaceSignal",
+    "MqttTopicMode",
+    "MqttEncoding",
+    "ConnectMqttTopic",
+    "ConnectInterfaceType",
+    "isModelManagedInterfaceType",
+    "MODEL_MANAGED_INTERFACE_HINT",
+    "ConnectSignalSchema",
+    "AddressRule",
+    "SignalValidationResult",
+    "TwinCatUpdateMode",
+    "TwinCatStringEncoding",
+    "TwinCatSettings",
+    "ModbusWordOrder",
+    "ModbusTransport",
+    "ModbusSettings",
+    "S7Settings",
+    "EipPlcType",
+    "EthernetIpSettings",
+    "CtrlXSettings",
+    "CtrlXDataLayerSettings",
+    "RosSettings",
+    "RosTopicConfig",
+    "RosServiceConfig",
+    "KebaSettings",
+    "FestoSettings",
+    "FanucSettings",
+    "YaskawaSettings",
+    "StaubliSettings",
+    "DensoControllerType",
+    "DensoSettings",
+    "KukaSettings",
+    "KukaRsiSettings",
+    "UniversalRobotsSettings",
+    "IgusRebelSettings",
+    "MitsubishiSettings",
+    "UdpSettings",
+    "WebSocketRealtimeSettings",
+    "WinmodY200Settings",
+    "RoboDkSettings",
+    "WandelbotsNovaSettings",
+    "AbbRobotStudioSettings",
+    "PlcSimAdvancedSettings",
+    "PviConnectionType",
+    "PviSettings",
+    "ConnectInterface",
+    "DiscoveredSignal",
+    "ConnectSignalIssue",
+    "ConnectReadHealth",
+    "ConnectInterfaceStatus",
+    "RagIndexState",
+    "RagRerankState",
+    "RagChatProvider",
+    "RagStatus",
+    "ConnectSnapshot",
+    "FALLBACK_GATEWAY_URL",
+    "GatewayOriginLocation",
+    "ORIGIN_MARKER_COOKIE",
+    "isServedByConnectOrigin",
+    "deriveDefaultGatewayUrl",
+    "defaultGatewayUrl",
+    "resolveInitialGatewayUrl",
+    "subscribeConnectStore",
+    "getConnectSnapshot",
+    "deriveViewerModeFromConnect",
+    "getViewerMode",
+    "isSourceConnected",
+    "isSourceConnectedLive",
+    "hasStoredServerUrl",
+    "hasAutoConnectOptOut",
+    "hasUserConnectedBefore",
+    "isLoopbackOrigin",
+    "isLocalGatewayTarget",
+    "RevealPageLocation",
+    "canRevealInExplorer",
+    "canRevealInExplorerNow",
+    "revealInExplorer",
+    "canSilentlyProbeGateway",
+    "setServerUrl",
+    "NonGatewayResponseError",
+    "setConnectConfigWriteHook",
+    "humanizeConnectError",
+    "humanizeConnectWorkerStatus",
+    "ConnectConfigRevision",
+    "CONFIG_REVISION_HEADER",
+    "CONFIG_INSTANCE_HEADER",
+    "readConfigRevision",
+    "ConnectConfigOp",
+    "ConnectConfigOpResult",
+    "ConnectConfigOpsCommit",
+    "CONNECT_CONFIG_CONFLICT_MESSAGE",
+    "CONNECT_OPS_REQUIRED_MESSAGE",
+    "ConnectConfigConflictError",
+    "ConnectConfigOpsRejectedError",
+    "CONNECT_CONFIG_OUTCOME_UNKNOWN_MESSAGE",
+    "ConnectConfigOutcomeUnknownError",
+    "ConnectConfigLimitError",
+    "CONNECT_PLAN_STALE_MESSAGE",
+    "ConnectConfigPlanStaleError",
+    "getConnectConfigRevisions",
+    "getConnectOpsSupport",
+    "applyConnectConfigOps",
+    "GatewayHealth",
+    "fetchGatewayHealth",
+    "shouldAdoptFallbackGateway",
+    "connectToServer",
+    "fetchInterfaceTypes",
+    "ensureInterfaceTypes",
+    "getSignalSchema",
+    "getAvailableInterfaceTypes",
+    "disconnectFromServer",
+    "normalizeConnectInterface",
+    "fetchInterfaces",
+    "parseInterfaceStatusRow",
+    "fetchStatus",
+    "SetAllowWebToPlcResult",
+    "setAllowWebToPlc",
+    "ConnectSignalRenameWireKind",
+    "ConnectSignalRenameWireChange",
+    "ConnectSignalRenameResult",
+    "ConnectSignalRenameOutcome",
+    "ConnectSignalRenameStatus",
+    "renameSignal",
+    "fetchSignalRenameStatus",
+    "setConnectLogOpen",
+    "requestConnectInterfaceEdit",
+    "mapDiagnoseStatus",
+    "fetchDiagnoseStatus",
+    "addInterface",
+    "ConnectInterfaceTypeDef",
+    "TWINCAT_SETTINGS_DEFAULTS",
+    "MODBUS_SETTINGS_DEFAULTS",
+    "MODBUS_SERVER_SETTINGS_DEFAULTS",
+    "ETHERNETIP_SETTINGS_DEFAULTS",
+    "CTRLX_SETTINGS_DEFAULTS",
+    "CTRLXDATALAYER_SETTINGS_DEFAULTS",
+    "ROS_SETTINGS_DEFAULTS",
+    "ROS_TOPIC_DEFAULTS",
+    "KEBA_SETTINGS_DEFAULTS",
+    "FESTO_SETTINGS_DEFAULTS",
+    "FANUC_SETTINGS_DEFAULTS",
+    "YASKAWA_SETTINGS_DEFAULTS",
+    "STAUBLI_SETTINGS_DEFAULTS",
+    "DENSO_SETTINGS_DEFAULTS",
+    "S7_SETTINGS_DEFAULTS",
+    "KUKA_SETTINGS_DEFAULTS",
+    "KUKARSI_SETTINGS_DEFAULTS",
+    "UNIVERSALROBOTS_SETTINGS_DEFAULTS",
+    "IGUSREBEL_SETTINGS_DEFAULTS",
+    "MITSUBISHI_SETTINGS_DEFAULTS",
+    "UDP_SETTINGS_DEFAULTS",
+    "WEBSOCKETREALTIME_SETTINGS_DEFAULTS",
+    "WINMODY200_SETTINGS_DEFAULTS",
+    "ROBODK_SETTINGS_DEFAULTS",
+    "WANDELBOTSNOVA_SETTINGS_DEFAULTS",
+    "ABB_ROBOTSTUDIO_SETTINGS_DEFAULTS",
+    "PLCSIMADVANCED_SETTINGS_DEFAULTS",
+    "PVI_SETTINGS_DEFAULTS",
+    "CONNECT_INTERFACE_TYPES",
+    "nextInterfaceId",
+    "updateInterface",
+    "interfacePatchOf",
+    "removeInterface",
+    "setActiveInterface",
+    "startDiscovery",
+    "WireDiscoveredSignal",
+    "mapDiscoveredSignal",
+    "toggleSignalSelection",
+    "selectAllSignals",
+    "discoveredSignalName",
+    "isTextDataType",
+    "discoveredSignalWireType",
+    "bindSelectedSignals",
+    "addSignal",
+    "signalUpsertOp",
+    "updateSignal",
+    "removeSignal",
+    "removeSignals",
+    "setSignalRecord",
+    "findSignalInContainer",
+    "SignalBindingRequest",
+    "SignalBindingOutcome",
+    "PLC_BINDING_NEEDS_CONNECT",
+    "applySignalBinding",
+    "validateSignalAddress",
+    "SignalRenameProgress",
+    "SignalDialogSaveRequest",
+    "SignalDialogSaveOutcome",
+    "saveSignalFromDialog",
+    "ConnectConfigPlanBase",
+    "getConnectConfigPlanBase",
+    "isConnectConfigPlanCurrent",
+    "planFillAddressesFromController",
+    "applyFillAddresses",
+    "planAddressTableImportFor",
+    "applyAddressTableImport",
+    "ImportTagTableParams",
+    "importTagTable",
+    "importS7TagTable",
+    "autoMapProtocolOf",
+    "legacyAdoptProtocolOf",
+    "checkAutoMap",
+    "applyAutoMap",
+    "clearAutoMapReport",
+    "reconcileInterfaces",
+    "getReconcileReport",
+    "clearReconcileReports",
+    "ImportSewSymbolTableParams",
+    "importSewSymbolTable",
+    "ImportSewUdpSymbolTableParams",
+    "importSewUdpSymbolTable",
+    "updateMqttTopic",
+    "multiTabImportOps",
+    "importMultiTabTagTable",
+    "ConnectMirrorRule",
+    "ConnectSignalMapping",
+    "mirrorOpsFor",
+    "mappingOpsFor",
+    "fetchMirrors",
+    "putMirrors",
+    "fetchMappings",
+    "putMappings",
+    "ConnectBridgesState",
+    "getConnectBridges",
+    "subscribeConnectBridges",
+    "reloadConnectBridges",
+    "clearConnectBridges",
+    "requestConnectBridgeReveal",
+    "ConfigLoadResult",
+    "ConfigLoadOptions",
+    "fetchInterfacesResult",
+    "fetchBridgesResult",
+    "hasLoadedConnectInterfaces",
+    "getConnectConfigRefreshCount",
+    "getConnectConfigAppliedRevision",
+    "handleConnectConfigPush",
+    "requestConnectConfigRefresh",
+    "ConnectConfigNotice",
+    "getConnectConfigNotice",
+    "subscribeConnectConfigNotice",
+    "holdConnectConfigEditing",
+    "applyHeldConnectConfig",
+    "_setConfigRetryDelaysForTest",
+    "ConnectProfileInfo",
+    "ConnectProfileList",
+    "describeProfileBinding",
+    "fetchProfiles",
+    "saveProfile",
+    "updateProfile",
+    "deleteProfile",
+    "activateProfile",
+    "fetchActiveModel",
+    "ConnectLogEntry",
+    "fetchLogs",
+    "ACTIVE_DOCUMENT_DEBOUNCE_MS",
+    "ConnectPendingActivation",
+    "ConnectActiveDocumentResult",
+    "ConnectActiveDocumentOutcome",
+    "ConnectActiveDocumentRequest",
+    "postActiveDocument",
+    "ConnectActiveDocumentState",
+    "subscribeActiveDocumentState",
+    "getActiveDocumentState",
+    "clearActiveDocumentState",
+    "detectConnectDocumentLease",
+    "installConnectActiveDocumentNotifier",
+    "uninstallConnectActiveDocumentNotifier",
+    "confirmPendingActivation",
+    "_resetConnectStore"
+  ],
+  "bindings": [
+    {
+      "name": "connectWriteDrops",
+      "line": 70,
+      "initial": "export const connectWriteDrops = createStore<{ count: number; cause: 'gate' | 'socket'; at: number }>({ count: 0, cause: 'gate', at: 0 });",
+      "mutableBinding": false,
+      "readers": [
+        "reportConnectWriteDrop"
+      ],
+      "writers": [
+        "reportConnectWriteDrop"
+      ],
+      "reset": []
+    },
+    {
+      "name": "connectWriteResyncResults",
+      "line": 71,
+      "initial": "export const connectWriteResyncResults = createStore<Record<string, string>>({});",
+      "mutableBinding": false,
+      "readers": [],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "writeDropExpiry",
+      "line": 72,
+      "initial": "let writeDropExpiry: ReturnType<typeof setTimeout> | undefined;",
+      "mutableBinding": true,
+      "readers": [
+        "reportConnectWriteDrop"
+      ],
+      "writers": [
+        "reportConnectWriteDrop"
+      ],
+      "reset": []
+    },
+    {
+      "name": "writeResyncTransports",
+      "line": 100,
+      "initial": "const writeResyncTransports = new WeakMap<object, ConnectWriteResyncTransport>();",
+      "mutableBinding": false,
+      "readers": [
+        "setConnectWriteResyncTransport",
+        "getConnectWriteResyncTransport"
+      ],
+      "writers": [
+        "setConnectWriteResyncTransport"
+      ],
+      "reset": []
+    },
+    {
+      "name": "MODEL_MANAGED_INTERFACE_HINT",
+      "line": 212,
+      "initial": "export const MODEL_MANAGED_INTERFACE_HINT =\r\n  'Managed by the model — attach an FMU to a node in the asset editor; realvirtual WEB starts it here.';",
+      "mutableBinding": false,
+      "readers": [],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "LS_KEY_URL",
+      "line": 999,
+      "initial": "const LS_KEY_URL = 'rv-connect-url';",
+      "mutableBinding": false,
+      "readers": [
+        "_readInitialUrl",
+        "hasStoredServerUrl",
+        "setServerUrl",
+        "_mayAdoptFallbackGateway"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "LS_KEY_AUTOCONNECT_OPTOUT",
+      "line": 1006,
+      "initial": "const LS_KEY_AUTOCONNECT_OPTOUT = 'rv-connect-autoconnect-optout';",
+      "mutableBinding": false,
+      "readers": [
+        "hasAutoConnectOptOut",
+        "_setAutoConnectOptOut"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "LS_KEY_USER_CONNECTED",
+      "line": 1015,
+      "initial": "const LS_KEY_USER_CONNECTED = 'rv-connect-user-connected';",
+      "mutableBinding": false,
+      "readers": [
+        "hasUserConnectedBefore",
+        "_recordUserConnected"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "FALLBACK_GATEWAY_URL",
+      "line": 1021,
+      "initial": "export const FALLBACK_GATEWAY_URL = 'http://localhost:5100';",
+      "mutableBinding": false,
+      "readers": [
+        "deriveDefaultGatewayUrl",
+        "defaultGatewayUrl",
+        "_friendlyError",
+        "shouldAdoptFallbackGateway",
+        "connectToServer"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "ORIGIN_MARKER_COOKIE",
+      "line": 1038,
+      "initial": "export const ORIGIN_MARKER_COOKIE = 'rv_connect_origin';",
+      "mutableBinding": false,
+      "readers": [
+        "isServedByConnectOrigin"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_store",
+      "line": 1133,
+      "initial": "const _store = createStore<ConnectSnapshot>({\r\n  leaseId: null,\r\n  serverUrl: _readInitialUrl(),\r\n  state: 'disconnected',\r\n  errorMessage: '',\r\n  serverVersion: '',\r\n  serverBuild: '',\r\n  serverBuildDate: '',\r\n  gatewayUnreachable: false,\r\n  lastStatusUpdate: 0,\r\n  interfaces: [],\r\n  interfaceStatus: {},\r\n  activeProfile: null,\r\n  activeProfileModel: null,\r\n  availableTypes: null,\r\n  activeInterfaceId: null,\r\n  discoveredSignals: [],\r\n  discoveryLoading: false,\r\n  updateSupported: false,\r\n  updateReason: null,\r\n  revealSupported: false,\r\n  autoMapReport: null,\r\n  autoMapBusy: false,\r\n  reconcileReports: {},\r\n  logOpen: false,\r\n  editInterfaceId: null,\r\n});",
+      "mutableBinding": false,
+      "readers": [
+        "<lease subscription>",
+        "subscribeConnectStore",
+        "getConnectSnapshot",
+        "getViewerMode",
+        "isSourceConnectedLive",
+        "canRevealInExplorerNow",
+        "revealInExplorer",
+        "canSilentlyProbeGateway",
+        "setServerUrl",
+        "_gatewayFetch",
+        "_fetchJson",
+        "_postConfigOps",
+        "connectToServer",
+        "queueConnectNewsFetch",
+        "fetchInterfaceTypes",
+        "ensureInterfaceTypes",
+        "getSignalSchema",
+        "getAvailableInterfaceTypes",
+        "disconnectFromServer",
+        "fetchInterfaces",
+        "fetchStatus",
+        "setAllowWebToPlc",
+        "renameSignal",
+        "fetchSignalRenameStatus",
+        "setConnectLogOpen",
+        "requestConnectInterfaceEdit",
+        "fetchDiagnoseStatus",
+        "addInterface",
+        "nextInterfaceId",
+        "updateInterface",
+        "removeInterface",
+        "setActiveInterface",
+        "_discoverBound",
+        "toggleSignalSelection",
+        "selectAllSignals",
+        "bindSelectedSignals",
+        "_ifaceOrThrow",
+        "planFillAddressesFromController",
+        "planAddressTableImportFor",
+        "importTagTable",
+        "_discoverPlcTags",
+        "_autoMapReport",
+        "checkAutoMap",
+        "applyAutoMap",
+        "_applyAutoMapLegacy",
+        "clearAutoMapReport",
+        "reconcileInterfaces",
+        "getReconcileReport",
+        "clearReconcileReports",
+        "importSewSymbolTable",
+        "importSewUdpSymbolTable",
+        "updateMqttTopic",
+        "importMultiTabTagTable",
+        "_loadJsonResult",
+        "handleConnectConfigPush",
+        "requestConnectConfigRefresh",
+        "_runConfigRefresh",
+        "_commitInterfaces",
+        "_configChangesCurrent",
+        "_configTarget",
+        "_isConfigTarget",
+        "postActiveDocument",
+        "_mayNotifyConnect",
+        "_sendActiveDocument",
+        "_flushActiveDocumentOnHide",
+        "_kickConnectFile",
+        "_resetConnectStore"
+      ],
+      "writers": [
+        "<lease subscription>",
+        "revealInExplorer",
+        "setServerUrl",
+        "connectToServer",
+        "fetchInterfaceTypes",
+        "disconnectFromServer",
+        "fetchStatus",
+        "setConnectLogOpen",
+        "requestConnectInterfaceEdit",
+        "fetchDiagnoseStatus",
+        "addInterface",
+        "removeInterface",
+        "setActiveInterface",
+        "_discoverBound",
+        "toggleSignalSelection",
+        "selectAllSignals",
+        "bindSelectedSignals",
+        "checkAutoMap",
+        "applyAutoMap",
+        "_applyAutoMapLegacy",
+        "clearAutoMapReport",
+        "reconcileInterfaces",
+        "clearReconcileReports",
+        "importSewUdpSymbolTable",
+        "_commitInterfaces",
+        "_sendActiveDocument",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "lastLeaseAllowed",
+      "line": 1161,
+      "initial": "let lastLeaseAllowed = connectModelValuesAllowed();",
+      "mutableBinding": true,
+      "readers": [
+        "<lease subscription>"
+      ],
+      "writers": [
+        "<lease subscription>"
+      ],
+      "reset": []
+    },
+    {
+      "name": "lastLeaseReadable",
+      "line": 1162,
+      "initial": "let lastLeaseReadable = connectModelValuesReadable();",
+      "mutableBinding": true,
+      "readers": [
+        "<lease subscription>"
+      ],
+      "writers": [
+        "<lease subscription>"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_configWriteHook",
+      "line": 1508,
+      "initial": "let _configWriteHook: ConfigWriteHook | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "_gatewayFetch"
+      ],
+      "writers": [
+        "setConnectConfigWriteHook"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_refused",
+      "line": 1519,
+      "initial": "const _refused = (err: unknown): boolean => (err as Error)?.name === 'ConnectConfigWriteRefusedError';",
+      "mutableBinding": false,
+      "readers": [
+        "_postConfigOps",
+        "renameSignal"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONNECT_ERROR_MESSAGES",
+      "line": 1552,
+      "initial": "const CONNECT_ERROR_MESSAGES: Readonly<Record<string, ConnectErrorFormatter>> = {\r\n  'lease-required': () =>\r\n    'CONNECT is controlled by another browser tab - close that tab or wait until it releases CONNECT, then try again.',\r\n  LICENSE_REQUIRED: () =>\r\n    'This gateway needs a license before it serves signals - register it under License in CONNECT Settings (gear icon).',\r\n  SIGNAL_LIMIT_REACHED: (body) => {\r\n    const limit = [body.limit, body.maxSignals].find((value) => Number.isFinite(value));\r\n    const inUse = [body.admittedSignals, body.admitted, body.inUse]\r\n      .find((value) => Number.isFinite(value));\r\n    // A rejected bind knows how many names it asked for, so say it: admission is all-or-nothing,\r\n    // and \"27 selected, 20 free\" is the only phrasing that tells the operator nothing was bound\r\n    // and by how much to trim. Requests without that count keep the older, shorter copy.\r\n    const requested = [body.requestedSignals, body.rejected?.length]\r\n      .find((value) => Number.isFinite(value));\r\n    if (limit !== undefined && inUse !== undefined && requested !== undefined) {\r\n      const free = Math.max(0, limit - inUse);\r\n      return `Signal limit reached: ${requested} new signals selected, only ${free} of ${limit} free`\r\n        + ' - upgrade the license or select fewer.';\r\n    }\r\n    return limit !== undefined && inUse !== undefined\r\n      ? `Signal limit reached (${inUse} of ${limit} in use) - upgrade or remove signals.`\r\n      : 'Signal limit reached - upgrade or remove signals.';\r\n  },\r\n};",
+      "mutableBinding": false,
+      "readers": [
+        "humanizeConnectError"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONNECT_WORKER_STATUS_LABELS",
+      "line": 1586,
+      "initial": "const CONNECT_WORKER_STATUS_LABELS: Readonly<Record<string, string>> = {\r\n  SignalLimitExceeded: 'Signal limit',\r\n};",
+      "mutableBinding": false,
+      "readers": [
+        "humanizeConnectWorkerStatus"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONFIG_REVISION_HEADER",
+      "line": 1641,
+      "initial": "export const CONFIG_REVISION_HEADER = 'X-Config-Revision';",
+      "mutableBinding": false,
+      "readers": [
+        "readConfigRevision"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONFIG_INSTANCE_HEADER",
+      "line": 1642,
+      "initial": "export const CONFIG_INSTANCE_HEADER = 'X-Config-Instance';",
+      "mutableBinding": false,
+      "readers": [
+        "readConfigRevision"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONNECT_CONFIG_CONFLICT_MESSAGE",
+      "line": 1714,
+      "initial": "export const CONNECT_CONFIG_CONFLICT_MESSAGE =\r\n  'The CONNECT configuration was changed elsewhere (another tab, the tray or an AI tool) since it was '\r\n  + 'loaded. Nothing was saved. The current configuration has been reloaded — check it and save again.';",
+      "mutableBinding": false,
+      "readers": [
+        "ConnectConfigConflictError"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONNECT_OPS_REQUIRED_MESSAGE",
+      "line": 1719,
+      "initial": "export const CONNECT_OPS_REQUIRED_MESSAGE =\r\n  'This needs a newer realvirtual CONNECT (configuration write core, POST /config/ops) — update CONNECT and try again.';",
+      "mutableBinding": false,
+      "readers": [
+        "applyConnectConfigOps",
+        "_applyPlanOps"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONNECT_CONFIG_OUTCOME_UNKNOWN_MESSAGE",
+      "line": 1745,
+      "initial": "export const CONNECT_CONFIG_OUTCOME_UNKNOWN_MESSAGE =\r\n  'Result unknown: the answer from CONNECT broke off, so it is not known whether the change was saved. '\r\n  + 'The current configuration has been reloaded — check it before saving again.';",
+      "mutableBinding": false,
+      "readers": [
+        "ConnectConfigOutcomeUnknownError"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "CONNECT_PLAN_STALE_MESSAGE",
+      "line": 1768,
+      "initial": "export const CONNECT_PLAN_STALE_MESSAGE =\r\n  'The CONNECT configuration changed since this preview was computed (or another gateway is connected). '\r\n  + 'Nothing was saved — compute the preview again and check it.';",
+      "mutableBinding": false,
+      "readers": [
+        "ConnectConfigPlanStaleError"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_interfacesRevision",
+      "line": 1782,
+      "initial": "let _interfacesRevision: ConnectConfigRevision | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "getConnectConfigRevisions",
+        "_expectedRevision",
+        "_advanceRevisions",
+        "applyConnectConfigOps",
+        "getConnectConfigPlanBase",
+        "importMultiTabTagTable"
+      ],
+      "writers": [
+        "_advanceRevisions",
+        "_commitInterfaces",
+        "_markInterfacesWritten",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_bridgesRevision",
+      "line": 1783,
+      "initial": "let _bridgesRevision: ConnectConfigRevision | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "getConnectConfigRevisions",
+        "_expectedRevision",
+        "_advanceRevisions"
+      ],
+      "writers": [
+        "_advanceRevisions",
+        "_commitBridges",
+        "_setBridgesLocal",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_opsSupport",
+      "line": 1785,
+      "initial": "let _opsSupport: boolean | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "getConnectOpsSupport",
+        "_postConfigOps",
+        "_recoverRename",
+        "_renameStep",
+        "saveSignalFromDialog",
+        "applyAutoMap"
+      ],
+      "writers": [
+        "_postConfigOps",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "OPS_KNOWN_CODES",
+      "line": 1807,
+      "initial": "const OPS_KNOWN_CODES = new Set([\r\n  'revision-conflict', 'ops-rejected', 'invalid-request', 'payload-too-large', 'unsupported-charset', 'CONFIG_BUSY',\r\n]);",
+      "mutableBinding": false,
+      "readers": [
+        "_postConfigOps"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "HEALTH_TIMEOUT_MS",
+      "line": 2086,
+      "initial": "const HEALTH_TIMEOUT_MS = 5000;",
+      "mutableBinding": false,
+      "readers": [
+        "_friendlyError",
+        "fetchGatewayHealth"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "hasFetchedConnectThisSession",
+      "line": 2227,
+      "initial": "let hasFetchedConnectThisSession = false;",
+      "mutableBinding": true,
+      "readers": [
+        "queueConnectNewsFetch"
+      ],
+      "writers": [
+        "queueConnectNewsFetch",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "connectNewsFetchInFlight",
+      "line": 2228,
+      "initial": "let connectNewsFetchInFlight = false;",
+      "mutableBinding": true,
+      "readers": [
+        "queueConnectNewsFetch"
+      ],
+      "writers": [
+        "queueConnectNewsFetch",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "_interfaceTypesUnsupported",
+      "line": 2245,
+      "initial": "let _interfaceTypesUnsupported = false;",
+      "mutableBinding": true,
+      "readers": [
+        "ensureInterfaceTypes"
+      ],
+      "writers": [
+        "connectToServer",
+        "fetchInterfaceTypes"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_interfaceTypesFetchInFlight",
+      "line": 2247,
+      "initial": "let _interfaceTypesFetchInFlight = false;",
+      "mutableBinding": true,
+      "readers": [
+        "ensureInterfaceTypes"
+      ],
+      "writers": [
+        "fetchInterfaceTypes"
+      ],
+      "reset": []
+    },
+    {
+      "name": "STATUS_FAIL_THRESHOLD",
+      "line": 2449,
+      "initial": "const STATUS_FAIL_THRESHOLD = 3;",
+      "mutableBinding": false,
+      "readers": [
+        "fetchStatus"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_statusFailCount",
+      "line": 2450,
+      "initial": "let _statusFailCount = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "fetchStatus"
+      ],
+      "writers": [
+        "connectToServer",
+        "disconnectFromServer",
+        "fetchStatus",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "_statusGeneration",
+      "line": 2457,
+      "initial": "let _statusGeneration = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "fetchStatus"
+      ],
+      "writers": [
+        "setServerUrl",
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "PLC_BINDING_NEEDS_CONNECT",
+      "line": 4099,
+      "initial": "export const PLC_BINDING_NEEDS_CONNECT =\r\n  'Connect to realvirtual CONNECT to bind this signal — PLC addresses live in the gateway, not in the model.';",
+      "mutableBinding": false,
+      "readers": [],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "ADDRESS_VALIDATE_CONCURRENCY",
+      "line": 4498,
+      "initial": "const ADDRESS_VALIDATE_CONCURRENCY = 6;",
+      "mutableBinding": false,
+      "readers": [
+        "planAddressTableImportFor"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_autoMapDiscovery",
+      "line": 4637,
+      "initial": "const _autoMapDiscovery = new Map<string, DiscoveredPlcTag[]>();",
+      "mutableBinding": false,
+      "readers": [
+        "_discoverPlcTags",
+        "_autoMapReport",
+        "_resetConnectStore"
+      ],
+      "writers": [
+        "_discoverPlcTags",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "BRIDGES_EMPTY",
+      "line": 5241,
+      "initial": "const BRIDGES_EMPTY: ConnectBridgesState = { mirrors: null, mappings: null, supported: false, loaded: false, revealKey: null };",
+      "mutableBinding": false,
+      "readers": [
+        "_bridges",
+        "clearConnectBridges"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_bridges",
+      "line": 5242,
+      "initial": "let _bridges: ConnectBridgesState = BRIDGES_EMPTY;",
+      "mutableBinding": true,
+      "readers": [
+        "putMirrors",
+        "putMappings",
+        "_setBridges",
+        "getConnectBridges",
+        "clearConnectBridges",
+        "requestConnectBridgeReveal",
+        "_bridgesEqual"
+      ],
+      "writers": [
+        "_setBridges"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_bridgeListeners",
+      "line": 5243,
+      "initial": "const _bridgeListeners = new Set<() => void>();",
+      "mutableBinding": false,
+      "readers": [
+        "_setBridges",
+        "subscribeConnectBridges"
+      ],
+      "writers": [
+        "subscribeConnectBridges"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_bridgesInFlight",
+      "line": 5244,
+      "initial": "let _bridgesInFlight: Promise<void> | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "reloadConnectBridges"
+      ],
+      "writers": [
+        "_reloadAfterConflict",
+        "_refreshAfterOps",
+        "reloadConnectBridges",
+        "clearConnectBridges",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_bridgesGeneration",
+      "line": 5245,
+      "initial": "let _bridgesGeneration = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "reloadConnectBridges"
+      ],
+      "writers": [
+        "clearConnectBridges"
+      ],
+      "reset": []
+    },
+    {
+      "name": "CONFIG_RETRY_DELAYS_MS",
+      "line": 5383,
+      "initial": "const CONFIG_RETRY_DELAYS_MS: readonly number[] = [1000, 2000, 5000];",
+      "mutableBinding": false,
+      "readers": [
+        "_configRetryDelays",
+        "_setConfigRetryDelaysForTest"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_configRetryDelays",
+      "line": 5384,
+      "initial": "let _configRetryDelays: readonly number[] = CONFIG_RETRY_DELAYS_MS;",
+      "mutableBinding": true,
+      "readers": [
+        "_runConfigRefresh"
+      ],
+      "writers": [
+        "_setConfigRetryDelaysForTest"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_configInstance",
+      "line": 5385,
+      "initial": "let _configInstance: string | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "handleConnectConfigPush"
+      ],
+      "writers": [
+        "_runConfigRefresh",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configApplied",
+      "line": 5386,
+      "initial": "let _configApplied = -1;",
+      "mutableBinding": true,
+      "readers": [
+        "getConnectConfigAppliedRevision",
+        "handleConnectConfigPush"
+      ],
+      "writers": [
+        "_runConfigRefresh",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configWanted",
+      "line": 5387,
+      "initial": "let _configWanted: ConfigDemand | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "handleConnectConfigPush",
+        "_runConfigRefresh"
+      ],
+      "writers": [
+        "handleConnectConfigPush",
+        "_runConfigRefresh",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configForce",
+      "line": 5388,
+      "initial": "let _configForce = false;",
+      "mutableBinding": true,
+      "readers": [
+        "_runConfigRefresh"
+      ],
+      "writers": [
+        "<lease subscription>",
+        "requestConnectConfigRefresh",
+        "_runConfigRefresh",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configEpoch",
+      "line": 5390,
+      "initial": "let _configEpoch = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "_kickConfigRefresh",
+        "_runConfigRefresh",
+        "_configTarget",
+        "_isConfigTarget"
+      ],
+      "writers": [
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configRunningEpoch",
+      "line": 5392,
+      "initial": "let _configRunningEpoch = -1;",
+      "mutableBinding": true,
+      "readers": [
+        "_kickConfigRefresh",
+        "_runConfigRefresh"
+      ],
+      "writers": [
+        "_runConfigRefresh"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_configAbort",
+      "line": 5393,
+      "initial": "let _configAbort: AbortController | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "_runConfigRefresh",
+        "_resetConfigRefresh"
+      ],
+      "writers": [
+        "_runConfigRefresh",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configRetryTimer",
+      "line": 5394,
+      "initial": "let _configRetryTimer: ReturnType<typeof setTimeout> | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "_resetConfigRefresh"
+      ],
+      "writers": [
+        "_configRetryWait",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configRetryWake",
+      "line": 5395,
+      "initial": "let _configRetryWake: (() => void) | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "_resetConfigRefresh"
+      ],
+      "writers": [
+        "_configRetryWait",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configRefreshCount",
+      "line": 5396,
+      "initial": "let _configRefreshCount = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "getConnectConfigRefreshCount"
+      ],
+      "writers": [
+        "_runConfigRefresh",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_configSeq",
+      "line": 5398,
+      "initial": "let _configSeq = 0;",
+      "mutableBinding": true,
+      "readers": [],
+      "writers": [
+        "<lease subscription>",
+        "fetchInterfaces",
+        "reloadConnectBridges",
+        "_runConfigRefresh",
+        "_markInterfacesWritten",
+        "_setBridgesLocal"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_interfacesWrittenSeq",
+      "line": 5399,
+      "initial": "let _interfacesWrittenSeq = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "_offerLoadedConfig",
+        "_commitInterfaces",
+        "_reconcileHeldConfig"
+      ],
+      "writers": [
+        "<lease subscription>",
+        "_commitInterfaces",
+        "_markInterfacesWritten"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_interfacesLoaded",
+      "line": 5400,
+      "initial": "let _interfacesLoaded = false;",
+      "mutableBinding": true,
+      "readers": [
+        "hasLoadedConnectInterfaces"
+      ],
+      "writers": [
+        "<lease subscription>",
+        "connectToServer",
+        "handleConnectConfigPush",
+        "requestConnectConfigRefresh",
+        "_runConfigRefresh",
+        "_commitInterfaces",
+        "_resetConfigRefresh"
+      ],
+      "reset": [
+        "_resetConfigRefresh"
+      ]
+    },
+    {
+      "name": "_bridgesWrittenSeq",
+      "line": 5402,
+      "initial": "let _bridgesWrittenSeq = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "_offerLoadedConfig",
+        "_commitBridges",
+        "_reconcileHeldConfig"
+      ],
+      "writers": [
+        "_commitBridges",
+        "_setBridgesLocal"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_configEditHolds",
+      "line": 5684,
+      "initial": "let _configEditHolds = 0;",
+      "mutableBinding": true,
+      "readers": [
+        "_offerLoadedConfig",
+        "holdConnectConfigEditing"
+      ],
+      "writers": [
+        "holdConnectConfigEditing"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_configHeld",
+      "line": 5685,
+      "initial": "let _configHeld: LoadedConfig | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "_reconcileHeldConfig",
+        "applyHeldConnectConfig"
+      ],
+      "writers": [
+        "_offerLoadedConfig",
+        "_reconcileHeldConfig",
+        "_clearHeldConfig",
+        "applyHeldConnectConfig"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_configNotice",
+      "line": 5689,
+      "initial": "let _configNotice: ConnectConfigNotice = { pending: false };",
+      "mutableBinding": true,
+      "readers": [
+        "_offerLoadedConfig",
+        "_clearHeldConfig",
+        "getConnectConfigNotice",
+        "applyHeldConnectConfig"
+      ],
+      "writers": [
+        "_setConfigNotice"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_configNoticeListeners",
+      "line": 5690,
+      "initial": "const _configNoticeListeners = new Set<() => void>();",
+      "mutableBinding": false,
+      "readers": [
+        "_setConfigNotice",
+        "subscribeConnectConfigNotice"
+      ],
+      "writers": [
+        "subscribeConnectConfigNotice"
+      ],
+      "reset": []
+    },
+    {
+      "name": "ACTIVE_DOCUMENT_ROUTE",
+      "line": 5854,
+      "initial": "const ACTIVE_DOCUMENT_ROUTE = '/project/active-document';",
+      "mutableBinding": false,
+      "readers": [
+        "postActiveDocument",
+        "_flushActiveDocumentOnHide"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "ACTIVE_DOCUMENT_DEBOUNCE_MS",
+      "line": 5861,
+      "initial": "export const ACTIVE_DOCUMENT_DEBOUNCE_MS = 400;",
+      "mutableBinding": false,
+      "readers": [
+        "_activeDocumentDebounce"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_activeDocStore",
+      "line": 6018,
+      "initial": "const _activeDocStore = createStore<ConnectActiveDocumentState>({\r\n  pending: null,\r\n  confirming: false,\r\n  mismatch: null,\r\n  writeBackError: null,\r\n});",
+      "mutableBinding": false,
+      "readers": [
+        "subscribeActiveDocumentState",
+        "getActiveDocumentState",
+        "clearActiveDocumentState",
+        "_sendActiveDocument",
+        "_writeBackCreatedRef",
+        "confirmPendingActivation"
+      ],
+      "writers": [
+        "clearActiveDocumentState",
+        "_sendActiveDocument",
+        "_writeBackCreatedRef",
+        "confirmPendingActivation"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_activeDocumentUnsupported",
+      "line": 6064,
+      "initial": "let _activeDocumentUnsupported = false;",
+      "mutableBinding": true,
+      "readers": [
+        "_mayNotifyConnect"
+      ],
+      "writers": [
+        "setServerUrl",
+        "disconnectFromServer",
+        "_sendActiveDocument",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "_writingBackCreatedRef",
+      "line": 6067,
+      "initial": "let _writingBackCreatedRef = false;",
+      "mutableBinding": true,
+      "readers": [
+        "_onProjectChanged"
+      ],
+      "writers": [
+        "_writeBackCreatedRef",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "_activeDocumentGuard",
+      "line": 6069,
+      "initial": "const _activeDocumentGuard = createGenerationGuard();",
+      "mutableBinding": false,
+      "readers": [
+        "_sendActiveDocument",
+        "_resetConnectStore"
+      ],
+      "writers": [
+        "_sendActiveDocument",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "_activeDocumentDebounce",
+      "line": 6071,
+      "initial": "const _activeDocumentDebounce = createTrailingEdgeDebounce<void>(\r\n  ACTIVE_DOCUMENT_DEBOUNCE_MS,\r\n  () => { void _sendActiveDocument({}); },\r\n);",
+      "mutableBinding": false,
+      "readers": [
+        "_onProjectChanged",
+        "_flushActiveDocumentOnHide",
+        "_onOpenDocumentChanged",
+        "uninstallConnectActiveDocumentNotifier",
+        "confirmPendingActivation",
+        "_resetConnectStore"
+      ],
+      "writers": [
+        "_onProjectChanged",
+        "_flushActiveDocumentOnHide",
+        "_onOpenDocumentChanged",
+        "uninstallConnectActiveDocumentNotifier",
+        "confirmPendingActivation",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "_onPageHide",
+      "line": 6205,
+      "initial": "const _onPageHide = (): void => { _flushActiveDocumentOnHide(); };",
+      "mutableBinding": false,
+      "readers": [
+        "installConnectActiveDocumentNotifier",
+        "uninstallConnectActiveDocumentNotifier"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_onVisibilityChange",
+      "line": 6206,
+      "initial": "const _onVisibilityChange = (): void => {\r\n  if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {\r\n    _flushActiveDocumentOnHide();\r\n  }\r\n};",
+      "mutableBinding": false,
+      "readers": [
+        "installConnectActiveDocumentNotifier",
+        "uninstallConnectActiveDocumentNotifier"
+      ],
+      "writers": [],
+      "reset": []
+    },
+    {
+      "name": "_notifierInstalled",
+      "line": 6212,
+      "initial": "let _notifierInstalled = false;",
+      "mutableBinding": true,
+      "readers": [
+        "installConnectActiveDocumentNotifier",
+        "uninstallConnectActiveDocumentNotifier"
+      ],
+      "writers": [
+        "installConnectActiveDocumentNotifier",
+        "uninstallConnectActiveDocumentNotifier"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_unsubscribeDocumentView",
+      "line": 6213,
+      "initial": "let _unsubscribeDocumentView: (() => void) | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "uninstallConnectActiveDocumentNotifier"
+      ],
+      "writers": [
+        "installConnectActiveDocumentNotifier",
+        "uninstallConnectActiveDocumentNotifier"
+      ],
+      "reset": []
+    },
+    {
+      "name": "_fileSync",
+      "line": 6216,
+      "initial": "let _fileSync: typeof import('./connect-file-sync') | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "disconnectFromServer",
+        "_kickConnectFile",
+        "installConnectActiveDocumentNotifier",
+        "_resetConnectStore"
+      ],
+      "writers": [
+        "_kickConnectFile",
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ]
+    },
+    {
+      "name": "_scoped",
+      "line": 6217,
+      "initial": "let _scoped: { url: string; v: boolean } | null = null;",
+      "mutableBinding": true,
+      "readers": [
+        "_kickConnectFile"
+      ],
+      "writers": [
+        "disconnectFromServer",
+        "_kickConnectFile",
+        "_resetConnectStore"
+      ],
+      "reset": [
+        "disconnectFromServer",
+        "_resetConnectStore"
+      ]
+    }
+  ],
+  "note": "Pre-split reader/writer/reset inventory. Original line numbers and initializer text; writers include binding assignments and known store/collection/lifecycle mutators. All bindings are owned by connect-state.ts.",
+  "hooks": [
+    "_runConfigRefresh",
+    "_kickConnectFile",
+    "_sendActiveDocument"
+  ],
+  "restContext": "connect-config-ops installs transport, store, config-write-hook access, error constructor and formatter in the existing REST leaf at module load; no runtime REST -> state import.",
+  "files": [
+    {
+      "file": "scripts/lib/source-text-guards.mjs",
+      "lines": 175
+    },
+    {
+      "file": "src/core/hmi/connect-store.ts",
+      "lines": 196
+    },
+    {
+      "file": "src/core/hmi/connect-state.ts",
+      "lines": 2167
+    },
+    {
+      "file": "src/core/hmi/connect-types.ts",
+      "lines": 1465
+    },
+    {
+      "file": "src/core/hmi/connect-rest.ts",
+      "lines": 145
+    },
+    {
+      "file": "src/core/hmi/connect-config-ops.ts",
+      "lines": 1094
+    },
+    {
+      "file": "src/core/hmi/connect-signal-ops.ts",
+      "lines": 1038
+    },
+    {
+      "file": "src/core/hmi/connect-profiles.ts",
+      "lines": 612
+    },
+    {
+      "file": "tests/helpers/connect-store-sources.ts",
+      "lines": 21
+    },
+    {
+      "file": "tests/connect-config-writers-hooked.node.test.ts",
+      "lines": 80
+    },
+    {
+      "file": "tests/connect-settings-defaults-contract.node.test.ts",
+      "lines": 113
+    },
+    {
+      "file": "tests/connect-license-ui.test.tsx",
+      "lines": 251
+    },
+    {
+      "file": "tests/historian-trend-plugin.test.ts",
+      "lines": 85
+    },
+    {
+      "file": "tests/ai-prompt-stream.test.ts",
+      "lines": 158
+    },
+    {
+      "file": "tests/ai-prompt-health-refresh.test.ts",
+      "lines": 100
+    },
+    {
+      "file": "tests/LicenseSection.test.tsx",
+      "lines": 261
+    },
+    {
+      "file": "tests/license-store.test.ts",
+      "lines": 357
+    },
+    {
+      "file": "tests/fixtures/source-text-guard-inventory.json",
+      "lines": 1583
+    },
+    {
+      "file": "tests/fixtures/connect-store-state-map.json",
+      "lines": 1606
+    }
+  ],
+  "sourceBytes": {
+    "beforeStoreAndRest": 279263,
+    "afterSevenModules": 298331,
+    "plumbingOverhead": 19068,
+    "bundleBudgetMeasured": false
+  },
+  "verification": {
+    "exports": 278,
+    "typeExports": 95,
+    "unchangedNamedDeclarations": 434,
+    "writerMutationFiles": 24,
+    "forbiddenWriterMutationsPerFile": 2,
+    "inventoryGuards": 94,
+    "partialMockTargetsWithoutCycles": 128,
+    "typecheck": "Only the two known missing ../../realvirtual-Connect~/tools/* modules.",
+    "vitestRun": false,
+    "runtimeComparison": "Initial state, URL invalidation, interface load, config ops, edit hold release, notifier installation/cleanup, disconnect and reset match the original."
+  }
+}

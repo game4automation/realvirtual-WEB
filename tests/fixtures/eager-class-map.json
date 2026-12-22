@@ -1,0 +1,2624 @@
+{
+  "$note": "plan-2641 P2: eager class map for public modules (src/**, npm:*, other:*). Ordered rules, the first match wins. Classes: stays (needed before any trigger or by every model), existing-seam (seam exists today), new-seam (catalog number of plan-2598 still to be built), dead-or-duplicate. Per-file new-seam rules come from the measured seam groups (messung/seam-groups.json, run 20261204-192930-p2641-eager-source): the module is no longer reachable from src/main.ts when the seam takes all its edges. Private patterns live only in the Private repo (eager-class-map.private.json). Guard: tests/eager-class-map.node.test.ts. plan-2667 activates standard behaviors by component payload and diagnostics by scene:ready; no model-name trigger.",
+  "catalog": [
+    "2.0",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4a",
+    "2.4b",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "features.define"
+  ],
+  "$catalogDescriptions": {},
+  "rules": [
+    {
+      "pattern": "src/core/engine/rv-node-id-seed.mjs",
+      "class": "stays",
+      "reason": "Deterministic node identity seeding is needed by the decode of every GLB (contract-node-identity rules 2-4; plan-2656 P3)."
+    },
+    {
+      "pattern": "src/core/engine/rv-node-path-rewrite.mjs",
+      "class": "stays",
+      "reason": "Stored-reference reading and migration are needed by the decode of every GLB (contract-node-identity rules 2-4; plan-2656 P3)."
+    },
+    {
+      "pattern": "src/core/engine/rv-reference-migration.mjs",
+      "class": "stays",
+      "reason": "Stored-reference migration is needed by the decode of every GLB (contract-node-identity rules 2-4; plan-2656 P3)."
+    },
+    {
+      "pattern": "src/core/engine/rv-string-constraints.mjs",
+      "class": "stays",
+      "reason": "Component registry/schema string constraints are needed by the decode of every GLB (plan-2656 P3)."
+    },
+    {
+      "pattern": "src/behaviors/Turntable.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Loads through its component:<Type> feature body before bake (plan-2667); no filename binding."
+    },
+    {
+      "pattern": "src/behaviors/ChainTransfer.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Loads through its component:<Type> feature body before bake (plan-2667); no filename binding."
+    },
+    {
+      "pattern": "src/behaviors/Conveyor.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Loads through its component:<Type> feature body before bake (plan-2667); no filename binding."
+    },
+    {
+      "pattern": "src/behaviors/Source.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Loads through its component:<Type> feature body before bake (plan-2667); no filename binding."
+    },
+    {
+      "pattern": "src/behaviors/OverheadConveyor.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Loads through its component:<Type> feature body before bake (plan-2667); no filename binding."
+    },
+    {
+      "pattern": "src/behaviors/Sink.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Loads through its component:<Type> feature body before bake (plan-2667); no filename binding."
+    },
+    {
+      "pattern": "src/behaviors/PickPlaceStationExample.ts",
+      "class": "dead-or-duplicate",
+      "reason": "Opt-in example outside startup discovery (plan-2667 A4)."
+    },
+    {
+      "pattern": "src/behaviors/_shared/turntable-snapshot.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/behaviors/_shared/conveyor-snapshot.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/behaviors/_shared/source-des-arrival.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/behaviors/_shared/chain-transfer-snapshot.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/behaviors/_shared/turntable-angle-math.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/behaviors/_shared/drive-des.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/behaviors/_shared/transit-snapshot-validation.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/behaviors/_shared/conveyor-lane-seam.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/core/engine/rv-physics2d-registry.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/plugins/models/DemoRealvirtualWeb/model-options.ts",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Standard behavior: moves to the existing component:<Type> activation once the library parts that bind it by GLB file name today (PalletHandling conveyors, Turntable, ChainTransfer, AGV) carry the component in rv_extras (GLB = SSOT, Thomas 05.12.2026; follow-up plan to plan-2656)"
+    },
+    {
+      "pattern": "src/core/engine/rv-movement-authority*.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "§6 Movement-Authority: AGV/fleet traffic control, only for models with Agv/Path components (component:Agv), shared by DES and the continuous kernel"
+    },
+    {
+      "pattern": "src/behaviors/Agv.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "§6 Agv behaviour: only for models with Agv components"
+    },
+    {
+      "pattern": "src/core/fleet/**",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "§6 Fleet: only for models with fleet components"
+    },
+    {
+      "pattern": "src/core/planning/**",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "§6 Planning: planning parameters/scenarios are a feature (mode:/command:), not needed before a trigger"
+    },
+    {
+      "pattern": "src/core/aas/**",
+      "class": "new-seam",
+      "seam": "2.9",
+      "reason": "AAS source parser: importer/parser registry (2.9), not needed before an AAS link is used"
+    },
+    {
+      "pattern": "src/core/import/rv-plc-automap.ts",
+      "class": "new-seam",
+      "seam": "2.9",
+      "reason": "PLC automap parser: importer/parser registry (2.9)"
+    },
+    {
+      "pattern": "src/core/import/s7-tag-table.ts",
+      "class": "new-seam",
+      "seam": "2.9",
+      "reason": "S7 tag table parser: importer/parser registry (2.9)"
+    },
+    {
+      "pattern": "src/core/share/**",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Share plugin and its session/upload code: a feature started by a command or a share link"
+    },
+    {
+      "pattern": "src/core/diagnostics/diagnose-command-descriptors.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/drop-detection-settings-store.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/drive-axis-math.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/drive-drag-driver.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/drive-gizmo-source.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/ribbon/ribbon-dancer-math.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/ribbon/ribbon-geometry.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/ribbon/ribbon-sag-math.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/ribbon/ribbon-tension-math.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/ribbon/ribbon-winder-math.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-agent-eye-follow-source.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-agent-eye-gizmo.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-agent-eye.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-box-collider.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-chain-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-chain-path.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-chain.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-connect-signal.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-connection-hold.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-contact-geometry.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-doc-node-map.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/engine/rv-drive-lookup.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-drive-pulse-encoder.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-drive-utils.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-drives-playback.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-drop-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-emergency-button3d.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-energy-chain-assign.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-energy-chain-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-energy-chain-path.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-energy-chain.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-eye-channels.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-follow-source.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-free-body.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-gizmo-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-gizmo-material-cache.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-glb-flatten.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/engine/rv-grip-candidates.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-grip-target.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-grip.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-group-component.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-handle-switch3d.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-idmask-grouping.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-ik-path-target.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ik-path.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ik-target.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ik-tool-change-configuration.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-instance-scope-component.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-kinematic-logical-parents.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-kinematic-registry.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-lamp-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-lamp.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-laser-scanner.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-load-memory-budget.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-locomotion-policy-component.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-machining-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-machining-registry.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-machining-tool.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-machining-volume.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-metadata.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-model-root.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-collider-template.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-data-access.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-dissolve.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-lifecycle-hooks.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-manipulation.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-pusher.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-reconciler.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-mu-switcher.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-offscreen-capture.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-path-network-ops.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-path-network-validate.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-path-stub-dock.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-path-trace-sources.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-path-trace.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-physics-constants.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-physics-zone.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-physics-zone2d.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-pipe.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-point-consumers.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-preplaced-mus.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-processing-unit.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-pump.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-push-button3d.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-rangefinder.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ray-scan.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ray-scene-query.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ray-target.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-replay-recording.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ribbon-band-mesh.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ribbon-dancer.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ribbon-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ribbon-path.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ribbon-roller.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ribbon-tension-overlay.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-ribbon-winder.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-robot-follower-warning.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-robot-ik.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-robot-mount-resolve.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-runtime-clone-replicas.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-runtime-clone.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-safety-door.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-scene-button-base.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-scene-button-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-scene-button-moveable.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-scene-button-wrapper.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-screen-space-scale.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-script-host.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-script-sandbox.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-sensor-data-store.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-sign-unity-size.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-signal-connector-link.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-signal-convert-core.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-sink.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-source-marker.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-source-random.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-source.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-tank.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-tool-seat.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-tooltip-component.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-transport-guided.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-transport-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-transport-stopper.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-web-component-registry.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/engine/rv-web-diagnostics.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-web-error.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-web-label-manager.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/engine/rv-web-visibility.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/hmi/AgentEyeMonitorBadge.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/AgentEyeMonitorPanel.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/AiActivityOverlay.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/AiBridgeGate.tsx",
+      "class": "new-seam",
+      "seam": "2.13",
+      "reason": "Settings tab / activity bar entry; reachable only through ActivityBar.tsx or SettingsPanel.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/AnnotationEditModal.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/AnnotationPanel.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/AskAiButton.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/AutoQualityDialog.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/BottomBar.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/ClippingPanel.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/CommercialFeatureNotice.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/CommissioningTrustBanner.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/ConnectNoDataNotice.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/ConnectWriteGateNotice.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/ContextMenuLayer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/GPUWarningBanner.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/HierarchyCategoryChips.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/HierarchyNodeRow.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/HistorianTrendPanel.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/IKTargetQuickEdit.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/InstructionLayer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/KeyBadgeLayer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/KpiBar.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/LazyReferencePickerRow.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/MachineControlPanel.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/MaintenanceMessages.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/MaintenancePanel.tsx",
+      "class": "new-seam",
+      "seam": "2.8",
+      "reason": "Exclusive mode in the messages slot; reachable only through MessagePanel.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/MeasurementPanel.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/MessagePanel.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/MobileSelectionSheet.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/MultiuserButton.tsx",
+      "class": "new-seam",
+      "seam": "2.13",
+      "reason": "Settings tab / activity bar entry; reachable only through ActivityBar.tsx or SettingsPanel.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/NewsDialogHost.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/OmniverseStatusOverlay.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/PartLink.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/ReorderableList.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/SearchAiDialog.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/SensorHistoryPanel.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/SharedViewBanner.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/SigWarningBanner.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/SignalBrowser.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/StorageNoticeBanner.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/TileCard.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/chunk-row-labels.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/connect-no-data-watch.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/connect-options-window-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/connect-staleness.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/connect-stream.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/connect-window-openers.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/connect-write-refused-inputs.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/connect-write-seat-refusal.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/context-toolbar-store.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/des-experiment-window.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/des-plc-commands.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/des-run-commands.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/des-run-settings-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/hierarchy-badge-components.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/hierarchy-reference-open.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/hierarchy-rows.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/historian-chart-options.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/key-badge-store.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/linkify-answer.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/maintenance-document-link.ts",
+      "class": "new-seam",
+      "seam": "2.8",
+      "reason": "Exclusive mode in the messages slot; reachable only through MessagePanel.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/maintenance-progress-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/message-panel-store.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/node-link-drag-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/point-delete-view.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/rv-aaslink-aasid-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-asset-socket-field.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-blockage-budget-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-box-collider-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-custom-runtime-instruction-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-field-row-actions.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/rv-fmu-parameters-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-hierarchy-browser.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/rv-ik-path-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-locomotion-policy-field-renderers.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-markdown-lazy.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-metadata-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-node-knowledge-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-parametric-values-field.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-ribbon-path-rollers-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-scene-settings-field-renderer-lazy.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-scroll-material-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-sensor-layers-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-signal-usage-list.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/rv-sound-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-struct-list-field-descriptors.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-tool-seat-inspector-registration.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-variant-ui-mode.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/rv-web-label-text-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/rv-web-operator-panel-field-renderer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/scene/DocumentCard.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/scene/DocumentCrumbs.tsx",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/hmi/scene/rv-scene-node-ops.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/script/ScriptToolbarButton.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/script/script-editor-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/script/script-editor-window.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/search-action-registry.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/search-ai-history-store.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/search-ai-store.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/search-result-grouping.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/sensor-history-chart-options.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/sensor-history-data.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/settings/CameraStartTab.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/severity-pulse.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/shared-view-store.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/hmi/snap-attach-key.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/GenericTooltipController.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/LampTooltipContent.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/PdfTooltipSection.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/PipeTooltipContent.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/ProcessingUnitTooltipContent.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/PumpTooltipContent.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/TankTooltipContent.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/TooltipLayer.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/WebSensorTooltipContent.tsx",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/hmi/tooltip/tooltip-surface.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/core/maintenance-parser.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/maintenance-trigger-eval.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/material-flow/rv-des-identity.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/material-flow/rv-des-run-state.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/material-flow/rv-project-manager.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/material-flow/rv-run-history-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/news-store.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/core/project/rv-referenced-asset-open.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/core/rv-base-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/rv-problems-announcement.ts",
+      "class": "new-seam",
+      "seam": "2.5",
+      "reason": "Feature problem reporter; reachable only through problems-store.ts"
+    },
+    {
+      "pattern": "src/core/sdk/rv-component-sdk.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-des-lint.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-des-snapshot-messages.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-script-component-adapter.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-script-hook.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-sdk-dts.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-sdk-flow.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-sdk-math.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-sdk-paths.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-sdk-ports.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-sdk-scene.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sdk/rv-sdk-self.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/sim-event-facade.ts",
+      "class": "new-seam",
+      "seam": "2.3",
+      "reason": "Component or manager fixed in rv-scene-loader.ts / rv-viewer-boot.ts (or reachable only through one); leaves with registration from a feature body. Upper bound: a component every model uses would stay"
+    },
+    {
+      "pattern": "src/core/stats/StatsHubButton.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/stats/script-stats-collector.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/stats/stats-hub-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/core/trace-settings-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/hooks/use-camera-startpos.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/hooks/use-drives.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/hooks/use-hover.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/hooks/use-kernel-snapshot.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/hooks/use-machine-control.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/hooks/use-maintenance-mode.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/hooks/use-node-filter.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/hooks/use-pointer-row-height.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/hooks/use-step-state.ts",
+      "class": "new-seam",
+      "seam": "2.7",
+      "reason": "Docked window behind its own gate (TopBar left panels); reachable only through TopBar.tsx"
+    },
+    {
+      "pattern": "src/hooks/use-tooltip.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Field renderer, tooltip or inspector registration fixed in App.tsx; leaves with a loader in its UI registry"
+    },
+    {
+      "pattern": "src/plugins/agent-eye-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/agv-scanner-field-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/annotation-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/plugins/camera-events-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/camera-follow-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/camera-startpos-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/collision-alert-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/connect-embed/ConnectEmbedGate.tsx",
+      "class": "new-seam",
+      "seam": "2.11",
+      "reason": "Shell provider (CONNECT embed); reachable only through App.tsx"
+    },
+    {
+      "pattern": "src/plugins/connect-embed/connect-embed-actions.ts",
+      "class": "new-seam",
+      "seam": "2.11",
+      "reason": "Shell provider (CONNECT embed); reachable only through App.tsx"
+    },
+    {
+      "pattern": "src/plugins/connect-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/connection-gizmo-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/connection-system-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/custom-runtime-instruction-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/demo/maintenance-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/demo/maintenance-trigger-host.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/des/des-workspace-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/drive-axis-gizmo-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/drive-order-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/drop-alert-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/historian-trend-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/ik-path-visualizer-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/ik-target-edit-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/layout-planner/drag-types.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/layout-planner/layout-predicates.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/mu-interaction-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/PathNetworkToolbar.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/TransferStationDockAction.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-commands.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-dock.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-scene.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-shared.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-signal.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-ui-model.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-ui-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-network/path-network-validation.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-trace-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/path-visualizer-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/planning-parameters/index.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/planning-parameters/planning-command-descriptors.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/planning-parameters/planning-kpis-hub.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/planning-parameters/structural-reset.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/rv-annotation-renderer.ts",
+      "class": "new-seam",
+      "seam": "2.1",
+      "reason": "Panel, banner, overlay or dialog fixed in App.tsx; leaves with a loader in a UI slot"
+    },
+    {
+      "pattern": "src/plugins/rv-orientation-gizmo-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sensor-monitor-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/BindingsOverviewButton.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/SignalBadgeController.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/SignalBindPlugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/SignalLinkModeButton.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/auto-matcher.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/compatible-targets.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/component-bulk-actions.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/conflict-blink.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/drop-target-overlay.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/plc-signal-context-menu.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/port-marker-texture.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/signal-bind/scene-drag-open.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/DESControllerToolbar.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/DesExperimentsButton.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/ModeSwitchNotice.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/SimControllerToolbar.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/SimLoadTooltip.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/des-kpi-defs.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/event-queue-window-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/format-sim-time.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/index.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/sim-commands.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/sim-load-format.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/sim-controller/sim-speed-des-warning.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/SnapPointPickerPopup.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/index.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/path-snap-source.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-alignment.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-chain-preview.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-flip-icon-overlay.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-flip-service.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-hover-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-magnetic-controller.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-marker-renderer.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-marker-texture.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-placement-service.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-point-controller.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-scanner.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/snap-toolbar-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/snap-point/strings.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/transport-stats-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/usd-live-link/LiveLinkPill.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/usd-live-link/UsdToolButton.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/usd-live-link/live-link-store.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/usd-live-link/usd-live-link-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/variants/index.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/variants/variant-command-descriptors.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/web-component-plugin.ts",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/plugins/web-error-plugin.tsx",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin started with .use(...,\"core\") in boot-core-plugins.ts (or reachable only through such a plugin); leaves with feature activation (component:/mode:/command:)"
+    },
+    {
+      "pattern": "src/main.ts",
+      "class": "stays",
+      "reason": "Entry point"
+    },
+    {
+      "pattern": "src/rv-test-runner.ts",
+      "class": "stays",
+      "reason": "Test-runner hook in the entry (dev/test only, tiny)"
+    },
+    {
+      "pattern": "src/boot/**",
+      "class": "stays",
+      "reason": "Boot sequence: runs before any trigger can fire"
+    },
+    {
+      "pattern": "src/features/*.register.ts",
+      "class": "stays",
+      "reason": "Thin feature declarations (the plugin-first path itself); 2.0 moves only the list, not these files"
+    },
+    {
+      "pattern": "src/features/core-features.index.ts",
+      "class": "stays",
+      "reason": "Generated core declaration index (plan-2674, plan-2703 D6 = C): withCoreFeatures calls it; holds only the register imports and the CORE_FEATURES list (grammar checked by core-plugin-boundary)"
+    },
+    {
+      "pattern": "src/core/rv-viewer.ts",
+      "class": "stays",
+      "reason": "Viewer core object"
+    },
+    {
+      "pattern": "src/core/viewer/**",
+      "class": "stays",
+      "reason": "Viewer boot, render loop, model load: every start"
+    },
+    {
+      "pattern": "src/core/rv-*.ts",
+      "class": "stays",
+      "reason": "Core services at src/core root (plugin context, feature loader, mode/camera managers, release gate): seams and every start"
+    },
+    {
+      "pattern": "src/core/*.ts",
+      "class": "stays",
+      "reason": "Core runtime at src/core root (behaviors table, behavior runtime, maintenance parser): contested, see open list"
+    },
+    {
+      "pattern": "src/core/engine/**",
+      "class": "stays",
+      "reason": "Simulation kernel: scene loader, node registry, signals, drives, sensors, MU, bake/picking foundations (bake-picking 4-6: roles and claims are fixed before the bake). Contested in parts, see open list"
+    },
+    {
+      "pattern": "src/core/hmi/**",
+      "class": "stays",
+      "reason": "HMI shell, stores and inspector reachable outside the fixed App.tsx/TopBar edges. Contested (largest residual after 2.1), see open list"
+    },
+    {
+      "pattern": "src/core/project/**",
+      "class": "stays",
+      "reason": "Project/document store and backends: every start opens a project or document"
+    },
+    {
+      "pattern": "src/core/ops/**",
+      "class": "stays",
+      "reason": "Document operations (undo/redo/projection): every model edit and load"
+    },
+    {
+      "pattern": "src/core/library/**",
+      "class": "stays",
+      "reason": "Library catalogue and loader: used by placements during model load"
+    },
+    {
+      "pattern": "src/core/persistence/**",
+      "class": "stays",
+      "reason": "GLB chunks, signature check, IndexedDB: model load"
+    },
+    {
+      "pattern": "src/core/storage/**",
+      "class": "stays",
+      "reason": "OPFS blobs and GLB store: model load"
+    },
+    {
+      "pattern": "src/core/editor/**",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Editor support reachable from the save path; the editor feature already loads through features.define, these eager parts move with its seam"
+    },
+    {
+      "pattern": "src/core/import/**",
+      "class": "stays",
+      "reason": "Import provider registry (the seam 2.9 itself) and CAD cache"
+    },
+    {
+      "pattern": "src/core/sdk/**",
+      "class": "stays",
+      "reason": "SDK self / event heap: public API surface on every start"
+    },
+    {
+      "pattern": "src/core/material-flow/**",
+      "class": "stays",
+      "reason": "Material-flow kernel shared by continuous simulation and DES (DES core AGPL, ADR-053)"
+    },
+    {
+      "pattern": "src/core/diagnostics/**",
+      "class": "stays",
+      "reason": "Progress and blockage diagnostics wired into the simulation tick"
+    },
+    {
+      "pattern": "src/core/connect/**",
+      "class": "stays",
+      "reason": "Connection/snap topology used by the scene loader for every model with connections"
+    },
+    {
+      "pattern": "src/core/facades/**",
+      "class": "stays",
+      "reason": "Thin facades of the plugin API"
+    },
+    {
+      "pattern": "src/core/stats/**",
+      "class": "stays",
+      "reason": "Stats registry (seam)"
+    },
+    {
+      "pattern": "src/core/export/**",
+      "class": "stays",
+      "reason": "Export provider registry (seam)"
+    },
+    {
+      "pattern": "src/core/render-backend/**",
+      "class": "stays",
+      "reason": "Render backend selection: every start"
+    },
+    {
+      "pattern": "src/core/plugin-overrides/**",
+      "class": "stays",
+      "reason": "Plugin override store read at boot"
+    },
+    {
+      "pattern": "src/core/multiuser/**",
+      "class": "stays",
+      "reason": "Multiuser defaults constant"
+    },
+    {
+      "pattern": "src/hooks/**",
+      "class": "stays",
+      "reason": "Shared React hooks of the shell"
+    },
+    {
+      "pattern": "src/interfaces/**",
+      "class": "existing-seam",
+      "seam": "features.define",
+      "reason": "Industrial interfaces: the interfaces feature exists (interfaces.register.ts); these base classes are still pulled eagerly by other importers"
+    },
+    {
+      "pattern": "src/behaviors/**",
+      "class": "new-seam",
+      "seam": "2.6",
+      "reason": "Behaviour registration from feature bodies (2.6): today a central table"
+    },
+    {
+      "pattern": "src/plugins/**",
+      "class": "new-seam",
+      "seam": "2.2",
+      "reason": "Plugin reachable through another core importer, not only boot-core-plugins.ts; leaves with 2.2 once its other importers use the seam"
+    },
+    {
+      "pattern": "npm:**",
+      "class": "stays",
+      "reason": "Package code in a bundle (three, React, MUI): not part of the source pin; listed for completeness"
+    },
+    {
+      "pattern": "other:**",
+      "class": "stays",
+      "reason": "Bundler helpers (preload, polyfills)"
+    },
+    {
+      "pattern": "(unmapped)",
+      "class": "stays",
+      "reason": "Bundler wrapper code without a source mapping"
+    }
+  ]
+}

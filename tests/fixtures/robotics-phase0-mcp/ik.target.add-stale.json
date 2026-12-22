@@ -1,0 +1,23 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "nodeId": "phase0-added",
+      "positionJson": "[0,0.6,0]",
+      "rotationJson": "[0,0,0]",
+      "index": 2,
+      "name": "AddedPoint",
+      "allowUnreachable": false
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": false,
+    "kind": "stale",
+    "reason": "The active document changed during the call — nothing was written; retry"
+  },
+  "public": {
+    "error": "The active document changed during the call — nothing was written; retry"
+  }
+}

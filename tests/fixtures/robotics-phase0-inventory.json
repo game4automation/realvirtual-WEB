@@ -1,0 +1,647 @@
+{
+  "coreMcpEdges": [
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/robot-path-command-descriptors.ts",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+      "kind": "dynamic",
+      "names": []
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/robot-path-command-descriptors.ts",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+      "kind": "dynamic",
+      "names": []
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/robot-reach-command.ts",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-check.ts",
+      "kind": "type",
+      "names": [
+        "ReachProbeMemo"
+      ]
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/robot-reach-command.ts",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+      "kind": "dynamic",
+      "names": []
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/robot-swap-reachability.ts",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-check.ts",
+      "kind": "type",
+      "names": [
+        "ReachProbeMemo"
+      ]
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/RobotProgramExportWindow.tsx",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-program-export.ts",
+      "kind": "type",
+      "names": [
+        "IkProgramExportArgs"
+      ]
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/RobotProgramExportWindow.tsx",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+      "kind": "dynamic",
+      "names": []
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/rv-component-create-via.ts",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+      "kind": "dynamic",
+      "names": []
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/rv-ik-path-field-renderer.body.tsx",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+      "kind": "dynamic",
+      "names": []
+    },
+    {
+      "from": "realvirtual-WebViewer~/src/core/hmi/session-overlay-commands.ts",
+      "to": "realvirtual-WebViewer~/src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+      "kind": "dynamic",
+      "names": []
+    }
+  ],
+  "collisionConsumers": [
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-abi.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel.ts",
+      "kind": "static",
+      "names": [
+        "COLLISION_EXPORTS",
+        "CollisionKernel",
+        "KernelStatusError",
+        "kernelStatusError"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-activation.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "load",
+        "WasmCollisionKernelProvider"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-activation.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel.ts",
+      "kind": "static",
+      "names": [
+        "CollisionKernel"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-activation.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "collisionKernelStatus"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-activation.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-admission-order.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "WasmCollisionKernelProvider"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-admission-order.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel.ts",
+      "kind": "static",
+      "names": [
+        "kernelStatusError",
+        "KernelLostError"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-admission-order.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "createKernelScope",
+        "beginKernelQuery",
+        "endKernelQuery",
+        "runKernelIdleEpoch",
+        "overlapParts",
+        "releaseScope",
+        "KERNEL_PART_PENDING",
+        "KERNEL_PART_DECLINED_BUDGET"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-bench.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "collisionKernelStatus",
+        "createKernelScope",
+        "overlapParts",
+        "releaseScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-bench.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "resetPoseProbePool",
+        "setMovingGapTiming"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-browser-fixture.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "WasmCollisionKernelProvider",
+        "CollisionProviderOptions"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-browser-fixture.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel.ts",
+      "kind": "static",
+      "names": [
+        "CollisionKernel"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-browser-fixture.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "beginKernelQuery",
+        "endKernelQuery",
+        "CollisionKernelViewer"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-budget-default.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "WasmCollisionKernelProvider",
+        "load",
+        "reloadBudgetOnModelLoad"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-budget-default.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "createKernelScope",
+        "beginKernelQuery",
+        "endKernelQuery",
+        "overlapParts",
+        "collisionKernelStatus",
+        "releaseScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-budget.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "COLLISION_KERNEL_BUDGET_BYTES",
+        "COLLISION_KERNEL_CACHE_BYTES",
+        "COLLISION_KERNEL_TICK_BUDGET_MS",
+        "WasmCollisionKernelProvider"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-budget.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel.ts",
+      "kind": "static",
+      "names": [
+        "CollisionKernel"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-budget.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "beginKernelQuery",
+        "collisionKernelRegistry",
+        "createKernelScope",
+        "endKernelQuery",
+        "KERNEL_PART_DECLINED",
+        "KERNEL_PART_DECLINED_BUDGET",
+        "KERNEL_PART_PENDING",
+        "overlapParts",
+        "releaseParts",
+        "releaseScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-fixtures.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel.ts",
+      "kind": "static",
+      "names": [
+        "CollisionKernel",
+        "KernelQuery"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-gap-parity.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "createKernelScope",
+        "measureGapViaKernel",
+        "releaseScope",
+        "collisionKernelRegistry",
+        "collisionKernelStatus",
+        "gapKernelScope",
+        "CollisionKernelScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-idle.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "beginKernelQuery",
+        "endKernelQuery",
+        "runKernelIdleEpoch",
+        "createKernelScope",
+        "releaseScope",
+        "KERNEL_PART_PENDING"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-idle.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "resetPoseProbePool"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-lifecycle.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "COLLISION_KERNEL_REBUILD_LIMIT"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-lifecycle.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "collisionKernelStatus",
+        "createKernelScope",
+        "overlapParts",
+        "releaseScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-lifecycle.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "resetPoseProbePool"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-memory.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "COLLISION_KERNEL_BUDGET_BYTES"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-memory.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "beginKernelQuery",
+        "endKernelQuery",
+        "runKernelIdleEpoch",
+        "collisionKernelRegistry",
+        "collisionKernelStatus",
+        "createKernelScope",
+        "overlapParts",
+        "releaseScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-parity.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "collisionKernelStatus"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-parity.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "getMovingGapStats",
+        "resetMovingGapStats",
+        "resetPoseProbePool"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-parity.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "readWorldMatrix"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-provider-test-support.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "type",
+      "names": [
+        "WasmCollisionKernelProvider"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-provider-test-support.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "type",
+      "names": [
+        "CollisionKernelScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-provider.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel-provider.ts",
+      "kind": "static",
+      "names": [
+        "COLLISION_KERNEL_BUDGET_BYTES",
+        "COLLISION_KERNEL_CACHE_BYTES",
+        "COLLISION_KERNEL_REBUILD_LIMIT",
+        "WasmCollisionKernelProvider"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-provider.node.test.ts",
+      "module": "realvirtual-WebViewer-Private~/src/collision/rv-collision-kernel.ts",
+      "kind": "static",
+      "names": [
+        "CollisionKernel",
+        "KernelLostError",
+        "kernelStatusError"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-provider.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "createKernelScope",
+        "KERNEL_PART_DECLINED_BUDGET",
+        "overlapParts",
+        "releaseScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-provider.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "measureGapViaKernel"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-settings.test.tsx",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-sliced.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "beginKernelQuery",
+        "collisionKernelRegistry",
+        "collisionKernelStatus",
+        "createKernelScope",
+        "endKernelQuery",
+        "KERNEL_PART_PENDING",
+        "overlapParts",
+        "releaseScope"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/collision-kernel-sliced.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "resetPoseProbePool"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/motion-path-check-benchmark.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "getMovingGapStats",
+        "getMovingGapTimes",
+        "getPoseRadiiStats",
+        "resetMovingGapStats",
+        "resetMovingGapTimes",
+        "resetPoseRadiiStats",
+        "setMovingGapEnabled",
+        "setMovingGapTiming"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/motion-path-check.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/robot-tool-change-collision.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "capturePoseRadii",
+        "checkPose"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer-Private~/tests/rv-collision-derive-pose-check.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/movable-hand-move.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-candidate-pose.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "capturePoseRadii",
+        "checkPose"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-kernel-lifecycle.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "CollisionKernelProvider"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-kernel-lifecycle.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "resetPoseProbePool"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-kernel-port.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "beginKernelQuery",
+        "collisionKernelRegistry",
+        "collisionKernelStatus",
+        "createKernelScope",
+        "endKernelQuery",
+        "runKernelIdleEpoch",
+        "overlapParts",
+        "releaseParts",
+        "releaseScope",
+        "requestCollisionKernel",
+        "CollisionKernelProvider",
+        "CollisionKernelScope",
+        "GapGeometrySource",
+        "measureGapViaKernel",
+        "gapKernelScope",
+        "GapKernelResult",
+        "GapKernelTarget"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-legacy-golden.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "PoseAxis"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-moving-gap.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "getMovingGapStats",
+        "MOVING_GAP_MAX_TRIANGLES",
+        "resetMovingGapStats",
+        "setMovingGapPreselection",
+        "setMovingGapMemo",
+        "setMovingGapMemoCap",
+        "setMovingGapMemoStart",
+        "setMovingGapPruning",
+        "PoseAxis",
+        "PoseCheckResult"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-pick-arrays-untouched.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-kernel-port.ts",
+      "kind": "static",
+      "names": [
+        "collisionKernelRegistry",
+        "collisionKernelStatus",
+        "CollisionKernelProvider"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-pick-arrays-untouched.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-pose-check-args.node.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "readWorldMatrix"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-collision-pose-check.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "checkPose",
+        "readWorldMatrix",
+        "PoseAxis",
+        "PoseCheckResult"
+      ]
+    },
+    {
+      "test": "realvirtual-WebViewer~/tests/rv-ik-path-check-collision.test.ts",
+      "module": "realvirtual-WebViewer~/src/core/engine/rv-collision-pose-check.ts",
+      "kind": "static",
+      "names": [
+        "capturePoseRadii",
+        "checkPose",
+        "readWorldMatrix"
+      ]
+    }
+  ]
+}

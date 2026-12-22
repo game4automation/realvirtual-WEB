@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "command": "ik.target.setGrip",
+  "status": "ok",
+  "recorded": false,
+  "value": {
+    "ok": true,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "gripTarget": null,
+    "warnings": [
+      "PickAndPlace is false. Use ik.target.set with fieldsJson {\"PickAndPlace\":true,\"Pick\":true} to enable picking."
+    ],
+    "persistence": "none",
+    "persistenceNote": "Applied LIVE only: no document is open in the planner in this session, so the change is lost on reload. Nothing was persisted."
+  }
+}

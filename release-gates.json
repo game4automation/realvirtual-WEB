@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "baseline": [],
+  "gates": {
+    "selection.selectOther": { "stage": "stable", "since": "2026-12-17", "approvedBy": "thomas" },
+    "hmi.gameView": { "stage": "stable", "since": "2026-12-16", "approvedBy": "thomas" },
+    "physics.interaction": { "stage": "stable", "since": "2026-12-16", "approvedBy": "thomas" },
+    "input.keyBinding": { "stage": "stable", "since": "2026-12-16", "approvedBy": "thomas" },
+    "visual.adaptiveQuality": { "stage": "development", "since": "2026-12-17" },
+    "hosting.partnerInit": { "stage": "development", "since": "2026-12-13" },
+    "hosting.unpublish": { "stage": "development", "since": "2026-12-13" },
+    "hosting.partnerPurge": { "stage": "development", "since": "2026-12-13" },
+    "parametric.shapeOps": { "stage": "beta", "since": "2026-12-14", "approvedBy": "thomas" },
+    "hierarchy.selectionSignals": { "stage": "stable", "since": "2026-12-13", "approvedBy": "thomas", "docs": ["hmi/selection-signals.md"] },
+    "inspector.selectionSignals": { "stage": "beta", "since": "2026-12-13", "approvedBy": "thomas" },
+    "editor.placeAsset": { "stage": "beta", "since": "2026-12-11", "approvedBy": "thomas", "docs": ["editor/placing-library-parts.md"] },
+    "showcase.tryThis": {"stage": "stable", "since": "2026-12-11", "approvedBy": "thomas"},
+    "documents.newDraft": { "stage": "stable", "since": "2026-12-09", "approvedBy": "thomas" },
+    "robot.frameRail": { "stage": "beta", "since": "2026-12-14", "approvedBy": "thomas" },
+    "import.fileTab": { "stage": "beta", "since": "2026-12-14", "approvedBy": "thomas", "docs": ["editor/importing-file-tab"] },
+    "simready.editorImport": { "stage": "stable", "since": "2026-12-12", "approvedBy": "thomas" },
+    "multiuser.lan": {
+      "stage": "development",
+      "since": "2026-12-04"
+    },
+    "plc.motion.reachCheck": { "stage": "stable", "since": "2026-12-10", "approvedBy": "thomas" },
+    "plc.motion.coordSystems": { "stage": "stable", "since": "2026-12-10", "approvedBy": "thomas" },
+    "plc.motion.posRef": {
+      "stage": "development",
+      "since": "2026-12-12"
+    },
+    "plc.program.export": { "stage": "beta", "since": "2026-12-12", "approvedBy": "thomas" },
+    "robot.homeJoints": {
+      "stage": "beta",
+      "since": "2026-12-14", "approvedBy": "thomas"
+    },
+    "robot.coordinatedMotionUi": {
+      "stage": "beta",
+      "since": "2026-12-14", "approvedBy": "thomas"
+    },
+    "socket.replace": { "stage": "stable", "since": "2026-12-16", "approvedBy": "thomas", "docs": ["robotics/robot-tool-change.md"] },
+    "library.selector": { "stage": "beta", "since": "2026-12-14", "approvedBy": "thomas" },
+    "mechanism.plannerPaths": {
+      "stage": "development",
+      "since": "2026-11-30"
+    },
+    "share.modeLock": { "stage": "beta", "since": "2026-12-14", "approvedBy": "thomas" },
+    "share.receiverChoice": { "stage": "development", "since": "2026-12-17" },
+    "share.largeEnvelope": { "stage": "development", "since": "2026-12-17" },
+    "share.placements": { "stage": "beta", "since": "2026-12-17", "approvedBy": "thomas" },
+    "sceneSettings.suppressGround": { "stage": "beta", "since": "2026-12-14", "approvedBy": "thomas", "docs": ["editor/model-settings.md"] },
+    "poseSignals.publish": {
+      "stage": "beta",
+      "since": "2026-12-14", "approvedBy": "thomas",
+      "sources": ["src/features/pose-signals.register.ts", "src/features/pose-signals.body.ts", "src/core/engine/rv-pose-signals.ts"]
+    },
+    "robot.pointToolbar": { "stage": "stable", "since": "2026-12-11", "approvedBy": "thomas" },
+    "robot.pointTriad": { "stage": "stable", "since": "2026-12-11", "approvedBy": "thomas" },
+    "path.visual": { "stage": "stable", "since": "2026-12-11", "approvedBy": "thomas" },
+    "movable.handMove": {
+      "stage": "beta",
+      "since": "2026-11-30",
+      "approvedBy": "thomas"
+    },
+    "robot.pathQuality": { "stage": "development", "since": "2026-12-18" },
+    "robot.namedTcps": { "stage": "stable", "since": "2026-12-18", "approvedBy": "thomas", "docs": ["robotics/named-tool-tcps.md"] },
+    "robot.toolSocket": { "stage": "stable", "since": "2026-12-10", "approvedBy": "thomas" },
+    "robot.pointGizmo": { "stage": "stable", "since": "2026-12-11", "approvedBy": "thomas" },
+    "robot.armConfiguration": {
+      "stage": "beta",
+      "since": "2026-12-14", "approvedBy": "thomas"
+    },
+    "robot.pointBinding": {
+      "stage": "beta",
+      "since": "2026-12-06",
+      "approvedBy": "thomas"
+    },
+    "plc.motion.runtimeFollower": {
+      "stage": "beta",
+      "since": "2026-12-14", "approvedBy": "thomas"
+    },
+    "ik.externalAxis.genericAuto": {
+      "stage": "beta",
+      "since": "2026-12-14", "approvedBy": "thomas"
+    },
+    "modelSettings.topNode": { "stage": "beta", "since": "2026-12-12", "approvedBy": "thomas", "docs": ["editor/model-settings.md"] },
+    "library.online-app-wide": { "stage": "beta", "since": "2026-12-12", "approvedBy": "thomas" },
+    "maintenance.authoringTools": { "stage": "beta", "since": "2026-12-12", "approvedBy": "thomas" },
+    "connect.mqttSparkplugB": {
+      "stage": "beta",
+      "since": "2026-12-01",
+      "approvedBy": "thomas"
+    },
+    "signals.typeSwitch": { "stage": "development", "since": "2026-12-18" },
+    "signals.placementLocal": {
+      "stage": "stable",
+      "since": "2026-12-10",
+      "approvedBy": "thomas"
+    },
+    "training.componentFaults": {
+      "stage": "development",
+      "since": "2026-12-01"
+    }
+  },
+  "transitions": [
+    { "id": "hmi.gameView", "from": "beta", "to": "stable", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (~21:30, in the orchestrator session): take all physics features out of beta and deploy them (plan-2738 P4, public Physics demo with the pinball)" },
+    { "id": "physics.interaction", "from": "beta", "to": "stable", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (~21:30, in the orchestrator session): take all physics features out of beta and deploy them (plan-2738 P4, public Physics demo with the pinball)" },
+    { "id": "input.keyBinding", "from": "beta", "to": "stable", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (~21:30, in the orchestrator session): take all physics features out of beta and deploy them (plan-2738 P4, public Physics demo with the pinball)" },
+    { "id": "hmi.gameView", "from": "development", "to": "beta", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (~21:30, in the orchestrator session): take all physics features out of beta and deploy them (plan-2738 P4, public Physics demo with the pinball)" },
+    { "id": "physics.interaction", "from": "development", "to": "beta", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (~21:30, in the orchestrator session): take all physics features out of beta and deploy them (plan-2738 P4, public Physics demo with the pinball)" },
+    { "id": "input.keyBinding", "from": "development", "to": "beta", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (~21:30, in the orchestrator session): take all physics features out of beta and deploy them (plan-2738 P4, public Physics demo with the pinball)" },
+    { "kind": "registration", "id": "mujoco", "from": "beta", "to": "stable", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (~21:30, in the orchestrator session): take all physics features out of beta and deploy them (plan-2738 P4, public Physics demo with the pinball)" },
+    { "id": "sceneSettings.suppressGround", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (orchestrator session): Hide floor as visible SceneSettings field ships beta (plan-2763, D5/D8)" },
+    { "id": "hierarchy.selectionSignals", "from": "beta", "to": "stable", "date": "2026-12-13", "approvedBy": "thomas", "note": "Thomas 2026-12-13 (in the orchestrator session): signals of the selection in the hierarchy (plan-2741, customer request) ship stable in 6.11.1 without a beta label" },
+    { "id": "hierarchy.selectionSignals", "from": "development", "to": "beta", "date": "2026-12-13", "approvedBy": "thomas", "note": "Thomas 2026-12-13 (in the orchestrator session): signals of the selection in the hierarchy (plan-2741, customer request) ship stable in 6.11.1 without a beta label" },
+    { "id": "inspector.selectionSignals", "from": "development", "to": "beta", "date": "2026-12-13", "approvedBy": "thomas", "note": "Thomas: selection signals (customer request) direct to stable for 6.11.1" },
+    { "kind": "registration", "id": "signal-display", "from": "beta", "to": "stable", "date": "2026-12-12", "approvedBy": "thomas", "note": "customer request 6.11.1, Thomas: direkt Release" },
+    { "kind": "registration", "id": "signal-display", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "customer request 6.11.1, Thomas: direkt Release" },
+    { "id": "modelSettings.topNode", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "id": "library.online-app-wide", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "id": "maintenance.authoringTools", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "id": "plc.program.export", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "kind": "registration", "id": "physics", "from": "beta", "to": "stable", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "kind": "registration", "id": "ik-solver", "from": "beta", "to": "stable", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "kind": "registration", "id": "mesh-export", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "kind": "registration", "id": "xt-import", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: 6.11.1 release batch" },
+    { "kind": "registration", "id": "asset-attribution", "from": "beta", "to": "stable", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12 (via the orchestrator session): AssetAttribution (plan-2632) ships in 6.11.1 together with the SimReady editor import" },
+    { "kind": "registration", "id": "asset-attribution", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12 (via the orchestrator session): AssetAttribution (plan-2632) ships in 6.11.1 together with the SimReady editor import" },
+    { "id": "simready.editorImport", "from": "beta", "to": "stable", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: SimReady editor import is ready and ships in 6.11.1 (\"sind ready, können wir veröffentlichen\")" },
+    { "kind": "registration", "id": "simready-editor-import", "from": "beta", "to": "stable", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: SimReady editor import is ready and ships in 6.11.1 (\"sind ready, können wir veröffentlichen\")" },
+    { "id": "simready.editorImport", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: SimReady editor import is ready and ships in 6.11.1 (\"sind ready, können wir veröffentlichen\")" },
+    { "kind": "registration", "id": "simready-editor-import", "from": "development", "to": "beta", "date": "2026-12-12", "approvedBy": "thomas", "note": "Thomas 2026-12-12, in the orchestrator session: SimReady editor import is ready and ships in 6.11.1 (\"sind ready, können wir veröffentlichen\")" },
+    { "id": "editor.placeAsset", "from": "development", "to": "beta", "date": "2026-12-11", "approvedBy": "thomas", "note": "for 6.11.1, second-placement fix for a customer (Thomas 11.12. ~22:50, in the orchestrator session)" },
+    {"id": "showcase.tryThis", "from": "development", "to": "beta", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 11.12., in der Orchestrator-Session"},
+    {"id": "showcase.tryThis", "from": "beta", "to": "stable", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 11.12., in der Orchestrator-Session"},
+    { "id": "robot.pointGizmo", "from": "beta", "to": "stable", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "robot.pointTriad", "from": "beta", "to": "stable", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "robot.pointToolbar", "from": "beta", "to": "stable", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "path.visual", "from": "beta", "to": "stable", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "robot.pointGizmo", "from": "development", "to": "beta", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "robot.pointTriad", "from": "development", "to": "beta", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "robot.pointToolbar", "from": "development", "to": "beta", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "path.visual", "from": "development", "to": "beta", "date": "2026-12-11", "approvedBy": "thomas", "note": "Thomas 2026-12-11 (~09:40), in the orchestrator session: robot point gizmo, triads, point toolbar and the one path drawing go stable for 6.11" },
+    { "id": "robot.toolSocket", "from": "beta", "to": "stable", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, T1, in the orchestrator session: tool change for the DemoRobotics title document" },
+    { "kind": "registration", "id": "robot-tool-tcp", "from": "beta", "to": "stable", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, T1, in the orchestrator session: tool change for the DemoRobotics title document" },
+    { "kind": "registration", "id": "robot-tool-change", "from": "beta", "to": "stable", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, T1, in the orchestrator session: tool change for the DemoRobotics title document" },
+    { "id": "robot.toolSocket", "from": "development", "to": "beta", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, T1, in the orchestrator session: tool change for the DemoRobotics title document" },
+    { "kind": "registration", "id": "robot-tool-tcp", "from": "development", "to": "beta", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, T1, in the orchestrator session: tool change for the DemoRobotics title document" },
+    { "kind": "registration", "id": "robot-tool-change", "from": "development", "to": "beta", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, T1, in the orchestrator session: tool change for the DemoRobotics title document" },
+    { "id": "signals.placementLocal", "from": "beta", "to": "stable", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, accepted 2713 in the orchestrator session" },
+    { "id": "signals.placementLocal", "from": "development", "to": "beta", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, accepted 2713 in the orchestrator session" },
+    { "id": "plc.motion.reachCheck", "from": "beta", "to": "stable", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, D21, in the orchestrator session" },
+    { "id": "plc.motion.coordSystems", "from": "beta", "to": "stable", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, D21, in the orchestrator session" },
+    { "id": "plc.motion.reachCheck", "from": "development", "to": "beta", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, D21, in the orchestrator session" },
+    { "id": "plc.motion.coordSystems", "from": "development", "to": "beta", "date": "2026-12-10", "approvedBy": "thomas", "note": "Thomas 2026-12-10, D21, in the orchestrator session" },
+    { "id": "documents.newDraft", "from": "development", "to": "beta", "date": "2026-12-09", "approvedBy": "thomas", "note": "Thomas 09.12.: Zwischen-Release (D1)" },
+    { "id": "documents.newDraft", "from": "beta", "to": "stable", "date": "2026-12-09", "approvedBy": "thomas", "note": "Thomas 09.12.: Zwischen-Release (D1)" },
+    {
+      "id": "robot.pointBinding",
+      "from": "development",
+      "to": "beta",
+      "date": "2026-12-06",
+      "approvedBy": "thomas",
+      "note": "plan-2665 D5: release robot.pointBinding with the P3 UI landing"
+    },
+    {
+      "id": "movable.handMove",
+      "from": "development",
+      "to": "beta",
+      "date": "2026-11-30",
+      "approvedBy": "thomas",
+      "note": "Thomas 2026-11-28 (M-E4, plan-2001): \"1 ja, 2 ja, 3 ja, 4 ja\" - movable.handMove may go to beta/stable for the public obstacle demo once Phase A is green (Phase A on main 0a1ac85f1)"
+    },
+    {
+      "id": "connect.mqttSparkplugB",
+      "from": "development",
+      "to": "beta",
+      "date": "2026-12-01",
+      "approvedBy": "thomas",
+      "note": "Thomas 2026-12-01 (plan-2595 decision log): \"Er kriegt Beta, sobald verfuegbar\" - the CONNECT MQTT Sparkplug B mode goes straight to beta for a customer (explicit order, plan-2527)"
+    },
+    {
+      "kind": "registration",
+      "id": "collision-kernel",
+      "from": "development",
+      "to": "beta",
+      "date": "2026-11-28",
+      "approvedBy": "thomas",
+      "note": "Thomas 2026-11-28: \"Kollisionskern kannst du auf Stable hochstufen.\" (given in the orchestrator session)"
+    },
+    {
+      "kind": "registration",
+      "id": "collision-kernel",
+      "from": "beta",
+      "to": "stable",
+      "date": "2026-11-28",
+      "approvedBy": "thomas",
+      "note": "Thomas 2026-11-28: \"Kollisionskern kannst du auf Stable hochstufen.\" (given in the orchestrator session)"
+    },
+    { "id": "parametric.shapeOps", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "robot.frameRail", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "robot.homeJoints", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "robot.coordinatedMotionUi", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "robot.armConfiguration", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "ik.externalAxis.genericAuto", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "plc.motion.runtimeFollower", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "socket.replace", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "library.selector", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "import.fileTab", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "poseSignals.publish", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 (given in the orchestrator session): \"mach 3d modelling, robotics, mechanics, library, partner hosting, und other auch als beta\"" },
+    { "id": "share.modeLock", "from": "development", "to": "beta", "date": "2026-12-14", "approvedBy": "thomas", "note": "Thomas 2026-12-14 in his session: shared models open in the model's locked workspace (commissioning share for the Staatstheater demo)" },
+    { "id": "socket.replace", "from": "beta", "to": "stable", "date": "2026-12-16", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (plan-2805 D4, plan-2808 D2): socket.replace goes stable once the socket tests are green" },
+    { "id": "share.placements", "from": "development", "to": "beta", "date": "2026-12-17", "approvedBy": "thomas", "note": "Thomas 2026-12-16 (own word in the orchestrator chat, plan-2810 D31): share.placements to beta everywhere once the local acceptance (Gameboy station + PCB line in commissioning) is green; acceptance green 16.12., landed 17.12." },
+    { "id": "selection.selectOther", "from": "development", "to": "beta", "date": "2026-12-17", "approvedBy": "thomas", "note": "Thomas 2026-12-17 (~10:40, own word in the orchestrator session, \"2797, ja\"): Select other ships as stable for the 6.11.4 customer promise (plan-2797)" },
+    { "id": "selection.selectOther", "from": "beta", "to": "stable", "date": "2026-12-17", "approvedBy": "thomas", "note": "Thomas 2026-12-17 (~10:40, own word in the orchestrator session, \"2797, ja\"): Select other ships as stable for the 6.11.4 customer promise (plan-2797)" },
+    { "id": "robot.namedTcps", "from": "development", "to": "beta", "date": "2026-12-18", "approvedBy": "thomas", "note": "Thomas 2026-12-18 (~11:05, own word relayed by the orchestrator: \"Du kannst das Gate robot.namedTcps freigeben.\"): named tool TCPs ship as stable in 6.11.4 (plan-2807)" },
+    { "id": "robot.namedTcps", "from": "beta", "to": "stable", "date": "2026-12-18", "approvedBy": "thomas", "note": "Thomas 2026-12-18 (~11:05, own word relayed by the orchestrator: \"Du kannst das Gate robot.namedTcps freigeben.\"): named tool TCPs ship as stable in 6.11.4 (plan-2807)" }
+  ]
+}

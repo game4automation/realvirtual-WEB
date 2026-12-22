@@ -1,0 +1,15 @@
+{
+  "prepared": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "target-not-found: No IKTarget at \"Missing\". Choose a full path or address. Candidates: Target0 #rig-9, TargetExtra #phase0-extra"
+  },
+  "registry": {
+    "ok": false,
+    "kind": "disabled",
+    "reason": "target-not-found: No IKTarget at \"Missing\". Choose a full path or address. Candidates: Target0 #rig-9, TargetExtra #phase0-extra"
+  },
+  "public": {
+    "error": "target-not-found: No IKTarget at \"Missing\". Choose a full path or address. Candidates: Target0 #rig-9, TargetExtra #phase0-extra"
+  }
+}

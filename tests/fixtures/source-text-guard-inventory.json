@@ -1,0 +1,3932 @@
+{
+ "$note": [
+  "Every test, script or config that names src/main.ts, src/core/rv-viewer.ts,",
+  "src/core/hmi/ConnectPanel.tsx or src/core/hmi/connect-store.ts as a PATH (plan-2364).",
+  "Checked by tests/source-text-guard-inventory.node.test.ts; rewritten by",
+  "`node scripts/source-text-guard-inventory.mjs --write`.",
+  "role: guard = reads the file or pins its path; fixture = only writes a file of that name into a temp tree.",
+  "scans: the files the guard has to read. When code moves out of the target, add the new file here AND in the guard.",
+  "anchors: strings the guard pins with toContain(), found in `scans` today. An anchor that is gone means the",
+  "construct moved: re-point the guard, then rewrite this file.",
+  "assertsAbsence: the guard holds a not.toContain / not.toMatch not proven to read an unrelated file;",
+  "such a guard stays green when its code moves;",
+  "its control is to put the forbidden construct into each file of `scans` and see it fail.",
+  "governs (by hand): positive strings marking the block an absence guard is about. Without them the guard",
+  "governs the whole target and has to scan every file the target is split into."
+ ],
+ "guards": [
+  {
+   "guard": "eslint.config.js",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "scripts/eager-core-report.mjs",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "scripts/embed-pro-config.mjs",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "scripts/lib/eager-git-tree.mjs",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "scripts/lib/rv-viewer-api-surface.mjs",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "scripts/measure-socket-eager.mjs",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/aas-plugin-core-guard.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/agpl-attribution.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "rv-watermark"
+   ]
+  },
+  {
+   "guard": "tests/apply-snapshot.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/boot-order.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "await getProjectStore().resolveActiveProject({",
+    "await projectStore.hydrateProjectScenes(openContext);",
+    "const sceneStore = initSceneStore(viewer);",
+    "getProjectStore().attachToSceneStore(sceneStore);"
+   ]
+  },
+  {
+   "guard": "tests/boot-phase-order.browser.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "async function init()",
+    "await bootDev(ctx);"
+   ]
+  },
+  {
+   "guard": "tests/boot-source-absence-controls.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/browser/recording-mode.browser.test.tsx",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-code-bytes.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/boot/boot-viewer.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "import { WebSocketRealtimeInterface } from '../interfaces/websocket-realtime-interface'",
+    "ifaceManager.register(new WebSocketRealtimeInterface())"
+   ],
+   "anchors": [
+    "ifaceManager.register(new WebSocketRealtimeInterface())",
+    "import { WebSocketRealtimeInterface } from '../interfaces/websocket-realtime-interface'"
+   ]
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/viewer/rv-viewer-simulation.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "robotTools.current?.retireRobotMotion?.(this.v.drives)"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/hmi/connect-store.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/connect-store.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/hmi/rv-ik-path-field-renderer.tsx",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/rv-ik-path-field-renderer.tsx"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/hmi/session-overlay-commands.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/session-overlay-commands.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/hmi/robot-path-command-descriptors.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-path-command-descriptors.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/hmi/robot-document-writer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-document-writer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/engine/rv-ik-path.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "component:IKPath"
+   ]
+  },
+  {
+   "guard": "tests/bundle-eager-imports.node.test.ts",
+   "target": "src/core/engine/rv-ik-path-blend.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path-blend.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/bunny-deploy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/collision-derive-commercial-tier.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/collision-derive-commercial-tier.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/commissioning-trust-activation.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "? new SignalBindingManager(this.v.signalStore, this.v.registry)",
+    "clearModel(opts?:",
+    "if (this.v['_loadGeneration'] === loadGeneration && this.documentOpenId === documentGeneration) {",
+    "this.v['_notifyPluginsModelCleared']();",
+    "this.v['_plannerSignalLinking'] && this.v['_loadTrust'].trusted",
+    "this.v['_setModelProvenance'](LOCAL_PROVENANCE);",
+    "this.v['_setModelProvenance'](provenance);"
+   ]
+  },
+  {
+   "guard": "tests/connect-config-writers-hooked.node.test.ts",
+   "target": "src/core/hmi/ConnectPanel.tsx",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/ConnectPanel.tsx",
+    "src/core/hmi/connect/AddInterfaceDialog.tsx",
+    "src/core/hmi/connect/BridgeSection.tsx",
+    "src/core/hmi/connect/BridgesWindow.tsx",
+    "src/core/hmi/connect/BrowseWindow.tsx",
+    "src/core/hmi/connect/ConnectLogDialog.tsx",
+    "src/core/hmi/connect/ConnectStatusLine.tsx",
+    "src/core/hmi/connect/EditInterfaceDialog.tsx",
+    "src/core/hmi/connect/ImportTagTableDialog.tsx",
+    "src/core/hmi/connect/InterfaceCard.tsx",
+    "src/core/hmi/connect/MappingChip.tsx",
+    "src/core/hmi/connect/MqttSettingsFields.tsx",
+    "src/core/hmi/connect/MqttTopicEditDialog.tsx",
+    "src/core/hmi/connect/NvlTelegrams.tsx",
+    "src/core/hmi/connect/SignalListView.tsx",
+    "src/core/hmi/connect/connect-panel-hooks.ts",
+    "src/core/hmi/connect/connect-panel-parts.tsx",
+    "src/core/hmi/connect/fields/ctrlx-fields.tsx",
+    "src/core/hmi/connect/fields/field-controls.tsx",
+    "src/core/hmi/connect/fields/network-fields.tsx",
+    "src/core/hmi/connect/fields/plc-fields.tsx",
+    "src/core/hmi/connect/fields/robot-fields.tsx",
+    "src/core/hmi/connect/nvl-telegram-details.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "connectMutationRefusal()",
+    "creation.create()"
+   ]
+  },
+  {
+   "guard": "tests/connect-config-writers-hooked.node.test.ts",
+   "target": "src/core/hmi/connect-store.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/connect-commands.ts",
+    "src/core/hmi/connect-config-file.ts",
+    "src/core/hmi/connect-config-ops.ts",
+    "src/core/hmi/connect-document-lease.ts",
+    "src/core/hmi/connect-downloads.ts",
+    "src/core/hmi/connect-file-status.ts",
+    "src/core/hmi/connect-file-sync.ts",
+    "src/core/hmi/connect-file-texts.ts",
+    "src/core/hmi/connect-fmu.ts",
+    "src/core/hmi/connect-no-data-watch.ts",
+    "src/core/hmi/connect-ops-limits.ts",
+    "src/core/hmi/connect-panel-readiness.ts",
+    "src/core/hmi/connect-profiles.ts",
+    "src/core/hmi/connect-rest.ts",
+    "src/core/hmi/connect-signal-ops.ts",
+    "src/core/hmi/connect-staleness.ts",
+    "src/core/hmi/connect-state.ts",
+    "src/core/hmi/connect-store.ts",
+    "src/core/hmi/connect-stream.ts",
+    "src/core/hmi/connect-types.ts",
+    "src/core/hmi/connect-update-available.ts",
+    "src/core/hmi/connect-update-store.ts",
+    "src/core/hmi/connect-write-gate-store.ts",
+    "src/core/hmi/connect-write-seat.ts",
+    "src/core/hmi/rv-connect-interface-normalize.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "'If-Match': _ifMatch(rev)",
+    "await addInterface(args.interface, context)",
+    "connectMutationRefusal()",
+    "headers.set('X-Connect-Lease', lease)",
+    "path.startsWith('/config')",
+    "path.startsWith('/signals')",
+    "preparedContext !== context"
+   ]
+  },
+  {
+   "guard": "tests/connect-embed-boot.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "// Expose loadModel",
+    "async function loadModel",
+    "if (!connectEmbedEnabled)",
+    "if (startDecision.entry === 'connect-embed') {",
+    "sceneStore.markGlbActive(identityUrl, label, { transient })",
+    "writeLocalStorage(LS_KEY_MODEL, identityUrl)",
+    "} else if (startDecision.entry"
+   ]
+  },
+  {
+   "guard": "tests/connect-interface-lifecycle-commands.test.ts",
+   "target": "src/core/hmi/ConnectPanel.tsx",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/ConnectPanel.tsx",
+    "src/core/hmi/connect/AddInterfaceDialog.tsx",
+    "src/core/hmi/connect/BridgeSection.tsx",
+    "src/core/hmi/connect/BridgesWindow.tsx",
+    "src/core/hmi/connect/BrowseWindow.tsx",
+    "src/core/hmi/connect/ConnectLogDialog.tsx",
+    "src/core/hmi/connect/ConnectStatusLine.tsx",
+    "src/core/hmi/connect/EditInterfaceDialog.tsx",
+    "src/core/hmi/connect/ImportTagTableDialog.tsx",
+    "src/core/hmi/connect/InterfaceCard.tsx",
+    "src/core/hmi/connect/MappingChip.tsx",
+    "src/core/hmi/connect/MqttSettingsFields.tsx",
+    "src/core/hmi/connect/MqttTopicEditDialog.tsx",
+    "src/core/hmi/connect/NvlTelegrams.tsx",
+    "src/core/hmi/connect/SignalListView.tsx",
+    "src/core/hmi/connect/connect-panel-hooks.ts",
+    "src/core/hmi/connect/connect-panel-parts.tsx",
+    "src/core/hmi/connect/fields/ctrlx-fields.tsx",
+    "src/core/hmi/connect/fields/field-controls.tsx",
+    "src/core/hmi/connect/fields/network-fields.tsx",
+    "src/core/hmi/connect/fields/plc-fields.tsx",
+    "src/core/hmi/connect/fields/robot-fields.tsx",
+    "src/core/hmi/connect/nvl-telegram-details.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "commandRegistry.execute('connect.interfaceRemove'",
+    "const handleRemoveInterface",
+    "const toggleExpand",
+    "if (value?.partial) setVariableImportNotice({ severity: 'warning'",
+    "throw new Error(result.reason)"
+   ]
+  },
+  {
+   "guard": "tests/connect-license-ui.test.tsx",
+   "target": "src/core/hmi/ConnectPanel.tsx",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/ConnectPanel.tsx",
+    "src/core/hmi/connect/AddInterfaceDialog.tsx",
+    "src/core/hmi/connect/BridgeSection.tsx",
+    "src/core/hmi/connect/BridgesWindow.tsx",
+    "src/core/hmi/connect/BrowseWindow.tsx",
+    "src/core/hmi/connect/ConnectLogDialog.tsx",
+    "src/core/hmi/connect/ConnectStatusLine.tsx",
+    "src/core/hmi/connect/EditInterfaceDialog.tsx",
+    "src/core/hmi/connect/ImportTagTableDialog.tsx",
+    "src/core/hmi/connect/InterfaceCard.tsx",
+    "src/core/hmi/connect/MappingChip.tsx",
+    "src/core/hmi/connect/MqttSettingsFields.tsx",
+    "src/core/hmi/connect/MqttTopicEditDialog.tsx",
+    "src/core/hmi/connect/NvlTelegrams.tsx",
+    "src/core/hmi/connect/SignalListView.tsx",
+    "src/core/hmi/connect/connect-panel-hooks.ts",
+    "src/core/hmi/connect/connect-panel-parts.tsx",
+    "src/core/hmi/connect/fields/ctrlx-fields.tsx",
+    "src/core/hmi/connect/fields/field-controls.tsx",
+    "src/core/hmi/connect/fields/network-fields.tsx",
+    "src/core/hmi/connect/fields/plc-fields.tsx",
+    "src/core/hmi/connect/fields/robot-fields.tsx",
+    "src/core/hmi/connect/nvl-telegram-details.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "label: 'Not connected'",
+    "snap.errorKind === 'unreachable' || snap.errorKind === 'timeout'",
+    "snap.errorMessage && !gatewaySetupNeeded",
+    "tabIndex={0}"
+   ]
+  },
+  {
+   "guard": "tests/connect-license-ui.test.tsx",
+   "target": "src/core/hmi/connect-store.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/connect-commands.ts",
+    "src/core/hmi/connect-config-file.ts",
+    "src/core/hmi/connect-config-ops.ts",
+    "src/core/hmi/connect-document-lease.ts",
+    "src/core/hmi/connect-downloads.ts",
+    "src/core/hmi/connect-file-status.ts",
+    "src/core/hmi/connect-file-sync.ts",
+    "src/core/hmi/connect-file-texts.ts",
+    "src/core/hmi/connect-fmu.ts",
+    "src/core/hmi/connect-no-data-watch.ts",
+    "src/core/hmi/connect-ops-limits.ts",
+    "src/core/hmi/connect-panel-readiness.ts",
+    "src/core/hmi/connect-profiles.ts",
+    "src/core/hmi/connect-rest.ts",
+    "src/core/hmi/connect-signal-ops.ts",
+    "src/core/hmi/connect-staleness.ts",
+    "src/core/hmi/connect-state.ts",
+    "src/core/hmi/connect-store.ts",
+    "src/core/hmi/connect-stream.ts",
+    "src/core/hmi/connect-types.ts",
+    "src/core/hmi/connect-update-available.ts",
+    "src/core/hmi/connect-update-store.ts",
+    "src/core/hmi/connect-write-gate-store.ts",
+    "src/core/hmi/connect-write-seat.ts",
+    "src/core/hmi/rv-connect-interface-normalize.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "isConnectDataStale"
+   ]
+  },
+  {
+   "guard": "tests/connect-panel-source-absence-controls.node.test.ts",
+   "target": "src/core/hmi/ConnectPanel.tsx",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/ConnectPanel.tsx",
+    "src/core/hmi/connect/AddInterfaceDialog.tsx",
+    "src/core/hmi/connect/BridgeSection.tsx",
+    "src/core/hmi/connect/BridgesWindow.tsx",
+    "src/core/hmi/connect/BrowseWindow.tsx",
+    "src/core/hmi/connect/ConnectLogDialog.tsx",
+    "src/core/hmi/connect/ConnectStatusLine.tsx",
+    "src/core/hmi/connect/EditInterfaceDialog.tsx",
+    "src/core/hmi/connect/ImportTagTableDialog.tsx",
+    "src/core/hmi/connect/InterfaceCard.tsx",
+    "src/core/hmi/connect/MappingChip.tsx",
+    "src/core/hmi/connect/MqttSettingsFields.tsx",
+    "src/core/hmi/connect/MqttTopicEditDialog.tsx",
+    "src/core/hmi/connect/NvlTelegrams.tsx",
+    "src/core/hmi/connect/SignalListView.tsx",
+    "src/core/hmi/connect/connect-panel-hooks.ts",
+    "src/core/hmi/connect/connect-panel-parts.tsx",
+    "src/core/hmi/connect/fields/ctrlx-fields.tsx",
+    "src/core/hmi/connect/fields/field-controls.tsx",
+    "src/core/hmi/connect/fields/network-fields.tsx",
+    "src/core/hmi/connect/fields/plc-fields.tsx",
+    "src/core/hmi/connect/fields/robot-fields.tsx",
+    "src/core/hmi/connect/nvl-telegram-details.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/connect-settings-defaults-contract.node.test.ts",
+   "target": "src/core/hmi/connect-store.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/connect-commands.ts",
+    "src/core/hmi/connect-config-file.ts",
+    "src/core/hmi/connect-config-ops.ts",
+    "src/core/hmi/connect-document-lease.ts",
+    "src/core/hmi/connect-downloads.ts",
+    "src/core/hmi/connect-file-status.ts",
+    "src/core/hmi/connect-file-sync.ts",
+    "src/core/hmi/connect-file-texts.ts",
+    "src/core/hmi/connect-fmu.ts",
+    "src/core/hmi/connect-no-data-watch.ts",
+    "src/core/hmi/connect-ops-limits.ts",
+    "src/core/hmi/connect-panel-readiness.ts",
+    "src/core/hmi/connect-profiles.ts",
+    "src/core/hmi/connect-rest.ts",
+    "src/core/hmi/connect-signal-ops.ts",
+    "src/core/hmi/connect-staleness.ts",
+    "src/core/hmi/connect-state.ts",
+    "src/core/hmi/connect-store.ts",
+    "src/core/hmi/connect-stream.ts",
+    "src/core/hmi/connect-types.ts",
+    "src/core/hmi/connect-update-available.ts",
+    "src/core/hmi/connect-update-store.ts",
+    "src/core/hmi/connect-write-gate-store.ts",
+    "src/core/hmi/connect-write-seat.ts",
+    "src/core/hmi/rv-connect-interface-normalize.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/connect-write-seat-command.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/connect-write-seat-command.node.test.ts",
+   "target": "src/core/hmi/ConnectPanel.tsx",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/ConnectPanel.tsx",
+    "src/core/hmi/connect/AddInterfaceDialog.tsx",
+    "src/core/hmi/connect/BridgeSection.tsx",
+    "src/core/hmi/connect/BridgesWindow.tsx",
+    "src/core/hmi/connect/BrowseWindow.tsx",
+    "src/core/hmi/connect/ConnectLogDialog.tsx",
+    "src/core/hmi/connect/ConnectStatusLine.tsx",
+    "src/core/hmi/connect/EditInterfaceDialog.tsx",
+    "src/core/hmi/connect/ImportTagTableDialog.tsx",
+    "src/core/hmi/connect/InterfaceCard.tsx",
+    "src/core/hmi/connect/MappingChip.tsx",
+    "src/core/hmi/connect/MqttSettingsFields.tsx",
+    "src/core/hmi/connect/MqttTopicEditDialog.tsx",
+    "src/core/hmi/connect/NvlTelegrams.tsx",
+    "src/core/hmi/connect/SignalListView.tsx",
+    "src/core/hmi/connect/connect-panel-hooks.ts",
+    "src/core/hmi/connect/connect-panel-parts.tsx",
+    "src/core/hmi/connect/fields/ctrlx-fields.tsx",
+    "src/core/hmi/connect/fields/field-controls.tsx",
+    "src/core/hmi/connect/fields/network-fields.tsx",
+    "src/core/hmi/connect/fields/plc-fields.tsx",
+    "src/core/hmi/connect/fields/robot-fields.tsx",
+    "src/core/hmi/connect/nvl-telegram-details.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/consent-url-decline.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "if (outcome === 'granted') initAnalytics();"
+   ]
+  },
+  {
+   "guard": "tests/customer-workspace.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/delivery-baseline.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/delivery-commit-message.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/demo-manifest-invariants.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "/__api/private-models",
+    "import.meta.glob('/public/models/",
+    "resolvePublishedAlias",
+    "scenes/index.json"
+   ]
+  },
+  {
+   "guard": "tests/demo-manifest-invariants.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "availablePublishedScenes",
+    "scenes/index.json"
+   ]
+  },
+  {
+   "guard": "tests/des/drive-run-state-snapshot.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "async function init()"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/des/state-override-lazy-import.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/des/state-vocab-lazy-import.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/des/storage-transfer-timed.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/dev-only-globals.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/dev-toolbar-bundle-absence.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "RV_SERVE_INFO !== null ? applyBootViewProfile(loadedConfig) : loadedConfig"
+   ]
+  },
+  {
+   "guard": "tests/docs-architecture-drift.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/docs-architecture-drift.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/drive-texture-scrolling-feature.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/drive-texture-scrolling-feature.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "function withCoreFeatures("
+   ],
+   "anchors": [
+    "capabilities"
+   ]
+  },
+  {
+   "guard": "tests/eager-class-map.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/eager-core-report.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/eager-delta.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/eager-metric-parity.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/embed-lazy-core-imports.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/experiment-cut-guard.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/ext-boot-seam.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "await loadCustomerExtensions(viewer, () => import('@rv-ext'));",
+    "await registerPrivatePlugins(viewer);"
+   ]
+  },
+  {
+   "guard": "tests/ext-resolver.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/external-axis-feature.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/external-axis-feature.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/external-axis-feature.node.test.ts",
+   "target": "src/core/engine/rv-ik-path.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/external-axis-feature.node.test.ts",
+   "target": "src/core/engine/rv-ik-path-external.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path-external.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/feature-chunks.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/feature-manifest-consistency.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/feature-manifest-consistency.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "import { withCoreFeatures } from './rv-viewer-features'"
+   ]
+  },
+  {
+   "guard": "tests/feature-manifest-consistency.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/feature-manifest-consistency.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-external.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-external.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/feature-manifest-consistency.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-run.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-run.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/feature-setmode-callers.node.test.ts",
+   "target": "src/core/hmi/session-overlay-commands.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/session-overlay-commands.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/field-rules-eval.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/field-rules-eval.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/foreign-model-url-trust.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "openModelUrl",
+    "projectLoadTrustIntent"
+   ]
+  },
+  {
+   "guard": "tests/foreign-project-consent-identity.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/customer-workspace-fixture.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/eager-metric-fixture.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-check.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-check.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-collision.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-collision.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-external.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-external.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-pose.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-pose.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-run.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-run.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-program-export.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-program-export.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/hmi/rv-ik-path-field-renderer.tsx",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/rv-ik-path-field-renderer.tsx"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/hmi/session-overlay-commands.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/session-overlay-commands.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/hmi/robot-path-command-descriptors.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-path-command-descriptors.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/hmi/robot-reach-command.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-reach-command.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/hmi/rv-component-create-via.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/rv-component-create-via.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/hmi/robot-point-editor-persistence.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-point-editor-persistence.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/hmi/robot-document-writer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-document-writer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/engine/rv-ik-path.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/engine/rv-ik-path-blend.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path-blend.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/engine/rv-ik-path-external.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path-external.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/engine/rv-collision-pose-check.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-collision-pose-check.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/robot-program/rv-robot-postprocessor.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/robot-program/rv-robot-postprocessor.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/robot-program/rv-ik-path-to-program.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/robot-program/rv-ik-path-to-program.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/robot-program/vendors/rv-abb-rapid.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/robot-program/vendors/rv-abb-rapid.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/helpers/robotics-phase0-modules.ts",
+   "target": "src/core/robot-program/vendors/rv-sew-srlprg.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/robot-program/vendors/rv-sew-srlprg.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/historian-trend-plugin.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    ".use(new HistorianTrendPlugin(), 'core')",
+    "import { HistorianTrendPlugin } from '../plugins/historian-trend-plugin'"
+   ]
+  },
+  {
+   "guard": "tests/historian-trend-plugin.test.ts",
+   "target": "src/core/hmi/connect-store.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/connect-commands.ts",
+    "src/core/hmi/connect-config-file.ts",
+    "src/core/hmi/connect-config-ops.ts",
+    "src/core/hmi/connect-document-lease.ts",
+    "src/core/hmi/connect-downloads.ts",
+    "src/core/hmi/connect-file-status.ts",
+    "src/core/hmi/connect-file-sync.ts",
+    "src/core/hmi/connect-file-texts.ts",
+    "src/core/hmi/connect-fmu.ts",
+    "src/core/hmi/connect-no-data-watch.ts",
+    "src/core/hmi/connect-ops-limits.ts",
+    "src/core/hmi/connect-panel-readiness.ts",
+    "src/core/hmi/connect-profiles.ts",
+    "src/core/hmi/connect-rest.ts",
+    "src/core/hmi/connect-signal-ops.ts",
+    "src/core/hmi/connect-staleness.ts",
+    "src/core/hmi/connect-state.ts",
+    "src/core/hmi/connect-store.ts",
+    "src/core/hmi/connect-stream.ts",
+    "src/core/hmi/connect-types.ts",
+    "src/core/hmi/connect-update-available.ts",
+    "src/core/hmi/connect-update-store.ts",
+    "src/core/hmi/connect-write-gate-store.ts",
+    "src/core/hmi/connect-write-seat.ts",
+    "src/core/hmi/rv-connect-interface-normalize.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "if (topic === undefined) return { signals: edit([...(iface.signals ?? [])]) };",
+    "topics: topics.map(t => (t.topic === topic ? { ...t, signals: edit([...(t.signals ?? [])]) } : t)),"
+   ]
+  },
+  {
+   "guard": "tests/hosted-boot-served-project.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "!await guardHeavyRestore(hostedBoot.docId, hostedBoot.docName)",
+    "!urlGlb && !urlDoc && !hostedStartApplies)) ? 'empty' : null)",
+    "'hosted-start-unresolved'",
+    "'projecturl-start-unresolved'",
+    "autoOpenProjectsDashboard();",
+    "await projectStore.hydrateProjectScenes(openContext);",
+    "await requireHostedPassword(appConfig);",
+    "await sceneStore.openDocument(hostedBoot.docId, { openContext: { ...openContext, failureReport: 'hosted-start' }, name: hostedBoot.docName, modeDecidedByCaller: true, intent: 'resume', startLayoutEditorExplicit: hostedBoot.mode === 'editor' });",
+    "code: 'hosted-start-failed'",
+    "const activeId = readActiveId();",
+    "const hostedStart = ctx.servedProjectUrl && viewer.modes.lockedMode === null && appConfig.hostedDeploy === true",
+    "const hostedStartApplies = hostedStart !== null || deepLinkApplies;",
+    "ctx.servedFromQuery = (urlParams.get('projectUrl') ?? '').trim() !== '';",
+    "hostedBoot.kind === 'document' && hostedBoot.deepLink",
+    "hostedStart: ctx.hostedStartMode,",
+    "if (decideStartModel({ sceneRouted, hostedStartApplies }).resumeSavedScene) {",
+    "openDocumentLink(urlDoc, {",
+    "published: ctx.publishedBootMode,",
+    "readProjectStart(getProjectStore().getProject())",
+    "remoteRequired: true",
+    "resolveActiveProject({",
+    "resolveHostedBoot({",
+    "resolveServedProjectUrl(",
+    "resume: ctx.resumeBootMode,",
+    "sceneRouted = true;",
+    "showLoadingError(",
+    "url: urlMode,",
+    "} else if (hostedBoot.kind === 'dashboard') {"
+   ]
+  },
+  {
+   "guard": "tests/ik-arm-flags.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/ik-arm-flags.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/ik-path-claim-pause-visible.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "import { bootViewer } from './boot/boot-viewer';",
+    "import { bootCorePlugins } from './boot/boot-core-plugins';"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/ik-path-claim-pause-visible.node.test.ts",
+   "target": "src/core/engine/rv-ik-path.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "import('./rv-ik-path-pause-report')",
+    "private pauseForAxisOwnership()",
+    "private resumeAfterAxisOwnership()"
+   ]
+  },
+  {
+   "guard": "tests/ik-path-internals-keys.node.test.ts",
+   "target": "src/core/engine/rv-ik-path-blend.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/engine/rv-ik-path-blend.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/ik-target-bind-st-customer.node.test.ts",
+   "target": "src/core/hmi/robot-path-command-descriptors.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-path-command-descriptors.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "./ik-target-bind-st-command",
+    "import('./ik-target-bind-st-command')"
+   ]
+  },
+  {
+   "guard": "tests/inspector-gallery-gate.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "get('rvDev') === 'inspector-gallery'",
+    "import('../core/hmi/dev/mount-inspector-gallery')"
+   ]
+  },
+  {
+   "guard": "tests/invariants-checkpoint-wiring.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "from '../engine/rv-invariants'",
+    "import.meta.env.DEV"
+   ]
+  },
+  {
+   "guard": "tests/invariants-off-in-production.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "import.meta.env.DEV",
+    "rv-invariants"
+   ]
+  },
+  {
+   "guard": "tests/kiosk-mode-lock.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    ".register({ id: 'viewer'",
+    "lockedModeOf(appConfig)",
+    "resolveActiveProject({",
+    "resolveBundledResumeTarget({",
+    "viewer.modes.lock(configuredModeLock, { source: 'deployment' })"
+   ]
+  },
+  {
+   "guard": "tests/layout-load-without-planner.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "deferPlacements: true,",
+    "this.v.placements.materializeDeferred(collectDeferredPlacements(result.root, this._currentModelScope))"
+   ]
+  },
+  {
+   "guard": "tests/library-delivery.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/library-document-scope.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/library-document-scope.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "Phase 4 — planner placements"
+   ],
+   "anchors": [
+    "Phase 4 — planner placements"
+   ]
+  },
+  {
+   "guard": "tests/library-loader-wiring.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/line-lazy-pieces.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "import type { RendererKind } from './core/rv-viewer';"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/mesh-export-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/mesh-export-lazy.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/motion-target-markers.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/motion-target-markers.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/mu-data-api-loading.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/mu-data-constant-boundary.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/mu-data-constant-boundary.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/mu-data-json-ui-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/mujoco-commercial-tier.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "async function init()"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/operator-panel-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/operator-panel-lazy.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "./hmi/operator-devices/WebOperatorPanelHost"
+   ]
+  },
+  {
+   "guard": "tests/parametric-blueprint-help.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/parametric-blueprint-labels.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/parametric-blueprint-mosaic.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "async function init()"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/parametric-editor-structure.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "async function init()"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/parametric-native-consent-ui.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/path-point-ghost-parity.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/path-point-ghost-parity.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/perf/frame-stats-webgpu-counters.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/placement-uber-shared-master.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "get placementUberMaterial(): RVUberMaterial | null"
+   ],
+   "anchors": [
+    "const modelRootsToClear = this.v['_modelRootsOnScene']();",
+    "documentRoots: modelRootsToClear,",
+    "ensureUberMaterial(): RVUberMaterial",
+    "get placementUberMaterial(): RVUberMaterial | null",
+    "if (this._lastLoadResult)",
+    "return this.ensureUberMaterial();",
+    "sharedUber: this.v.ensureUberMaterial()",
+    "this._uberMaterial = createUberMaterial(this.isWebGPU)"
+   ]
+  },
+  {
+   "guard": "tests/planner-chunk-boot.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "const errorCard = document.getElementById('loading-error')!.classList;",
+    "if (!await bootViewer(ctx)) return;"
+   ]
+  },
+  {
+   "guard": "tests/primitive-feature-activation.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/primitive-feature-activation.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/private-internal-gate.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/problems-clear-per-load.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/project-replace-preview.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/projects-preview.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/reference-integrate-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/reference-integrate-lazy.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/reference-retarget-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/renderer-settings-gating.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/resume-last-mode.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "attachDocumentModeTracking(viewer,",
+    "await readDocumentMode(",
+    "await sceneStore.openDocument(doc.id, { openContext, name: doc.name, modeDecidedByCaller: true, intent: 'resume' })",
+    "const bootTarget = resolveBootMode(",
+    "published: ctx.publishedBootMode,",
+    "resume: ctx.resumeBootMode,",
+    "url: urlMode,",
+    "} else if (target.source === 'defaultModel' && target.asset) {",
+    "} else if (target.source === 'remembered' && target.asset) {"
+   ]
+  },
+  {
+   "guard": "tests/robot-export-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-export-lazy.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-tools.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "./rv-mcp-robot-program-export"
+   ]
+  },
+  {
+   "guard": "tests/robot-export-lazy.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-check.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-check.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-export-lazy.node.test.ts",
+   "target": "src/plugins/mcp-bridge/rv-mcp-robot-program-export.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/plugins/mcp-bridge/rv-mcp-robot-program-export.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "robot-program/"
+   ]
+  },
+  {
+   "guard": "tests/robot-export-lazy.node.test.ts",
+   "target": "src/core/hmi/rv-ik-path-field-renderer.tsx",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/rv-ik-path-field-renderer.tsx",
+    "src/core/hmi/rv-ik-path-field-renderer.body.tsx"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "./RobotProgramExportRow"
+   ]
+  },
+  {
+   "guard": "tests/robot-export-lazy.node.test.ts",
+   "target": "src/core/hmi/robot-reach-command.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/hmi/robot-reach-command.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-ghost-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-ghost-lazy.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-point-editor-lock.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-point-editor-lock.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-tool-tcp-port.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robot-tool-tcp-port.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/robotics-phase0-graph.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/rv-cinematic-assets.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/rv-commissioning-mode.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "register({ id: 'commissioning', label: 'Commissioning', icon: 'Handyman', order: 35 })"
+   ]
+  },
+  {
+   "guard": "tests/rv-left-panel.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "INSPECTOR_PANEL_WIDTH",
+    "getCurrentViewportOffset"
+   ]
+  },
+  {
+   "guard": "tests/rv-mcp-link-tools.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "CONNECT embed",
+    "const shareBootParams = effectiveShareBootParams(",
+    "const urlMode = shareBootParams.get('mode')",
+    "const urlModel = params.get('model')",
+    "const urlOption = params.get('option')",
+    "const urlScene = shareBootParams.get('scene')",
+    "enterBootMode(bootModeHost, bootTarget.mode,",
+    "if (!sceneRouted && urlDoc)",
+    "if (decideStartModel({ sceneRouted, urlGlb }).openShare && urlGlb)",
+    "location.search",
+    "url: urlMode,",
+    "window.location.search"
+   ]
+  },
+  {
+   "guard": "tests/rv-scene-transient.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "sceneStore.markGlbActive(identityUrl, label, { transient })"
+   ]
+  },
+  {
+   "guard": "tests/rv-share-boot.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    ".use(new SharePlugin(), 'core')",
+    "const shareBootParams = effectiveShareBootParams(",
+    "const urlDoc = urlDocNew ? null : rawUrlDoc;",
+    "const urlDocNew = rawUrlDoc === 'new';",
+    "const urlModel = params.get('model')",
+    "const urlScene = shareBootParams.get('scene')",
+    "if (decideStartModel({ sceneRouted, hostedStartApplies }).resumeSavedScene) {",
+    "if (decideStartModel({ sceneRouted, urlGlb }).openShare && urlGlb)",
+    "readActiveId()",
+    "sceneRouted = true;"
+   ]
+  },
+  {
+   "guard": "tests/rv-share-boot.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "return withLoadTrust(this._trustSlot, trust, () => this.v['_loadSceneInner'](scene, trust, opts));",
+    "this.v['_plannerSignalLinking'] && this.v['_loadTrust'].trusted",
+    "withLoadTrust(this._trustSlot, ticket.trust, () => this.v['_loadModelInner'](url, options"
+   ]
+  },
+  {
+   "guard": "tests/rv-sound-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/rv-viewer-api.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "MIN_AUTHORING_GROUND_EXTENT",
+    "_cameraManager",
+    "_panelFitScale(",
+    "_updateGroundPlane(center: Vector3, fullExtent: number)",
+    "_visualSettings",
+    "animateCameraTo(",
+    "async loadModel(",
+    "async reloadModel()",
+    "cancelCameraAnimation(",
+    "clearHighlight()",
+    "clearModel()",
+    "export class RVViewer",
+    "export function callPlugin",
+    "export interface RVViewerOptions",
+    "export type { ViewportOffset } from './rv-camera-manager'",
+    "filterDrives(",
+    "filterNodes(",
+    "get camera()",
+    "get connectionState()",
+    "highlightByPath(",
+    "markRenderDirty()",
+    "markShadowsDirty()",
+    "readonly contextMenu",
+    "readonly controls: OrbitControls",
+    "readonly leftPanelManager",
+    "readonly loop: SimulationLoop",
+    "readonly renderer: Renderer",
+    "readonly scene: Scene",
+    "readonly selectionManager",
+    "readonly uiRegistry",
+    "recompileMaterials(",
+    "requestAnimationFrame(",
+    "setConnectionState(",
+    "static async create(",
+    "use(plugin: RVViewerPlugin, origin?: PluginOrigin)",
+    "v.on('layout-drag-end', () => v['_queueGroundFit']())"
+   ]
+  },
+  {
+   "guard": "tests/rv-viewer-helpers.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/rv-viewer-hover-emit-node-change.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/save-as-draft-origin.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/scene-ready-contract.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "if (info.aborted || info.materialized <= 0) return;",
+    "if (served !== null && served === this.v['_sceneGeneration']) return;",
+    "native-consent",
+    "this.v.emit('model-loaded', { result });",
+    "this.v.placements.sealLoad();"
+   ]
+  },
+  {
+   "guard": "tests/scene-store-mode-decision.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "await sceneStore.openDocument(doc.id, { openContext, name: doc.name, modeDecidedByCaller: true, intent: 'resume' });",
+    "await sceneStore.openDocument(hostedBoot.docId, { openContext: { ...openContext, failureReport: 'hosted-start' }, name: hostedBoot.docName, modeDecidedByCaller: true, intent: 'resume', startLayoutEditorExplicit: hostedBoot.mode === 'editor' });",
+    "modeDecidedByCaller",
+    "openDocument: (id, project) => openDeepLinkDocument(ctx, id, project, { ...openContext, failureReport: 'deferred' }),"
+   ]
+  },
+  {
+   "guard": "tests/script-trust.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/served-bytes-seam.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "data = await decryptServedBytes(data, url)",
+    "decryptingStatusFor(data)"
+   ]
+  },
+  {
+   "guard": "tests/share-decrypt-tier.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "bootSharedGlb(",
+    "registerPrivatePlugins("
+   ]
+  },
+  {
+   "guard": "tests/share-external-references.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "const urlModel = params.get('model')",
+    "if (!outcome.ok)",
+    "if (decideStartModel({ sceneRouted, urlGlb }).openShare && urlGlb)",
+    "sceneRouted = true;"
+   ]
+  },
+  {
+   "guard": "tests/share-external-references.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "loadKinematicsSidecar: options?.selfContained ? false : undefined",
+    "options?.selfContained ? Promise.resolve({} as ModelConfig) : loadModelJsonConfig(url)",
+    "options?.selfContained ? Promise.resolve({}) : loadModelSettingsConfig(url)"
+   ]
+  },
+  {
+   "guard": "tests/share-scripts-run.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "new WebComponentPlugin({ allowScripts: params.has('scripts') && !params.get('glb') })"
+   ]
+  },
+  {
+   "guard": "tests/share-viewer-lock.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "allowScripts: params.has('scripts') && !params.get('glb')",
+    "const bootTarget = resolveBootMode(",
+    "const rawUrlDoc = shareBootParams.get('doc')",
+    "const shareBootParams = effectiveShareBootParams(",
+    "const urlMode = shareBootParams.get('mode')",
+    "shareBootParams.get('doc') === 'new'",
+    "shareTierPolicy(shareTier).viewerLock && viewer.modes.has('viewer')",
+    "viewer.modes.lock('viewer', { source: 'demo'"
+   ]
+  },
+  {
+   "guard": "tests/sign-feature-activation.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/sign-feature-activation.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/sim-rendering-command.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "await bootViewer(ctx)",
+    "if (isRenderingMode(mode)) setRenderingMode(mode)",
+    "params.has('rendering')"
+   ]
+  },
+  {
+   "guard": "tests/sim-setting-background.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    "getSimBackgroundSettings().keepSimulatingInBackground",
+    "setClockSource(",
+    "subscribeSimBackgroundSettings("
+   ]
+  },
+  {
+   "guard": "tests/snapshot-windows-edges.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/socket-load-detection.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/stage-public-demo.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/stats-registry.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "setActiveStatsRegistry(v.componentStats)"
+   ]
+  },
+  {
+   "guard": "tests/storage-locations/storage-locations-component.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/storage-locations/storage-transfer-schema.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/storage-locations/storage-transfer-schema.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/terms-gate-boot.browser.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": [
+    ".then(() => configureUsageGate(appConfig.termsOnFirstAction))",
+    ".then(() => startAnalyticsConsent())",
+    "await RVViewer.create(",
+    "await fetchAppConfig()",
+    "from '../core/hmi/usage-gate'",
+    "if (__RV_TERMS_GATE__ === 'off') startAnalyticsConsent();",
+    "if (outcome === 'granted') initAnalytics();",
+    "reserveUsageGate()"
+   ]
+  },
+  {
+   "guard": "tests/usecase-entry-quiet.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [
+    "else if (!isUseCaseEntry())"
+   ],
+   "anchors": []
+  },
+  {
+   "guard": "tests/variants/variants-lazy.node.test.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/view-profile.test.ts",
+   "target": "src/main.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/main.ts",
+    "src/boot/boot-context.ts",
+    "src/boot/boot-core-plugins.ts",
+    "src/boot/boot-dev.ts",
+    "src/boot/boot-document-link.ts",
+    "src/boot/boot-load-model.ts",
+    "src/boot/boot-mode-apply.ts",
+    "src/boot/boot-start-model.ts",
+    "src/boot/boot-viewer-service.ts",
+    "src/boot/boot-viewer.ts",
+    "src/boot/rv-connect-register-arrival.ts",
+    "src/boot/rv-entry-view-preset.ts",
+    "src/boot/rv-viewer-cam-fragment.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": [
+    "RV_SERVE_INFO !== null ? applyBootViewProfile(loadedConfig) : loadedConfig",
+    "lockedModeOf(appConfig)",
+    "setAppConfig(appConfig)"
+   ]
+  },
+  {
+   "guard": "tests/viewer-events-extraction.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "raw-import",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": true,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/vite-asset-404-guard.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "fixture",
+   "scans": [
+    "src/core/rv-viewer.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "tests/webgpu-guards.node.test.ts",
+   "target": "src/core/rv-viewer.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/core/rv-viewer.ts",
+    "src/core/rv-viewer-features.ts",
+    "src/core/viewer/rv-camera-snapshot.ts",
+    "src/core/viewer/rv-collision-derive-activation.ts",
+    "src/core/viewer/rv-model-switch-dispose.ts",
+    "src/core/viewer/rv-render-quality-overrides.ts",
+    "src/core/viewer/rv-viewer-boot.ts",
+    "src/core/viewer/rv-viewer-capture.ts",
+    "src/core/viewer/rv-viewer-model-load.ts",
+    "src/core/viewer/rv-viewer-open-guard.ts",
+    "src/core/viewer/rv-viewer-plugin-host.ts",
+    "src/core/viewer/rv-viewer-render-loop.ts",
+    "src/core/viewer/rv-viewer-simulation-settings.ts",
+    "src/core/viewer/rv-viewer-simulation.ts",
+    "src/core/viewer/rv-viewer-visual-settings.ts",
+    "src/core/viewer/selection-outline-load-policy.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  },
+  {
+   "guard": "vite.config.ts",
+   "target": "src/main.ts",
+   "reads": "path",
+   "role": "guard",
+   "scans": [
+    "src/main.ts"
+   ],
+   "assertsAbsence": false,
+   "governs": [],
+   "anchors": []
+  }
+ ]
+}

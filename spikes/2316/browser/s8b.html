@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- plan-2316 Phase A2, S8b (spike): rope scenes in the browser, tube render, frame statistics.
+     Served by the Vite dev server: /spikes/2316/browser/s8b.html?scene=pendulum|circle|circle1ms|recompile -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>plan-2316 S8b rope spike</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #14181c; color: #cfd8dc; font: 13px/1.4 monospace; overflow: hidden; }
+    #hud { position: fixed; left: 12px; top: 10px; white-space: pre; }
+  </style>
+</head>
+<body>
+  <div id="hud">loading MuJoCo...</div>
+  <script type="module" src="./s8b.ts"></script>
+</body>
+</html>

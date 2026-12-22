@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Pinned so the checked-in wasm is reproducible from this source.
+[toolchain]
+channel = "1.99.1"
+targets = ["wasm32-unknown-unknown"]

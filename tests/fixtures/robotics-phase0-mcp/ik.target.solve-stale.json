@@ -1,0 +1,19 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "index": 0,
+      "targetPath": "#rig-9"
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": false,
+    "kind": "stale",
+    "reason": "The active document changed during the call — nothing was written; retry"
+  },
+  "public": {
+    "error": "The active document changed during the call — nothing was written; retry"
+  }
+}

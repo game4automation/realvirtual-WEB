@@ -1,0 +1,21 @@
+{
+  "prepared": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "invalid-rail-frozen: Invalid frozen rail data."
+  },
+  "registry": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "Invalid frozen rail data.",
+    "details": {
+      "ok": false,
+      "code": "invalid-rail-frozen"
+    }
+  },
+  "public": {
+    "error": "Invalid frozen rail data.",
+    "ok": false,
+    "code": "invalid-rail-frozen"
+  }
+}

@@ -1,0 +1,2871 @@
+{
+  "version": 1,
+  "dt": 0.016666666666666666,
+  "scenarios": {
+    "plainRoles": {
+      "stages": [
+        {
+          "label": "apart",
+          "ticks": 1,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "contact",
+          "ticks": 3,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Block\u0000Asset/Robot"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "apart-but-latched",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Block\u0000Asset/Robot"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "reset-while-apart",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "still-apart",
+          "ticks": 6,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "contact-again",
+          "ticks": 7,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Block\u0000Asset/Robot"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "reset-inside-contact",
+          "ticks": 7,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "relatched",
+          "ticks": 8,
+          "bodies": [
+            {
+              "key": "Asset/Block",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/OtherBlock",
+              "role": "Environment",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Robot",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Tool",
+              "role": "Tool",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Block\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Robot\u0000Asset/Tool",
+              "roles": [
+                "Robot",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Robot",
+              "roles": [
+                "Robot",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Block\u0000Asset/Tool",
+              "roles": [
+                "Environment",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/OtherBlock\u0000Asset/Tool",
+              "roles": [
+                "Tool",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Block\u0000Asset/Robot"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        }
+      ],
+      "poses": [
+        {
+          "value": 0,
+          "status": "ok",
+          "collided": true,
+          "hits": [
+            "Asset/Block\u0000Asset/Robot"
+          ],
+          "roles": [
+            "Robot",
+            "Environment"
+          ],
+          "minGapMm": 0,
+          "minGapKind": "box-lower-bound",
+          "minGapMovingMm": 0,
+          "minGapMovingKind": "triangle-box-lower-bound",
+          "nearest": "Asset/Block\u0000Asset/Robot",
+          "nearestMoving": "Asset/Block\u0000Asset/Robot",
+          "skippedOtherRobots": 0
+        },
+        {
+          "value": 180,
+          "status": "ok",
+          "collided": false,
+          "hits": [],
+          "roles": null,
+          "minGapMm": 1699.999976158142,
+          "minGapKind": "box-lower-bound",
+          "minGapMovingMm": 1699.999976158142,
+          "minGapMovingKind": "triangle-box-lower-bound",
+          "nearest": "Asset/Block\u0000Asset/Robot",
+          "nearestMoving": "Asset/Block\u0000Asset/Robot",
+          "skippedOtherRobots": 0
+        }
+      ]
+    },
+    "authoredOverlap": {
+      "stages": [
+        {
+          "label": "initial-overlap",
+          "ticks": 2,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "baseline",
+                "authoredStill": true
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-authored-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "reset",
+          "ticks": 2,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "baseline",
+                "authoredStill": true
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-authored-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "after-reset",
+          "ticks": 3,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "baseline",
+                "authoredStill": true
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-authored-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "startOverlap": {
+      "stages": [
+        {
+          "label": "initial-overlap",
+          "ticks": 2,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "baseline",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-start-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "separated",
+          "ticks": 3,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-start-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "contact-after-separation",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Machine\u0000Asset/Other"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-start-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "reset",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-start-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "after-reset",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Other",
+              "role": "Environment",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Asset/Other",
+              "roles": [
+                "Machine",
+                "Environment"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Machine\u0000Asset/Other"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": [
+            {
+              "code": "collision-start-overlap",
+              "severity": "info",
+              "bodyKeys": [
+                "Asset/Machine",
+                "Asset/Other"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "muSpawn": {
+      "CollisionRoleForMUs": "Workpiece",
+      "stages": [
+        {
+          "label": "before-spawn",
+          "ticks": 1,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "spawned-apart",
+          "ticks": 2,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "contact",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Machine\u0000mu:SpawnedPart"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "apart-but-latched",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Machine\u0000mu:SpawnedPart"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "reset",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "after-reset",
+          "ticks": 6,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "removed",
+          "ticks": 7,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        }
+      ]
+    },
+    "grip": {
+      "CollisionRoleForMUs": "Workpiece",
+      "stages": [
+        {
+          "label": "before-spawn",
+          "ticks": 1,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "spawned-apart",
+          "ticks": 2,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "gripper-registered",
+          "ticks": 3,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Gripper",
+              "role": "Tool",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Gripper",
+              "roles": [
+                "Machine",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Gripper\u0000mu:SpawnedPart",
+              "roles": [
+                "Tool",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "held",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Gripper",
+              "role": "Tool",
+              "parts": 2
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Gripper",
+              "roles": [
+                "Machine",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "held-part-contact",
+          "ticks": 6,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Gripper",
+              "role": "Tool",
+              "parts": 2
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Gripper",
+              "roles": [
+                "Machine",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Machine\u0000Gripper",
+            "Asset/Machine\u0000mu:SpawnedPart"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 2
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "held-reset",
+          "ticks": 6,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Gripper",
+              "role": "Tool",
+              "parts": 2
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Gripper",
+              "roles": [
+                "Machine",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "held-relatched",
+          "ticks": 7,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Gripper",
+              "role": "Tool",
+              "parts": 2
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Gripper",
+              "roles": [
+                "Machine",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Machine\u0000Gripper",
+            "Asset/Machine\u0000mu:SpawnedPart"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 2
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "released",
+          "ticks": 8,
+          "bodies": [
+            {
+              "key": "Asset/Machine",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "Gripper",
+              "role": "Tool",
+              "parts": 1
+            },
+            {
+              "key": "mu:SpawnedPart",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Machine\u0000Gripper",
+              "roles": [
+                "Machine",
+                "Tool"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Asset/Machine\u0000mu:SpawnedPart",
+              "roles": [
+                "Machine",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Gripper\u0000mu:SpawnedPart",
+              "roles": [
+                "Tool",
+                "Workpiece"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Machine\u0000Gripper",
+            "Asset/Machine\u0000mu:SpawnedPart"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 2
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        }
+      ]
+    },
+    "placements": {
+      "stages": [
+        {
+          "label": "apart",
+          "ticks": 1,
+          "bodies": [
+            {
+              "key": "Probe",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "StationA/Table",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "StationB/Table",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Probe\u0000StationA/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Probe\u0000StationB/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "station-b-contact",
+          "ticks": 3,
+          "bodies": [
+            {
+              "key": "Probe",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "StationA/Table",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "StationB/Table",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Probe\u0000StationA/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Probe\u0000StationB/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Probe\u0000StationB/Table"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "station-a-contact",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Probe",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "StationA/Table",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "StationB/Table",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Probe\u0000StationA/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Probe\u0000StationB/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Probe\u0000StationA/Table",
+            "Probe\u0000StationB/Table"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 2
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "reset",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Probe",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "StationA/Table",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "StationB/Table",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Probe\u0000StationA/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Probe\u0000StationB/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "station-a-relatched",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Probe",
+              "role": "Robot",
+              "parts": 1
+            },
+            {
+              "key": "StationA/Table",
+              "role": "Machine",
+              "parts": 1
+            },
+            {
+              "key": "StationB/Table",
+              "role": "Machine",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Probe\u0000StationA/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            },
+            {
+              "key": "Probe\u0000StationB/Table",
+              "roles": [
+                "Machine",
+                "Robot"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Probe\u0000StationA/Table"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        }
+      ]
+    },
+    "machining": {
+      "stages": [
+        {
+          "label": "apart",
+          "ticks": 1,
+          "bodies": [
+            {
+              "key": "Asset/Cutter",
+              "role": "Cutter",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Workpiece",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Cutter\u0000Asset/Workpiece",
+              "roles": [
+                "Workpiece",
+                "Cutter"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "spindle-on-contact",
+          "ticks": 3,
+          "bodies": [
+            {
+              "key": "Asset/Cutter",
+              "role": "Cutter",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Workpiece",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Cutter\u0000Asset/Workpiece",
+              "roles": [
+                "Workpiece",
+                "Cutter"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [
+            "Asset/Cutter\u0000Asset/Workpiece"
+          ],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "spindle-off-contact",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Asset/Cutter",
+              "role": "Cutter",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Workpiece",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Cutter\u0000Asset/Workpiece",
+              "roles": [
+                "Workpiece",
+                "Cutter"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Cutter\u0000Asset/Workpiece"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": false
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "reset-inside-contact",
+          "ticks": 4,
+          "bodies": [
+            {
+              "key": "Asset/Cutter",
+              "role": "Cutter",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Workpiece",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Cutter\u0000Asset/Workpiece",
+              "roles": [
+                "Workpiece",
+                "Cutter"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "relatched",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Asset/Cutter",
+              "role": "Cutter",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Workpiece",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Cutter\u0000Asset/Workpiece",
+              "roles": [
+                "Workpiece",
+                "Cutter"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [
+            "Asset/Cutter\u0000Asset/Workpiece"
+          ],
+          "suppressed": [],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": true
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 1
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "spindle-on-unlatches",
+          "ticks": 5,
+          "bodies": [
+            {
+              "key": "Asset/Cutter",
+              "role": "Cutter",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Workpiece",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Cutter\u0000Asset/Workpiece",
+              "roles": [
+                "Workpiece",
+                "Cutter"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [
+            "Asset/Cutter\u0000Asset/Workpiece"
+          ],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        },
+        {
+          "label": "still-suppressed",
+          "ticks": 6,
+          "bodies": [
+            {
+              "key": "Asset/Cutter",
+              "role": "Cutter",
+              "parts": 1
+            },
+            {
+              "key": "Asset/Workpiece",
+              "role": "Workpiece",
+              "parts": 1
+            }
+          ],
+          "candidates": [
+            {
+              "key": "Asset/Cutter\u0000Asset/Workpiece",
+              "roles": [
+                "Workpiece",
+                "Cutter"
+              ],
+              "state": {
+                "state": "armed",
+                "authoredStill": false
+              }
+            }
+          ],
+          "activeHits": [],
+          "suppressed": [
+            "Asset/Cutter\u0000Asset/Workpiece"
+          ],
+          "signals": [
+            {
+              "name": "CollisionActive",
+              "type": "PLCInputBool",
+              "value": false
+            },
+            {
+              "name": "CollisionCount",
+              "type": "PLCInputInt",
+              "value": 0
+            },
+            {
+              "name": "ResetCollisions",
+              "type": "PLCOutputBool",
+              "value": true
+            }
+          ],
+          "problems": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "mujocoPackageVersion": "4.0.1",
+  "nodeVersion": "v26.13.0",
+  "timestamp": "2026-11-19T11:20:08.658Z",
+  "units": {
+    "length": "mm",
+    "speed": "mm/s",
+    "cost": "ms",
+    "heap": "bytes"
+  },
+  "results": {
+    "bindingSurface": {
+      "mj_compile": true,
+      "mj_recompile": false,
+      "parseXMLString": true,
+      "mj_saveXMLString": false,
+      "mj_saveLastXML": true,
+      "mj_copyBack": true,
+      "mjs_makeFlex": true,
+      "mjs_attach": true,
+      "mjs_delete": true,
+      "mj_getState": true,
+      "mj_setState": true,
+      "emptyMjSpecConstructor": false
+    },
+    "specVsText": {
+      "spec": {
+        "nq": 183,
+        "nv": 183,
+        "nbody": 64,
+        "neq": 3,
+        "nmocap": 2,
+        "nflex": 1,
+        "nflexvert": 61,
+        "timestep": 0.002,
+        "integrator": 4,
+        "ropeMassKg": 0.4500000000000004,
+        "flexSolref": [
+          0.004,
+          1
+        ],
+        "flexRadius": [
+          0.006
+        ],
+        "flexDamping": [
+          0.005000000000000001
+        ],
+        "eqSolref": [
+          0.004,
+          1,
+          0.004,
+          1,
+          0.004,
+          1
+        ],
+        "stiffnessSum": 0,
+        "bendingSum": 5487.360328110994
+      },
+      "text": {
+        "nq": 243,
+        "nv": 243,
+        "nbody": 124,
+        "neq": 3,
+        "nmocap": 2,
+        "nflex": 1,
+        "nflexvert": 61,
+        "timestep": 0.002,
+        "integrator": 4,
+        "ropeMassKg": 0.4500000000000004,
+        "flexSolref": [
+          0.004,
+          1
+        ],
+        "flexRadius": [
+          0.006
+        ],
+        "flexDamping": [
+          0.005000000000000001
+        ],
+        "eqSolref": [
+          0.004,
+          1,
+          0.004,
+          1,
+          0.004,
+          1
+        ],
+        "stiffnessSum": 0,
+        "bendingSum": 17995.36032811099
+      },
+      "sameShape": false,
+      "startDiffMm": 1.1102230246251565e-13,
+      "maxTrajectoryDiffMm": 1.9072277481377853,
+      "diffAfter1sMm": 4.440892098500626e-13,
+      "simulatedSeconds": 7,
+      "notes": [
+        "new MjSpec() not bound: empty spec only via parseXMLString(\"<mujoco/>\")",
+        "nullable \"default\" arguments reject null: mjs_getSpecDefault(spec) must be passed",
+        "mjs_makeFlex: type \"direct\" takes no points/elements, so only grid/box/... shapes; nullable strings (dof, file) reject null"
+      ]
+    },
+    "recompileMidRun": [
+      {
+        "backend": "mjSpec",
+        "stateKept": true,
+        "compileMs": 1.5864000000001397,
+        "swapMs": 0.9537000000000262,
+        "identicalToControlBeforeMm": 0,
+        "timeJumpS": 0,
+        "positionJumpMm": 0,
+        "velocityJumpMmS": 0,
+        "eqActiveKept": true,
+        "mocapKept": true,
+        "stiffnessBefore": 5487.360328110994,
+        "stiffnessAfter": 5509.735166805574,
+        "parametersTookEffect": true,
+        "continued": {
+          "exploded": false,
+          "revolutions": 4,
+          "maxGapMm": 15.626750396898794,
+          "maxStretchPct": 5.012546164859932,
+          "divergenceFromOldParametersMm": 286.59151818413915
+        }
+      },
+      {
+        "backend": "text",
+        "stateKept": true,
+        "compileMs": 4.886300000000119,
+        "swapMs": 0.4308000000000902,
+        "identicalToControlBeforeMm": 0,
+        "timeJumpS": 0,
+        "positionJumpMm": 0,
+        "velocityJumpMmS": 0,
+        "eqActiveKept": true,
+        "mocapKept": true,
+        "stiffnessBefore": 17995.36032811099,
+        "stiffnessAfter": 18017.735166805585,
+        "parametersTookEffect": true,
+        "continued": {
+          "exploded": false,
+          "revolutions": 4,
+          "maxGapMm": 15.618665927789344,
+          "maxStretchPct": 5.200684080355411,
+          "divergenceFromOldParametersMm": 295.9102873985302
+        }
+      }
+    ],
+    "fiftyRecompiles": [
+      {
+        "backend": "mjSpec",
+        "recompiles": 50,
+        "stateKept": 50,
+        "exploded": false,
+        "simulatedSecondsBetween": 0.5,
+        "maxGapMm": 15.756098346966484,
+        "maxStretchPct": 12.357496239525023,
+        "compileP50Ms": 1.19590000000062,
+        "compileMaxMs": 1.9572000000007392,
+        "swapP50Ms": 0.31559999999990396,
+        "swapMaxMs": 0.7934999999997672,
+        "heapStartBytes": 102170624,
+        "heapEndBytes": 102170624,
+        "heapGrowthBytes": 0,
+        "heapAfter10Bytes": 102170624,
+        "heapAfter25Bytes": 102170624,
+        "thousandCompilesHeapGrowthBytes": 0,
+        "thousandCompilesMsEach": 0.7157937999999995,
+        "stepP50BaselineMs": 0.10860000000138825,
+        "stepP50FirstMs": 0.10899999999855936,
+        "stepP50LastMs": 0.11009999999987485,
+        "stepP50WorstMs": 0.11830000000009022,
+        "stepMaxMs": 0.5725999999995111
+      },
+      {
+        "backend": "text",
+        "recompiles": 50,
+        "stateKept": 50,
+        "exploded": false,
+        "simulatedSecondsBetween": 0.5,
+        "maxGapMm": 15.677011369940464,
+        "maxStretchPct": 8.795283157041322,
+        "compileP50Ms": 2.830600000001141,
+        "compileMaxMs": 4.483699999998862,
+        "swapP50Ms": 0.39500000000043656,
+        "swapMaxMs": 0.6822999999985768,
+        "heapStartBytes": 102170624,
+        "heapEndBytes": 102170624,
+        "heapGrowthBytes": 0,
+        "heapAfter10Bytes": 102170624,
+        "heapAfter25Bytes": 102170624,
+        "thousandCompilesHeapGrowthBytes": 0,
+        "thousandCompilesMsEach": 2.3775773999999985,
+        "stepP50BaselineMs": 0.15389999999933934,
+        "stepP50FirstMs": 0.15600000000085856,
+        "stepP50LastMs": 0.15580000000045402,
+        "stepP50WorstMs": 0.18660000000090804,
+        "stepMaxMs": 0.7098000000005413
+      }
+    ]
+  }
+}

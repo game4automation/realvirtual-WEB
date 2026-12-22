@@ -1,0 +1,1227 @@
+{
+  "src/core/hmi/ActivityBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/AgentEyeMonitorBadge.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/AgentEyeMonitorPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/AiActivityOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/AiBridgeGate.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/core/hmi/AiSetupChecklist.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/core/hmi/AnnotationEditModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 29
+    }
+  },
+  "src/core/hmi/AnnotationPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 16
+    }
+  },
+  "src/core/hmi/App.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/AskAiButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/AutoQualityDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/BetaChip.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/BottomBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "src/core/hmi/ButtonPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/ClippingPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/core/hmi/CommercialFeatureNotice.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/core/hmi/CommissioningTrustBanner.tsx": {
+    "no-restricted-syntax": {
+      "count": 33
+    }
+  },
+  "src/core/hmi/ConfirmActionDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/ConnectAddressSourceDialogs.tsx": {
+    "no-restricted-syntax": {
+      "count": 48
+    }
+  },
+  "src/core/hmi/ConnectNoDataNotice.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/ConnectOptionsWindow.tsx": {
+    "no-restricted-syntax": {
+      "count": 57
+    }
+  },
+  "src/core/hmi/ConnectUpdateSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 29
+    }
+  },
+  "src/core/hmi/ConnectWriteGateNotice.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/ConnectionModeToggle.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/ContextMenuLayer.tsx": {
+    "no-restricted-syntax": {
+      "count": 26
+    }
+  },
+  "src/core/hmi/ControlWindow.tsx": {
+    "no-restricted-syntax": {
+      "count": 24
+    }
+  },
+  "src/core/hmi/DiagnosticsDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/core/hmi/DocViewerOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 32
+    }
+  },
+  "src/core/hmi/DocumentNavBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/DragNumberField.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/FloatingPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/ForceConfirmDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/GPUWarningBanner.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/GroupsListContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 51
+    }
+  },
+  "src/core/hmi/GroupsOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/HierarchyNodeRow.tsx": {
+    "no-restricted-syntax": {
+      "count": 23
+    }
+  },
+  "src/core/hmi/HistorianTrendPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 16
+    }
+  },
+  "src/core/hmi/HoverMenuLayer.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/InspectorComponentList.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/KeyBadgeLayer.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/core/hmi/LazyPanelBoundary.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/LeftPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/LicenseSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 32
+    }
+  },
+  "src/core/hmi/MachineControlPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 50
+    }
+  },
+  "src/core/hmi/MaintenancePanelBody.tsx": {
+    "no-restricted-syntax": {
+      "count": 53
+    }
+  },
+  "src/core/hmi/MappedBadge.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/MeasurementPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 54
+    }
+  },
+  "src/core/hmi/MessagePanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/MobileSelectionSheet.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/ModeDropdown.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/core/hmi/MultiuserPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 50
+    }
+  },
+  "src/core/hmi/NavButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/NewsDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/core/hmi/OfflineActivationDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 23
+    }
+  },
+  "src/core/hmi/OmniverseStatusOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "src/core/hmi/PartLink.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/ProblemsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/ProjectCodeConsentDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/PromptTaskPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/RegisterConnectCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/RenderingOffOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/ReorderableList.tsx": {
+    "no-restricted-syntax": {
+      "count": 23
+    }
+  },
+  "src/core/hmi/SafeMarkdown.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/SceneTransitionOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/SearchAiDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/core/hmi/SensorHistoryPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/SetPositionDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/core/hmi/SettingsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/SharedViewBanner.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/core/hmi/SigWarningBanner.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/core/hmi/SignalBrowser.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/SignalDragGhost.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/SignalEditDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 17
+    }
+  },
+  "src/core/hmi/SignalListItem.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/SignalSearchOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 22
+    }
+  },
+  "src/core/hmi/StorageNoticeBanner.tsx": {
+    "no-restricted-syntax": {
+      "count": 23
+    }
+  },
+  "src/core/hmi/TileCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/TitleBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/TopBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "src/core/hmi/WelcomeModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/core/hmi/WindowHeader.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/action-group.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/core/hmi/connect-mapping-options.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/connect/AddInterfaceDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/connect/BridgeSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 34
+    }
+  },
+  "src/core/hmi/connect/ConnectLogDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 27
+    }
+  },
+  "src/core/hmi/connect/EditInterfaceDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/connect/ImportTagTableDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 50
+    }
+  },
+  "src/core/hmi/connect/MqttTopicEditDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/connect/SignalListView.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/connect/fields/ctrlx-fields.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/core/hmi/connect/fields/network-fields.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/core/hmi/connect/fields/plc-fields.tsx": {
+    "no-restricted-syntax": {
+      "count": 31
+    }
+  },
+  "src/core/hmi/connect/fields/robot-fields.tsx": {
+    "no-restricted-syntax": {
+      "count": 34
+    }
+  },
+  "src/core/hmi/consent-gate.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/core/hmi/deferred-terms-notice.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/hierarchy-badge-components.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/core/hmi/info-overlay-store.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/operator-devices/DigitalReadout.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/operator-devices/EmergencyStop.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/operator-devices/IlluminatedPushButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/operator-devices/KeyLegend.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/operator-devices/OperatorPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/core/hmi/operator-devices/PanelChip.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/operator-devices/PanelLinkButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/operator-devices/SelectorSwitch.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/operator-devices/StackLight.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/password-gate-body.tsx": {
+    "no-restricted-syntax": {
+      "count": 31
+    }
+  },
+  "src/core/hmi/pdf-viewer-store.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/core/hmi/projects/AddProjectProgress.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/projects/AssetPromptDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/projects/ClassificationEditor.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/projects/DestructiveConfirmDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/projects/DocumentFilterBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/projects/DocumentHeroSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
+  "src/core/hmi/projects/DocumentInfoEditor.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/core/hmi/projects/DocumentInfoTooltip.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/core/hmi/projects/DocumentModeMenuChip.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/projects/ModelSearchResults.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/projects/NewProjectDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/core/hmi/projects/ProjectCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/projects/ProjectFolderContents.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
+  "src/core/hmi/projects/ProjectOperationDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/projects/ProjectSearchResults.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "src/core/hmi/projects/ProjectTree.tsx": {
+    "no-restricted-syntax": {
+      "count": 28
+    }
+  },
+  "src/core/hmi/projects/ProjectsDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/projects/ProjectsDashboardHost.tsx": {
+    "no-restricted-syntax": {
+      "count": 47
+    }
+  },
+  "src/core/hmi/projects/ProjectsDetailPane.tsx": {
+    "no-restricted-syntax": {
+      "count": 36
+    }
+  },
+  "src/core/hmi/projects/ProjectsDetailSheet.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/projects/ProjectsList.tsx": {
+    "no-restricted-syntax": {
+      "count": 45
+    }
+  },
+  "src/core/hmi/projects/RecentDocumentsPopover.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/core/hmi/projects/RecentDocumentsSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/projects/SceneNameDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/projects/TransferTargetDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/core/hmi/projects/command-bound-actions.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/hmi/projects/folder-new-action.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/rv-connections-section.tsx": {
+    "no-restricted-syntax": {
+      "count": 36
+    }
+  },
+  "src/core/hmi/rv-hex-color-editor.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/rv-hierarchy-browser.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/rv-reference-display.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "src/core/hmi/rv-signal-badge.tsx": {
+    "no-restricted-syntax": {
+      "count": 23
+    }
+  },
+  "src/core/hmi/rv-signal-usage-list.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/scene/DocumentCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 49
+    }
+  },
+  "src/core/hmi/scene/DocumentCrumbs.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/scene/DocumentGlbExportDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/core/hmi/scene/SaveDialogs.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/scene/rv-scene-confirm-dialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/script/ScriptEditorPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/core/hmi/script/ScriptToolbarButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/settings-nav.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/hmi/settings/AiSetupSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/settings/DevToolsTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 75
+    }
+  },
+  "src/core/hmi/settings/DocumentSettingsTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/settings/GroupsTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/core/hmi/settings/HelpDiagnosticsTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/core/hmi/settings/InterfacesTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/core/hmi/settings/McpTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "src/core/hmi/settings/ModelTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
+  "src/core/hmi/settings/MouseTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/settings/MultiuserTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/core/hmi/settings/RagStatusSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/core/hmi/settings/SimulationTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/core/hmi/settings/TestsTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/core/hmi/settings/VisualTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/core/hmi/settings/WorkfolderMigrationSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/core/hmi/settings/settings-helpers.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "src/core/hmi/shared-components.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/terms-gate.tsx": {
+    "no-restricted-syntax": {
+      "count": 31
+    }
+  },
+  "src/core/hmi/tooltip/DriveTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/hmi/tooltip/LampTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/core/hmi/tooltip/MetadataTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 22
+    }
+  },
+  "src/core/hmi/tooltip/PdfTooltipSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/core/hmi/tooltip/PipeTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/core/hmi/tooltip/ProcessingUnitTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 27
+    }
+  },
+  "src/core/hmi/tooltip/PumpTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/core/hmi/tooltip/SignalBadgeTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/core/hmi/tooltip/TankTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 25
+    }
+  },
+  "src/core/hmi/tooltip/TooltipLayer.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/core/hmi/tooltip/WebSensorTooltipContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/core/library/AddLibraryDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/core/library/AssetCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 16
+    }
+  },
+  "src/core/library/AssetPreviewDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/core/library/LibrarySourceBadge.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/core/project/ProjectCreateDialogs.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/core/project/rv-project-conflict-dialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/core/share/MySharesPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/core/stats/StateStackChart.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/plugins/aas-link-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 59
+    }
+  },
+  "src/plugins/collision-alert-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/connect-embed/ConnectEmbedGate.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
+  "src/plugins/connect-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/custom-runtime-instruction-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
+  "src/plugins/demo/CycleTimeChart.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/plugins/demo/DriveChartOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/plugins/demo/EnergyChart.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/plugins/demo/OeeChart.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/plugins/demo/PartsChart.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/plugins/demo/SensorChartOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/plugins/demo/demo-hmi-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/plugins/demo/robot-alarm/AlarmHistoryDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/plugins/demo/robot-alarm/AskAiDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/plugins/demo/robot-alarm/RobotContactForceAlarm.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/plugins/demo/test-axes-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/des/des-workspace-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/des/hmi/DESComponentTooltip.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/plugins/des/hmi/DESEventQueueWindow.tsx": {
+    "no-restricted-syntax": {
+      "count": 31
+    }
+  },
+  "src/plugins/des/hmi/des-hmi-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/drop-alert-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/fpv-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/gaussian-splat-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/kiosk-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/layout-planner/CatalogBrowser.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/plugins/layout-planner/LayoutLibraryPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 24
+    }
+  },
+  "src/plugins/layout-planner/LibrarySelector.tsx": {
+    "no-restricted-syntax": {
+      "count": 29
+    }
+  },
+  "src/plugins/layout-planner/MobileLibraryTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/plugins/layout-planner/PendingLoadMessage.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/layout-planner/PlannerToolbarButtons.tsx": {
+    "no-restricted-syntax": {
+      "count": 24
+    }
+  },
+  "src/plugins/layout-planner/align/AlignPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "src/plugins/login-gate-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 26
+    }
+  },
+  "src/plugins/measurement-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
+  "src/plugins/opener-message-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/plugins/order-manager-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 40
+    }
+  },
+  "src/plugins/pipe-coloring-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/plugins/planning-parameters/PlanningOverlay.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/plugins/planning-parameters/ScenarioBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "src/plugins/rv-clipping-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/sim-controller/DESControllerToolbar.tsx": {
+    "no-restricted-syntax": {
+      "count": 23
+    }
+  },
+  "src/plugins/sim-controller/DesExperimentsButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/sim-controller/ModeSwitchNotice.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/sim-controller/SimControllerToolbar.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/plugins/sim-controller/SimLoadTooltip.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/sim-controller/SimModeToggle.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/plugins/sim-controller/SpeedMenu.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/simulated-kpi-chart.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/plugins/snap-point/SnapPointPickerPopup.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/plugins/spacemouse-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/tank-fill-history-plugin.tsx": {
+    "no-restricted-syntax": {
+      "count": 23
+    }
+  },
+  "src/plugins/unified-import/ImportProgressTile.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/unified-import/UnifiedImportDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
+  "src/plugins/unified-import/import-options-form.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/plugins/unified-import/import-ui.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/plugins/variants/VariantCompareDialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/plugins/variants/VariantFieldMarker.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/plugins/variants/VariantFieldPopover.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/plugins/variants/VariantToolbarSwitcher.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  }
+}

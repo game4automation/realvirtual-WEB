@@ -1,0 +1,25 @@
+{
+  "_comment": "plan-2701 R-ADD (e): every add that is not an AddActionButton, with its reason. This list only shrinks: lower a count or remove an entry when the place is converted; never add one without a plan. Kinds: icon = an add icon outside the building block, text = a button-like element whose text, label or title starts with 'Add ', 'New ' or '+ '.",
+  "ceiling": 22,
+  "entries": [
+    { "file": "src/core/hmi/ActivityBar.tsx", "kind": "icon", "name": "Add", "count": 1, "reason": "Activity-rail creator entry under the logo (plan-2715 D, Thomas): the icon rail has no room for AddActionButton; the Projects dashboard offers the same command as AddActionButton \"New document\". Approved by the orchestrator 2026-12-10, to Thomas for review." },
+    { "file": "src/core/hmi/ActivityBar.tsx", "kind": "text", "name": "New document", "count": 1, "reason": "Activity-rail creator entry under the logo (plan-2715 D, Thomas): the icon rail has no room for AddActionButton; the Projects dashboard offers the same command as AddActionButton \"New document\". Approved by the orchestrator 2026-12-10, to Thomas for review." },
+    { "file": "src/core/hmi/connect/AddInterfaceDialog.tsx", "kind": "icon", "name": "Add", "count": 2, "reason": "Decorative icon in the dialog title and the type confirmation of Add interface; not a control (W27, dialog)." },
+    { "file": "src/core/hmi/connect/BrowseWindow.tsx", "kind": "text", "name": "Add to signals (", "count": 1, "reason": "Primary action of the Browse dialog for the selected rows (W34, R-ADD (e) dialog primary action)." },
+    { "file": "src/core/hmi/connect/BrowseWindow.tsx", "kind": "icon", "name": "Add", "count": 1, "reason": "Icon of the Browse dialog primary action 'Add to signals (n)' (W34, dialog primary action)." },
+    { "file": "src/core/hmi/ConnectionAddDialog.tsx", "kind": "text", "name": "Add connection", "count": 1, "reason": "Confirm button of the Add connection dialog (form confirmation, R-ADD (e)). The dialog lost its opener with the component menu entry (W49); its removal is a follow-up." },
+    { "file": "src/core/hmi/IKTargetQuickEdit.tsx", "kind": "text", "name": "+ before", "count": 1, "reason": "Inserts a target relative to the selected target (R-ADD (d): adding relative to an object), not a collection add." },
+    { "file": "src/core/hmi/IKTargetQuickEdit.tsx", "kind": "text", "name": "+ after", "count": 1, "reason": "Inserts a target relative to the selected target (R-ADD (d): adding relative to an object), not a collection add." },
+    { "file": "src/core/hmi/json-editor/RvStructuredField.tsx", "kind": "text", "name": "Add value", "count": 1, "reason": "Confirms the Name/Type form right above it (W40, R-ADD (e) form confirmation)." },
+    { "file": "src/core/hmi/json-editor/RvStructuredField.tsx", "kind": "icon", "name": "Add", "count": 1, "reason": "Icon of the 'Add value' form confirmation (W40, R-ADD (e))." },
+    { "file": "src/core/hmi/rv-connections-section.tsx", "kind": "icon", "name": "Add", "count": 3, "reason": "Icon buttons that confirm the inline forms beside their fields: add parameter, add connection type, create connection (W47/W48, R-ADD (e) form confirmation)." },
+    { "file": "src/core/hmi/script/ScriptEditorPanel.tsx", "kind": "icon", "name": "Add", "count": 1, "reason": "W52 'Add script' writes setCode directly; no registry command exists (F8 'Befehl fehlt'). Stays until a command exists, follow-up LOP." },
+    { "file": "src/core/hmi/SignalEditDialog.tsx", "kind": "icon", "name": "Add", "count": 1, "reason": "Decorative icon in the dialog title (add vs. edit); not a control (dialog)." },
+    { "file": "src/core/hmi/tooltip/MetadataTooltipContent.tsx", "kind": "text", "name": "Add to Cart", "count": 1, "reason": "Shopping cart action (W55, R-ADD (e) Warenkorb)." },
+    { "file": "src/core/library/AddLibraryDialog.tsx", "kind": "text", "name": "Add from URL", "count": 1, "reason": "Confirms the URL field of the Add library dialog (R-ADD (e) form confirmation)." },
+    { "file": "src/plugins/aas-link-plugin.tsx", "kind": "text", "name": "Add to Cart", "count": 1, "reason": "Shopping cart action (W54, R-ADD (e) Warenkorb)." },
+    { "file": "src/plugins/demo/robot-alarm/AlarmHistoryDialog.tsx", "kind": "icon", "name": "Add", "count": 1, "reason": "Confirms the note text field beside it in a demo dialog (R-ADD (e) form confirmation)." },
+    { "file": "src/plugins/order-manager-plugin.tsx", "kind": "icon", "name": "Add", "count": 1, "reason": "Quantity stepper (+1) of a cart line, paired with the minus button (R-ADD (e) Warenkorb); not an add of a new item." },
+    { "file": "src/plugins/variants/VariantFieldPopover.tsx", "kind": "text", "name": "+ New variant", "count": 1, "reason": "W57: creates the variant through runtime.create directly. variant.create exists but also puts the variant into the scene, which this popover must not do (F8 'Befehl fehlt' for create-without-activate). Follow-up LOP." }
+  ]
+}

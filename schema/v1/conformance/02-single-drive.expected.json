@@ -1,0 +1,26 @@
+{
+  "description": "Drive with every field of the original v1 set explicitly. Values pass through unchanged; the enum wire string maps to itself. The four smooth-motion fields added in plan-281 are absent from this (deliberately unregenerated) GLB and therefore take their defaults — which is exactly the backward-compatibility guarantee for GLBs written before that change.",
+  "nodes": {
+    "Axis": {
+      "Drive": {
+        "Direction": "RotationZ",
+        "ReverseDirection": true,
+        "Offset": 10,
+        "StartPosition": 5,
+        "TargetSpeed": 250,
+        "Acceleration": 500,
+        "UseAcceleration": true,
+        "SmoothAcceleration": false,
+        "Jerk": 1000,
+        "SpeedOverride": 1,
+        "JumpToLowerLimitOnUpperLimit": false,
+        "UseLimits": true,
+        "LowerLimit": -90,
+        "UpperLimit": 90,
+        "JogForward": false,
+        "JogBackward": false,
+        "TargetPosition": 0
+      }
+    }
+  }
+}

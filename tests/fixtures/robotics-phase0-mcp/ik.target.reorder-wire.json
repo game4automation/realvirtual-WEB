@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "command": "ik.target.reorder",
+  "status": "ok",
+  "recorded": false,
+  "value": {
+    "ok": true,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Path0",
+    "robot": "Robot0",
+    "moved": true,
+    "fromIndex": 0,
+    "toIndex": 1,
+    "order": [
+      {
+        "index": 0,
+        "name": "TargetExtra",
+        "path": "TargetExtra"
+      },
+      {
+        "index": 1,
+        "name": "Target0",
+        "path": "Target0"
+      }
+    ],
+    "persistence": "none",
+    "persistenceNote": "Applied LIVE only: no document is open in the planner in this session, so the change is lost on reload. Nothing was persisted."
+  }
+}

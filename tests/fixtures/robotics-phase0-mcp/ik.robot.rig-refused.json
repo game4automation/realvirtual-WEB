@@ -1,0 +1,103 @@
+{
+  "prepared": {
+    "ok": false,
+    "kind": "threw",
+    "reason": "target-not-found: No node at \"Missing\". Choose a full path or address. Candidates: Robot0 #rig-1, Robot0/J0 #rig-2, Robot0/J0/J1 #rig-3, Robot0/J0/J1/J2 #rig-4, Robot0/J0/J1/J2/J3 #rig-5, Robot0/J0/J1/J2/J3/J4 #rig-6, Robot0/J0/J1/J2/J3/J4/J5 #rig-7, Path0 #rig-8, Target0 #rig-9, TargetExtra #phase0-extra"
+  },
+  "registry": {
+    "ok": false,
+    "kind": "disabled",
+    "reason": "target-not-found: No node at \"Missing\". Choose a full path or address. Candidates: Robot0 #rig-1, Robot0/J0 #rig-2, Robot0/J0/J1 #rig-3, Robot0/J0/J1/J2 #rig-4, Robot0/J0/J1/J2/J3 #rig-5, Robot0/J0/J1/J2/J3/J4 #rig-6, Robot0/J0/J1/J2/J3/J4/J5 #rig-7, Path0 #rig-8, Target0 #rig-9, TargetExtra #phase0-extra",
+    "details": {
+      "code": "target-not-found",
+      "candidates": [
+        {
+          "path": "Robot0",
+          "address": "#rig-1"
+        },
+        {
+          "path": "Robot0/J0",
+          "address": "#rig-2"
+        },
+        {
+          "path": "Robot0/J0/J1",
+          "address": "#rig-3"
+        },
+        {
+          "path": "Robot0/J0/J1/J2",
+          "address": "#rig-4"
+        },
+        {
+          "path": "Robot0/J0/J1/J2/J3",
+          "address": "#rig-5"
+        },
+        {
+          "path": "Robot0/J0/J1/J2/J3/J4",
+          "address": "#rig-6"
+        },
+        {
+          "path": "Robot0/J0/J1/J2/J3/J4/J5",
+          "address": "#rig-7"
+        },
+        {
+          "path": "Path0",
+          "address": "#rig-8"
+        },
+        {
+          "path": "Target0",
+          "address": "#rig-9"
+        },
+        {
+          "path": "TargetExtra",
+          "address": "#phase0-extra"
+        }
+      ]
+    }
+  },
+  "public": {
+    "error": "target-not-found: No node at \"Missing\". Choose a full path or address. Candidates: Robot0 #rig-1, Robot0/J0 #rig-2, Robot0/J0/J1 #rig-3, Robot0/J0/J1/J2 #rig-4, Robot0/J0/J1/J2/J3 #rig-5, Robot0/J0/J1/J2/J3/J4 #rig-6, Robot0/J0/J1/J2/J3/J4/J5 #rig-7, Path0 #rig-8, Target0 #rig-9, TargetExtra #phase0-extra",
+    "code": "target-not-found",
+    "candidates": [
+      {
+        "path": "Robot0",
+        "address": "#rig-1"
+      },
+      {
+        "path": "Robot0/J0",
+        "address": "#rig-2"
+      },
+      {
+        "path": "Robot0/J0/J1",
+        "address": "#rig-3"
+      },
+      {
+        "path": "Robot0/J0/J1/J2",
+        "address": "#rig-4"
+      },
+      {
+        "path": "Robot0/J0/J1/J2/J3",
+        "address": "#rig-5"
+      },
+      {
+        "path": "Robot0/J0/J1/J2/J3/J4",
+        "address": "#rig-6"
+      },
+      {
+        "path": "Robot0/J0/J1/J2/J3/J4/J5",
+        "address": "#rig-7"
+      },
+      {
+        "path": "Path0",
+        "address": "#rig-8"
+      },
+      {
+        "path": "Target0",
+        "address": "#rig-9"
+      },
+      {
+        "path": "TargetExtra",
+        "address": "#phase0-extra"
+      }
+    ]
+  }
+}

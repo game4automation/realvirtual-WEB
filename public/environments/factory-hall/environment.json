@@ -1,0 +1,9 @@
+{
+  "id": "factory-hall",
+  "label": "Factory Hall",
+  "schemaVersion": 1,
+  "glb": "hall.glb",
+  "skyHdr": "sky.hdr",
+  "floorY": 0,
+  "licence": "realvirtual-library-1.0"
+}

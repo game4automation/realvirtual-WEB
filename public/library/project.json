@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 2,
+  "id": "prj_realvirtual_library",
+  "name": "realvirtual Library",
+  "kind": "library",
+  "documents": [
+    {
+      "id": "food-realvirtual-chocolate-dark",
+      "name": "realvirtual Chocolate Dark",
+      "path": "Food/realvirtual-Chocolate-Dark.glb",
+      "sha256": "a8e2413d499977015aa573b5e6a1cd107a55763f89baaac76bc8fb5d0a9d36ef",
+      "sizeBytes": 262456,
+      "componentType": "Source",
+      "thumbnail": "Food/.thumbnails/food-realvirtual-chocolate-dark.55980c7e.webp",
+      "collections": [
+        "Food"
+      ],
+      "aliases": [
+        "realvirtual-library-food-realvirtual-chocolate-dark-glb"
+      ]
+    },
+    {
+      "id": "food-realvirtual-chocolate-milk",
+      "name": "realvirtual Chocolate Milk",
+      "path": "Food/realvirtual-Chocolate-Milk.glb",
+      "sha256": "e02266cb6ce7da2bed9b593c1c74dac3623a89501a6313ecb9534b4060dda3e8",
+      "sizeBytes": 237100,
+      "componentType": "Source",
+      "thumbnail": "Food/.thumbnails/food-realvirtual-chocolate-milk.fd7e45d0.webp",
+      "collections": [
+        "Food"
+      ],
+      "aliases": [
+        "realvirtual-library-food-realvirtual-chocolate-milk-glb"
+      ]
+    },
+    {
+      "id": "mobilerobots-agvstacker",
+      "name": "AGV Stacker",
+      "path": "MobileRobots/AGVStacker.glb",
+      "sha256": "3b97a6b42560a9fe7792f8e864821a300e14c67c692ac315f3b467b861db118c",
+      "sizeBytes": 469476,
+      "componentType": "Agv",
+      "thumbnail": "MobileRobots/.thumbnails/mobilerobots-agvstacker.ceb77d21.webp",
+      "collections": [
+        "Mobile Robots"
+      ],
+      "aliases": [
+        "realvirtual-library-mobilerobots-agvstacker-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-cartonbox",
+      "name": "Carton Box",
+      "path": "PalletHandling/CartonBox.glb",
+      "sha256": "0e0985858e08c570b033cf9515620462f1bccb4f9fb448a5efb98ea9e854caf1",
+      "sizeBytes": 244524,
+      "componentType": "Source",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-cartonbox.37e19906.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-cartonbox-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-chainconveyor-1m",
+      "name": "Chain Conveyor 1m",
+      "path": "PalletHandling/ChainConveyor-1m.glb",
+      "sha256": "ad71e376baa6ca9e352d67336c3804aa1d18c49f6771ba48581ba21e62a0f266",
+      "sizeBytes": 2345036,
+      "componentType": "Conveyor",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-chainconveyor-1m.c4a2fe4f.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-chainconveyor-1m-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-chainconveyor-2m",
+      "name": "Chain Conveyor 2m",
+      "path": "PalletHandling/ChainConveyor-2m.glb",
+      "sha256": "c737ab7e84d7494edace06a4a95a49c4957ede21f786358473911340e0419755",
+      "sizeBytes": 4976280,
+      "componentType": "Conveyor",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-chainconveyor-2m.608e040a.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-chainconveyor-2m-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-chainconveyor-3m",
+      "name": "Chain Conveyor 3m",
+      "path": "PalletHandling/ChainConveyor-3m.glb",
+      "sha256": "f0f5d50cf5ad87520d52bb317a686ce71b8893c18e0d5dcc85a5ba380673cc1b",
+      "sizeBytes": 7200040,
+      "componentType": "Conveyor",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-chainconveyor-3m.238f3180.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-chainconveyor-3m-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-chaintransferleft",
+      "name": "Chain Transfer Left",
+      "path": "PalletHandling/ChainTransferLeft.glb",
+      "sha256": "6540ab72d705790479f98c22ed24a32ec73076579de4f4e9d5ff631f513d360d",
+      "sizeBytes": 2458944,
+      "componentType": "ChainTransferUnit",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-chaintransferleft.a711e54c.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-chaintransferleft-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-chaintransferright",
+      "name": "Chain Transfer Right",
+      "path": "PalletHandling/ChainTransferRight.glb",
+      "sha256": "6bc0f49a8d6902d7ea872315ea1f3d44cb7a0ad18d04d353666a92dcab3fe562",
+      "sizeBytes": 2460588,
+      "componentType": "ChainTransferUnit",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-chaintransferright.61fafca4.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-chaintransferright-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-europallet",
+      "name": "Europallet",
+      "path": "PalletHandling/Europallet.glb",
+      "sha256": "e72659d60032862c6de511c7c48328133ce37083de96ecb1e7f4b3e68a208494",
+      "sizeBytes": 1760176,
+      "componentType": "Source",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-europallet.aa0c0312.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-europallet-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-europalletloaded",
+      "name": "Europallet Loaded",
+      "path": "PalletHandling/EuropalletLoaded.glb",
+      "sha256": "3dbfa9e644d37ec64ac8be0626293f6020b4927f95024c1fd1c8318a066dc7d7",
+      "sizeBytes": 2007816,
+      "componentType": "Source",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-europalletloaded.b96ac8c0.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-europalletloaded-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-loadinggantry",
+      "name": "Loading Gantry",
+      "path": "PalletHandling/LoadingGantry.glb",
+      "sha256": "7c9a8916e539406714a01973d2cefac0699e39e4ffcbfaa3ae8f527e0884b74a",
+      "sizeBytes": 607980,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-loadinggantry.d4ecb47e.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-loadinggantry-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletscanner",
+      "name": "Pallet Scanner",
+      "path": "PalletHandling/PalletScanner.glb",
+      "sha256": "69b03c789e19ae2b672b763de81bd34ac805a6540886ce9ef449f17527621c7d",
+      "sizeBytes": 1529356,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletscanner.af2891e7.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletscanner-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletsink",
+      "name": "Pallet Sink",
+      "path": "PalletHandling/PalletSink.glb",
+      "sha256": "823ad4bea4386627ac2f86a8c0460075bb3ec0622b966fc6622839cf955e064b",
+      "sizeBytes": 4232,
+      "componentType": "Sink",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletsink.86de479b.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletsink-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletyardchargerstation",
+      "name": "Pallet Yard Charger Station",
+      "path": "PalletHandling/PalletYardChargerStation.glb",
+      "sha256": "2882662e3f9d173f8b84554377195951168ab13fec826c87699341df1a110a58",
+      "sizeBytes": 3144,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletyardchargerstation.c97c63c2.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletyardchargerstation-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletyardendeast",
+      "name": "Pallet Yard End East",
+      "path": "PalletHandling/PalletYardEndEast.glb",
+      "sha256": "e5fc720f4f6303721c6b1c60b512b31360ff2e462ea37016855acb88c68829f5",
+      "sizeBytes": 26532,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletyardendeast.b69fe7d2.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletyardendeast-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletyardendwest",
+      "name": "Pallet Yard End West",
+      "path": "PalletHandling/PalletYardEndWest.glb",
+      "sha256": "8291951e86b55efb932299800bdae62551920e4427339ac8619b87381277a613",
+      "sizeBytes": 26528,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletyardendwest.488d0616.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletyardendwest-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletyardmodule",
+      "name": "Pallet Yard Module",
+      "path": "PalletHandling/PalletYardModule.glb",
+      "sha256": "d50af16c705c57ef449ea258a2c12e3cded241514b1cd9a04f7e51bad13c541a",
+      "sizeBytes": 1968,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletyardmodule.42f87272.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletyardmodule-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletyardslotmarking",
+      "name": "Pallet Yard Slot Marking",
+      "path": "PalletHandling/PalletYardSlotMarking.glb",
+      "sha256": "9f55fe7800ae19ef594309e3978341eb61a76c8d67741e0e3f590a4dfb351e92",
+      "sizeBytes": 3164,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletyardslotmarking.e45cb0ec.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletyardslotmarking-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-palletyardwaitmarking",
+      "name": "Pallet Yard Wait Marking",
+      "path": "PalletHandling/PalletYardWaitMarking.glb",
+      "sha256": "9f8883d27424cbd0f428de8c51e25df0a66da391b7508e1e60c7fe5bd47c4604",
+      "sizeBytes": 1736,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-palletyardwaitmarking.07fa0e9e.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-palletyardwaitmarking-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-rollconveyor-1m",
+      "name": "Roll Conveyor 1m",
+      "path": "PalletHandling/RollConveyor-1m.glb",
+      "sha256": "ec85d45b6fa9c54681ef9d43c27ad1f6379729e3c60005744a07e72ad105b096",
+      "sizeBytes": 1703824,
+      "componentType": "Conveyor",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-rollconveyor-1m.82e8c946.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-rollconveyor-1m-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-rollconveyor-2m",
+      "name": "Roll Conveyor 2m",
+      "path": "PalletHandling/RollConveyor-2m.glb",
+      "sha256": "30b928658dda556139fccd0e567f35aef5a1d34dd45a160ea8edde482503acac",
+      "sizeBytes": 2529016,
+      "componentType": "Conveyor",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-rollconveyor-2m.9b8e79f6.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-rollconveyor-2m-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-rollconveyor-3m",
+      "name": "Roll Conveyor 3m",
+      "path": "PalletHandling/RollConveyor-3m.glb",
+      "sha256": "5ff1d643a4163065f918380e0e97bdb21d764b8858ebd96c48586ae368a33218",
+      "sizeBytes": 3353904,
+      "componentType": "Conveyor",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-rollconveyor-3m.5271101c.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-rollconveyor-3m-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-rollconveyor-3m-edit",
+      "name": "Roll Conveyor 3m edit",
+      "path": "PalletHandling/RollConveyor-3m-edit.glb",
+      "sha256": "c9b5af1d5d962ac0d9eeba0cc5340234c2599af729db275def95f9265cd2401e",
+      "sizeBytes": 3353880,
+      "componentType": "Conveyor",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-rollconveyor-3m-edit.4aab4f1c.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-rollconveyor-3m-edit-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-spheremirror",
+      "name": "Sphere Mirror",
+      "path": "PalletHandling/SphereMirror.glb",
+      "sha256": "842880529aff96cc11f7081b030d4d02c895e5add432c489bd7210df1ea65372",
+      "sizeBytes": 35996,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-spheremirror.ad931bfe.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-spheremirror-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-spherered",
+      "name": "Sphere Red",
+      "path": "PalletHandling/SphereRed.glb",
+      "sha256": "ce05768478c82288dd0c631fd8e10749e47f286230b1e38ab2831ad3a36f7f03",
+      "sizeBytes": 279460,
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-spherered.65c202cf.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-spherered-glb"
+      ]
+    },
+    {
+      "id": "pallethandling-turntable",
+      "name": "Turntable",
+      "path": "PalletHandling/Turntable.glb",
+      "sha256": "9950c3405165c15479ad153a1b50df18dd185ee7665bd2666bcaa421bba351fe",
+      "sizeBytes": 1279348,
+      "componentType": "Turntable",
+      "thumbnail": "PalletHandling/.thumbnails/pallethandling-turntable.aeb47469.webp",
+      "collections": [
+        "Pallet Handling"
+      ],
+      "aliases": [
+        "realvirtual-library-pallethandling-turntable-glb"
+      ]
+    },
+    {
+      "id": "robots-fanuccrx-10ia-l",
+      "name": "Fanuc CRX 10i A L",
+      "path": "Robots/FanucCRX-10iA-L.glb",
+      "sha256": "7b57d9a2d6b408f09536e76b368894b74a33af1ef1d1d08a9d7958fffab65e03",
+      "sizeBytes": 796920,
+      "thumbnail": "Robots/.thumbnails/robots-fanuccrx-10ia-l.3f395522.webp",
+      "collections": [
+        "Robots"
+      ],
+      "aliases": [
+        "realvirtual-library-robots-fanuccrx-10ia-l-glb"
+      ]
+    }
+  ]
+}

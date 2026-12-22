@@ -1,0 +1,15 @@
+[
+  { "input": "apiKey=secret123", "expected": "apiKey=[redacted]" },
+  { "input": "X-Api-Key: secret123", "expected": "X-Api-Key: [redacted]" },
+  { "input": "{\"apiKey\":\"secret123\"}", "expected": "{\"apiKey\":\"[redacted]\"}" },
+  { "input": "devkey=developer-secret", "expected": "devkey=[redacted]" },
+  { "input": "https://host/view#k=fragment-secret", "expected": "https://host/view#k=[redacted]" },
+  { "input": "https://host/published/?k=query-link-key&doc=test-document", "expected": "https://host/published/?k=[redacted]&doc=test-document" },
+  { "input": "https://host/published/?doc=test-document#view=viewer&k=synthetic-link-key", "expected": "https://host/published/?doc=test-document#view=viewer&k=[redacted]" },
+  { "input": "https://host/demo/?glb=s:abc#k=key-secret&pw=K7QM-X2PD-9RTF-WHNC", "expected": "https://host/demo/?glb=s:abc#k=[redacted]&pw=[redacted]" },
+  { "input": "https://host/demo/?glb=s:abc#pw=first-secret&k=second-secret", "expected": "https://host/demo/?glb=s:abc#pw=[redacted]&k=[redacted]" },
+  { "input": "{\"pw\":\"K7QM-X2PD\"} pw=loose-secret", "expected": "{\"pw\":\"[redacted]\"} pw=[redacted]" },
+  { "input": "password=hunter2 passwd:second pwd=third", "expected": "password=[redacted] passwd:[redacted] pwd=[redacted]" },
+  { "input": "Authorization: Bearer eyJhbGciOi.secret", "expected": "Authorization: Bearer [redacted]" },
+  { "input": "licenseKey=AAA licenceKey:BBB license=CCC", "expected": "licenseKey=[redacted] licenceKey:[redacted] license=[redacted]" }
+]

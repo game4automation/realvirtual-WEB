@@ -1,0 +1,88 @@
+{
+  "prepared": {
+    "ok": true,
+    "args": {
+      "pathPath": "#rig-8",
+      "index": 0,
+      "targetPath": "#rig-9",
+      "positionJson": "[0.2,0.3,0.4]",
+      "rotationJson": "[0,0,0]",
+      "fieldsJson": "{\"WaitForSeconds\":0.5}",
+      "allowUnreachable": false
+    },
+    "resolved": true
+  },
+  "registry": {
+    "ok": true,
+    "value": {
+      "ok": false,
+      "tier": "pro",
+      "maxLiveSolvingRobots": 8,
+      "canSolveCobot": true,
+      "canSolveChain": false,
+      "path": "Target0",
+      "reachable": false,
+      "changed": false,
+      "refusal": "The pose is inside the workspace but outside this rig's joint limits: all 1 reachable configuration(s) violate a limit (first offending axis: A1). web_query(\"ik.robot.chain\", {path}) lists the limits. Note that the analytic solver is not given the limits, so this is a rejection, not a search: a limit-aware solver might still find an admissible configuration here.",
+      "solveFrame": "chain",
+      "solver": "cobot",
+      "requestedPose": {
+        "positionM": [
+          0.2,
+          0.3,
+          0.4
+        ],
+        "eulerDeg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "currentAxisPos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hint": "Nothing was written. Move the pose inside the joint limits; allowUnreachable cannot override a joint-limit refusal.",
+      "problems": []
+    }
+  },
+  "public": {
+    "ok": false,
+    "tier": "pro",
+    "maxLiveSolvingRobots": 8,
+    "canSolveCobot": true,
+    "canSolveChain": false,
+    "path": "Target0",
+    "reachable": false,
+    "changed": false,
+    "refusal": "The pose is inside the workspace but outside this rig's joint limits: all 1 reachable configuration(s) violate a limit (first offending axis: A1). web_query(\"ik.robot.chain\", {path}) lists the limits. Note that the analytic solver is not given the limits, so this is a rejection, not a search: a limit-aware solver might still find an admissible configuration here.",
+    "solveFrame": "chain",
+    "solver": "cobot",
+    "requestedPose": {
+      "positionM": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "eulerDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    "currentAxisPos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "hint": "Nothing was written. Move the pose inside the joint limits; allowUnreachable cannot override a joint-limit refusal.",
+    "problems": []
+  }
+}

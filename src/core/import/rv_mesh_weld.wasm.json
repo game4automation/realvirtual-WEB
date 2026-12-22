@@ -1,0 +1,17 @@
+{
+  "sha256": "6b53986370280a2fc8f9cda8f2b4e94a3627358c29e808cc5a78d3a03ef7a818",
+  "deps": [
+    {
+      "name": "rust-std",
+      "version": "1.99.1",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "copyright": "Copyright (c) The Rust Project Contributors",
+      "source": "https://github.com/rust-lang/rust",
+      "licenseFiles": [
+        "rv_mesh_weld.licenses/rust-std-1.99.1/MIT.txt",
+        "rv_mesh_weld.licenses/rust-std-1.99.1/Apache-2.0.txt",
+        "rv_mesh_weld.licenses/rust-std-1.99.1/Unicode-3.0.txt"
+      ]
+    }
+  ]
+}

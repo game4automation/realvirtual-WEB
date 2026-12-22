@@ -1,0 +1,374 @@
+{
+  "$note": "plan-2620 P2: frozen multiuser v2 protocol vectors, shared with plan-2619 (public relay). Generated once with @noble/hashes 2.4.0 + @noble/ciphers 2.4.0 independently of src/; never regenerate to make a test pass.",
+  "hkdf": {
+    "ikmHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "salt": "rv-mu-v2",
+    "joinCode": "K7Q2XM",
+    "sessionKeyB64u": "qMLjmfmlPJlNB-zEVbIP3-YIXNTyXaH8qX-5dScvqAw",
+    "shareKeyId": "AAECAwQFBgcICQoLDA0ODw",
+    "shareKeyB64u": "nHdRjaahL7kjejo0vZ9pr4H9Foe34sLhV57SUAa8WgE"
+  },
+  "aesGcm": {
+    "keyB64u": "qMLjmfmlPJlNB-zEVbIP3-YIXNTyXaH8qX-5dScvqAw",
+    "ivHex": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "aad": "rv-mu-v2|test",
+    "plaintext": "realvirtual multiuser v2",
+    "ciphertextHex": "7b7789b8f665ba2a5f98ff4760f35988b8c69191c8eca3cd477e79882e1b32d28c0bd3013994af33"
+  },
+  "rvmuBlob": {
+    "shareKeyId": "AAECAwQFBgcICQoLDA0ODw",
+    "shareId": "K7Q2XM",
+    "chunkSize": 65536,
+    "plainSize": 70000,
+    "plainPattern": "(i * 31 + 7) & 0xff",
+    "revisionHex": "3500f58cfd1bd88e231edf56dca995542a702bd54525804e5a8604c8aa5cb52e",
+    "headerHex": "52564d5501000000000001000200000070110100000000003500f58cfd1bd88e231edf56dca995542a702bd54525804e5a8604c8aa5cb52e0000000000000000",
+    "containerLength": 70096,
+    "containerSha256Hex": "c3ecac0d1f24a4b74734b4398cd0cbed22937eaa30395a37f80274e0cb0fb0ac",
+    "lastTagHex": "780de7e786e52f549958126e2602e5d3"
+  },
+  "heartbeat": {
+    "client": "{\"type\":\"heartbeat\"}",
+    "intervalMs": 30000,
+    "relayLivenessTimeoutMs": 120000,
+    "announcements": [
+      {
+        "message": "{\"type\":\"room_created\",\"joinCode\":\"K7Q2XM\",\"roomKey\":\"r\",\"hostSecret\":\"h\",\"features\":[\"heartbeat\"]}",
+        "heartbeat": true
+      },
+      {
+        "message": "{\"type\":\"room_state\",\"players\":[],\"features\":[\"heartbeat\",\"future\"]}",
+        "heartbeat": true
+      },
+      {
+        "message": "{\"type\":\"room_state\",\"players\":[]}",
+        "heartbeat": false
+      },
+      {
+        "message": "{\"type\":\"room_state\",\"features\":[\"future\"]}",
+        "heartbeat": false
+      },
+      {
+        "message": "{\"type\":\"state_snapshot\",\"features\":[\"heartbeat\"]}",
+        "heartbeat": false
+      }
+    ]
+  },
+  "presence": {
+    "$note": "plan-2620 P3: encrypted presence. peer_state is the only guest envelope (guest -> host); presence_pose/_selection/_roster are host envelopes. The relay validates the head, never routes by target, forwards every authenticated head field unchanged and adds from/fromRole. Crypto vector generated once with @noble/ciphers 2.4.0 independently of src/ (AAD and plaintext as written here).",
+    "types": {
+      "peer_state": { "cls": "latest", "stream": "peer", "sender": "guest" },
+      "presence_pose": { "cls": "latest", "stream": "presence", "sender": "host" },
+      "presence_selection": { "cls": "reliable", "sender": "host" },
+      "presence_roster": { "cls": "reliable", "sender": "host" }
+    },
+    "limits": {
+      "maxCiphertextBytes": 4096,
+      "maxPeerPlaintextBytes": 3072,
+      "peerStatePerSecond": 15,
+      "peerStateMinIntervalMs": 67,
+      "presencePoseHz": 15,
+      "selectionMinIntervalMs": 200,
+      "maxParticipants": 16,
+      "maxSelection": 16,
+      "maxAddressLength": 128,
+      "maxNameLength": 40
+    },
+    "peerStateVector": {
+      "keyB64u": "qMLjmfmlPJlNB-zEVbIP3-YIXNTyXaH8qX-5dScvqAw",
+      "head": {
+        "type": "peer_state",
+        "cls": "latest",
+        "stream": "peer",
+        "epoch": "AAECAwQFBgcICQoLDA0ODw",
+        "epochNo": 3,
+        "seq": 7,
+        "target": "ignored-by-relay"
+      },
+      "ivB64u": "sLGys7S1tre4ubq7",
+      "aad": "rv-mu-v2|peer_state|latest|peer|AAECAwQFBgcICQoLDA0ODw|3|7|ignored-by-relay",
+      "plaintext": "{\"v\":2,\"type\":\"peer_state\",\"simTime\":0,\"selfId\":\"guest-1\",\"pose\":{\"pos\":[1.5,0,-2.25],\"dir\":[0,0,1]},\"selection\":[\"#a\"]}",
+      "ctB64u": "Wb4JU_YfG0x9tp4W5557-AWnhTDy_UD-_shSLKLVYbsw8hOm4X9tr8LtFtJVaH70Kc6LZuhvxkJjtzgpk_Lr4ub5420TOlKwn1eMEMOhJ3vN2NRtdH_lFLvbjPw_FVSWsszUQefpQdUK4iuhZD5CWeFgNwM_nOq9h0VyIXU_5swJmKF0SIYHoA",
+      "tampered": [
+        { "field": "type", "value": "presence_pose", "expect": "auth-failed-or-invalid-header" },
+        { "field": "seq", "value": 8, "expect": "auth-failed" },
+        { "field": "target", "value": "guest-2", "expect": "auth-failed" },
+        { "field": "epochNo", "value": 4, "expect": "auth-failed" }
+      ]
+    },
+    "relayCases": [
+      { "name": "guest peer_state is delivered to the host only", "sender": "guest",
+        "message": { "type": "peer_state", "cls": "latest", "stream": "peer", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 7, "iv": "sLGys7S1tre4ubq7", "ct": "AAAAAAAAAAAAAAAAAAAAAA" },
+        "expect": { "deliverTo": ["host"], "addFields": ["from", "fromRole"], "unchanged": ["type", "cls", "stream", "epoch", "epochNo", "seq", "iv", "ct"] } },
+      { "name": "a target on peer_state is ignored for routing but forwarded unchanged", "sender": "guest",
+        "message": { "type": "peer_state", "cls": "latest", "stream": "peer", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 8, "target": "guest-2", "iv": "sLGys7S1tre4ubq7", "ct": "AAAAAAAAAAAAAAAAAAAAAA" },
+        "expect": { "deliverTo": ["host"], "unchanged": ["target"] } },
+      { "name": "peer_state ciphertext over 4096 decoded bytes", "sender": "guest", "ctDecodedBytes": 4097,
+        "message": { "type": "peer_state", "cls": "latest", "stream": "peer", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 9, "iv": "sLGys7S1tre4ubq7" },
+        "expect": { "error": "payload_too_large" } },
+      { "name": "more than 15 peer_state per second from one guest", "sender": "guest", "repeat": 16, "withinMs": 1000,
+        "message": { "type": "peer_state", "cls": "latest", "stream": "peer", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 10, "iv": "sLGys7S1tre4ubq7", "ct": "AAAAAAAAAAAAAAAAAAAAAA" },
+        "expect": { "delivered": 15, "silentlyDropped": 1 } },
+      { "name": "the host may not send peer_state", "sender": "host",
+        "message": { "type": "peer_state", "cls": "latest", "stream": "peer", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 11, "iv": "sLGys7S1tre4ubq7", "ct": "AAAAAAAAAAAAAAAAAAAAAA" },
+        "expect": { "error": "forbidden" } },
+      { "name": "a guest may not send presence_pose", "sender": "guest",
+        "message": { "type": "presence_pose", "cls": "latest", "stream": "presence", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 12, "iv": "sLGys7S1tre4ubq7", "ct": "AAAAAAAAAAAAAAAAAAAAAA" },
+        "expect": { "error": "forbidden" } },
+      { "name": "host presence_selection is broadcast to every guest, never replaced in a backlog", "sender": "host",
+        "message": { "type": "presence_selection", "cls": "reliable", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 13, "iv": "sLGys7S1tre4ubq7", "ct": "AAAAAAAAAAAAAAAAAAAAAA" },
+        "expect": { "deliverTo": ["all-guests"], "coalesce": false } },
+      { "name": "host presence_roster with a stream is not a valid envelope", "sender": "host",
+        "message": { "type": "presence_roster", "cls": "reliable", "stream": "presence", "epoch": "AAECAwQFBgcICQoLDA0ODw", "epochNo": 3, "seq": 14, "iv": "sLGys7S1tre4ubq7", "ct": "AAAAAAAAAAAAAAAAAAAAAA" },
+        "expect": { "error": "invalid_envelope" } }
+    ]
+  },
+  "modelStreaming": {
+    "$note": "plan-2620 P4. Additive section; relayCases use the unchanged P3 case format. Frozen crypto vectors generated independently with node:crypto HKDF/AES-GCM, never from src/. bytes are padded RFC4648 base64; envelope fields are unpadded base64url. Relays do not authenticate or deduplicate model indices.",
+    "types": {
+      "model_chunk": {
+        "cls": "reliable",
+        "sender": "host",
+        "targetRequired": true
+      }
+    },
+    "limits": {
+      "rawChunkBytes": 131072,
+      "window": 4,
+      "maxPlainBytes": 267386880,
+      "maxCiphertextBytes": 1048576,
+      "maxOuterBytes": 245760,
+      "maxConcurrent": 2,
+      "maxRestarts": 2,
+      "stallMs": 30000
+    },
+    "hkdf": {
+      "info": "rv-mu-v2/model/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "modelKeyB64u": "uKsLfZhALH-Yd68JBRC_o0WvoTWix8Un8UdPXF-0kEg"
+    },
+    "chunkVector": {
+      "head": {
+        "type": "model_chunk",
+        "cls": "reliable",
+        "epoch": "AAECAwQFBgcICQoLDA0ODw",
+        "epochNo": 3,
+        "seq": 17,
+        "target": "guest-1"
+      },
+      "ivB64u": "wMHCw8TFxsfIycrL",
+      "aad": "rv-mu-v2|model_chunk|reliable||AAECAwQFBgcICQoLDA0ODw|3|17|guest-1",
+      "plaintext": "{\"v\":2,\"type\":\"model_chunk\",\"simTime\":0,\"rev\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"index\":0,\"total\":1,\"byteLength\":3,\"bytes\":\"AQID\"}",
+      "ctB64u": "lOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+    },
+    "peerStateVector": {
+      "head": {
+        "type": "peer_state",
+        "cls": "latest",
+        "stream": "peer",
+        "epoch": "AAECAwQFBgcICQoLDA0ODw",
+        "epochNo": 0,
+        "seq": 1
+      },
+      "ivB64u": "wMHCw8TFxsfIycrL",
+      "aad": "rv-mu-v2|peer_state|latest|peer|AAECAwQFBgcICQoLDA0ODw|0|1|",
+      "plaintext": "{\"v\":2,\"type\":\"peer_state\",\"simTime\":0,\"selfId\":\"guest-1\",\"model\":{\"rev\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"have\":-1}}",
+      "ctB64u": "lOCBCHnm9J66EJfBN3AIRvkorXKZbgNr58o3qkqJP0unf6GWmf59dIXzhMyDgAS95LFFnvYHiHkZMaDBfQGirsjKFIfbv3DF4qs15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgObQshGInZc4OKLzavhAjjNoAbS2HhqW5K6RtwNqk_npIOsXWfuU57bISVBn57maIYuj9YmK1PMas"
+    },
+    "relayCases": [
+      {
+        "name": "host model_chunk reaches only the specified member",
+        "sender": "host",
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "target": "guest-1",
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "lOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+        },
+        "expect": {
+          "deliverTo": [
+            "guest-1"
+          ],
+          "addFields": [
+            "from",
+            "fromRole"
+          ],
+          "unchanged": [
+            "type",
+            "cls",
+            "epoch",
+            "epochNo",
+            "seq",
+            "target",
+            "iv",
+            "ct"
+          ],
+          "coalesce": false
+        }
+      },
+      {
+        "name": "model_chunk without target never broadcasts",
+        "sender": "host",
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "lOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+        },
+        "expect": {
+          "error": "invalid_envelope"
+        }
+      },
+      {
+        "name": "model_chunk target must still be a member",
+        "sender": "host",
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "target": "departed",
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "lOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+        },
+        "expect": {
+          "error": "invalid_envelope"
+        }
+      },
+      {
+        "name": "guest may not send model_chunk",
+        "sender": "guest",
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "target": "guest-1",
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "lOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+        },
+        "expect": {
+          "error": "forbidden"
+        }
+      },
+      {
+        "name": "observer may not send model_chunk",
+        "sender": "observer",
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "target": "guest-1",
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "lOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+        },
+        "expect": {
+          "error": "forbidden"
+        }
+      },
+      {
+        "name": "model_chunk ciphertext exceeds 1 MiB decoded",
+        "sender": "host",
+        "ctDecodedBytes": 1048577,
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "target": "guest-1",
+          "iv": "wMHCw8TFxsfIycrL"
+        },
+        "expect": {
+          "error": "payload_too_large"
+        }
+      },
+      {
+        "name": "ciphertext tampering is forwarded opaque but fails client authentication",
+        "sender": "host",
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "target": "guest-1",
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "AOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+        },
+        "expect": {
+          "deliverTo": [
+            "guest-1"
+          ],
+          "unchanged": [
+            "type",
+            "cls",
+            "epoch",
+            "epochNo",
+            "seq",
+            "target",
+            "iv",
+            "ct"
+          ],
+          "clientError": "auth-failed"
+        }
+      },
+      {
+        "name": "duplicate chunk index is forwarded reliable and ignored by the model acceptor",
+        "sender": "host",
+        "repeat": 2,
+        "message": {
+          "type": "model_chunk",
+          "cls": "reliable",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 3,
+          "seq": 17,
+          "target": "guest-1",
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "lOCBCHnm9J66EJfBN3AIW_MpukG1eQpq7IM5pBuTO3Kae6nRgfRhetTkjdzo3gTmp7dRmuQSxClafOPNcwSmo4uRDsTIu2eGueg15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgOLkZiEIbcd5rJdGfixx3tI4AWCDqx5C1J8Q50WOBzkYcQ9m2WuF1kaITq2bBZeyCrdym-lT_vVrM_13efYqYA8ii3ioY"
+        },
+        "expect": {
+          "deliverTo": [
+            "guest-1"
+          ],
+          "coalesce": false,
+          "clientAcceptedChunks": 1
+        }
+      },
+      {
+        "name": "model-only observer peer_state reaches the host",
+        "sender": "observer",
+        "message": {
+          "type": "peer_state",
+          "cls": "latest",
+          "stream": "peer",
+          "epoch": "AAECAwQFBgcICQoLDA0ODw",
+          "epochNo": 0,
+          "seq": 1,
+          "iv": "wMHCw8TFxsfIycrL",
+          "ct": "lOCBCHnm9J66EJfBN3AIRvkorXKZbgNr58o3qkqJP0unf6GWmf59dIXzhMyDgAS95LFFnvYHiHkZMaDBfQGirsjKFIfbv3DF4qs15pOa7H68SLs21t9h8ICJYsKlPtpvuFA9AqZfQFRrc6X0VKgObQshGInZc4OKLzavhAjjNoAbS2HhqW5K6RtwNqk_npIOsXWfuU57bISVBn57maIYuj9YmK1PMas"
+        },
+        "expect": {
+          "deliverTo": [
+            "host"
+          ],
+          "addFields": [
+            "from",
+            "fromRole"
+          ]
+        }
+      }
+    ]
+  }
+}

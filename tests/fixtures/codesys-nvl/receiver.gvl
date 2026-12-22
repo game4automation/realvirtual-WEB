@@ -1,0 +1,27 @@
+<GVL>
+  <Declarations><![CDATA[VAR_GLOBAL
+	xIn    : BOOL;
+	iIn    : INT;
+	diIn   : DINT;
+	rIn    : REAL;
+	sTxt   : STRING(20);
+	aIn    : ARRAY[0..149] OF INT;
+	nSeq   : UDINT;
+END_VAR]]></Declarations>
+  <NetvarSettings Protocol="UDP">
+    <ListIdentifier>102</ListIdentifier>
+    <Pack>True</Pack>
+    <Checksum>False</Checksum>
+    <Acknowledge>False</Acknowledge>
+    <CyclicTransmission>True</CyclicTransmission>
+    <TransmissionOnChange>False</TransmissionOnChange>
+    <TransmissionOnEvent>False</TransmissionOnEvent>
+    <Interval>T#100ms</Interval>
+    <MinGap>T#20ms</MinGap>
+    <EventVariable></EventVariable>
+    <ProtocolSettings>
+      <ProtocolSetting Name="Broadcast Adr." Value="192.168.1.1" />
+      <ProtocolSetting Name="Port" Value="1202" />
+    </ProtocolSettings>
+  </NetvarSettings>
+</GVL>

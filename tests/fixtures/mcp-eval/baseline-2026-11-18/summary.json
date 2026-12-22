@@ -1,0 +1,216 @@
+{
+  "expect": "before",
+  "snapshot": "E:\\realvirtual6\\game4automation\\realvirtual\\Assets\\realvirtual-WebViewer~\\tests\\fixtures\\mcp-eval\\tools-before.json",
+  "snapshotToolsSha256": "1518c36c1cd183d767c55161ab72bdd6dac98bc8653004af8a3aaba7a98451cd",
+  "snapshotTools": 88,
+  "snapshotBytes": 80006,
+  "snapshotTokensEst": 20002,
+  "claudeCli": "2.1.302 (Claude Code)",
+  "toolSearch": "ENABLE_TOOL_SEARCH=false",
+  "systemPrompt": "You operate realvirtual WEB via the MCP server rv. Do the task. A model is already loaded in the viewer; do not ask questions, call the tool that does the task.",
+  "maxCalls": 3,
+  "timeoutS": 180,
+  "models": [
+    "sonnet",
+    "haiku"
+  ],
+  "runs": 3,
+  "resolvedModels": [
+    "sonnet=claude-sonnet-5-5",
+    "haiku=claude-haiku-5-5"
+  ],
+  "tasks": 30,
+  "rescored": true,
+  "finishedAt": "2026-11-18T16:34:04.260Z",
+  "wallSeconds": 0,
+  "perModel": {
+    "sonnet": {
+      "n": 90,
+      "errors": 0,
+      "hitRate": 0.9555555555555556,
+      "hitRateSd": 0.01571348402636772,
+      "perRunHit": [
+        0.9666666666666667,
+        0.9666666666666667,
+        0.9333333333333333
+      ],
+      "anyHitRate": 1,
+      "schemaValidRate": 1,
+      "helpFirstRate": 0.011111111111111112,
+      "noCallRate": 0,
+      "meanCalls": 1.3888888888888888,
+      "meanFirstTurnInputTokens": 31716.18888888889,
+      "meanCostUsd": 0.01317637294117647
+    },
+    "haiku": {
+      "n": 90,
+      "errors": 0,
+      "hitRate": 0.6333333333333333,
+      "hitRateSd": 0,
+      "perRunHit": [
+        0.6333333333333333,
+        0.6333333333333333,
+        0.6333333333333333
+      ],
+      "anyHitRate": 0.9666666666666667,
+      "schemaValidRate": 1,
+      "helpFirstRate": 0.03333333333333333,
+      "noCallRate": 0,
+      "meanCalls": 2.7444444444444445,
+      "meanFirstTurnInputTokens": 31736.7,
+      "meanCostUsd": 0.001652120724637681
+    }
+  },
+  "perTask": [
+    {
+      "taskId": "cam-focus",
+      "sonnet": 1,
+      "haiku": 0.3333333333333333
+    },
+    {
+      "taskId": "cam-orbit",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "cam-view-top",
+      "sonnet": 1,
+      "haiku": 0.6666666666666666
+    },
+    {
+      "taskId": "cam-get-pose",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "cam-fly",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "comp-get-all",
+      "sonnet": 1,
+      "haiku": 0
+    },
+    {
+      "taskId": "comp-list-sensors",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "comp-get-drive",
+      "sonnet": 1,
+      "haiku": 0.6666666666666666
+    },
+    {
+      "taskId": "signal-list-viewer",
+      "sonnet": 1,
+      "haiku": 0
+    },
+    {
+      "taskId": "node-find",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "node-tree",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "node-bounds",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "check-gap",
+      "sonnet": 1,
+      "haiku": 0
+    },
+    {
+      "taskId": "measure-distance",
+      "sonnet": 1,
+      "haiku": 0
+    },
+    {
+      "taskId": "errors",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "logs",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "screenshot",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "sweep",
+      "sonnet": 1,
+      "haiku": 0.6666666666666666
+    },
+    {
+      "taskId": "selection-set",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "macro-record",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "macro-replay",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "editor-open",
+      "sonnet": 0.6666666666666666,
+      "haiku": 0
+    },
+    {
+      "taskId": "macro-status",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "editor-save",
+      "sonnet": 1,
+      "haiku": 0
+    },
+    {
+      "taskId": "editor-status",
+      "sonnet": 1,
+      "haiku": 0
+    },
+    {
+      "taskId": "project-list",
+      "sonnet": 1,
+      "haiku": 1
+    },
+    {
+      "taskId": "document-open",
+      "sonnet": 1,
+      "haiku": 0
+    },
+    {
+      "taskId": "execute-generic",
+      "sonnet": 1,
+      "haiku": 0.6666666666666666
+    },
+    {
+      "taskId": "parametric-define",
+      "sonnet": 0,
+      "haiku": 0
+    },
+    {
+      "taskId": "gateway-interface-signal",
+      "sonnet": 1,
+      "haiku": 1
+    }
+  ]
+}
